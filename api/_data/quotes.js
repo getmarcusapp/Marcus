@@ -13,6 +13,11 @@ export const DATA = {
     {
      "text": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.",
      "translator": "George Long"
+    },
+    {
+     "text": "First thing in the morning, say to yourself: I will meet people who are meddling, ungrateful, overbearing, deceitful, envious and unsociable. All of this has come upon them through ignorance of what is good and what is evil.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -36,6 +41,11 @@ export const DATA = {
     {
      "text": "At dawn, when you have trouble getting out of bed, tell yourself: I have to go to work — as a human being. What do I have to complain of, if I'm going to do what I was born for?",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "In the morning, when you struggle to get up, keep this thought ready: 'I am getting up to do the work of a human being. Why am I complaining, if I am on my way to do what I exist for and what I was put in the world for?'",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -59,6 +69,11 @@ export const DATA = {
     {
      "text": "The impediment to action advances action. What stands in the way becomes the way.",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "The mind turns whatever blocks its action to its own purpose. What hinders the work ends up advancing it, and the obstacle on the road helps you along it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -81,6 +96,11 @@ export const DATA = {
     {
      "text": "The best way of avenging thyself is not to become like [the wrong-doer].",
      "translator": "George Long"
+    },
+    {
+     "text": "The best way to avenge yourself is not to become like the wrongdoer.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -103,6 +123,11 @@ export const DATA = {
     {
      "text": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
      "translator": "George Long"
+    },
+    {
+     "text": "Dig within. The spring of good is there, and it can always flow if you always dig.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -124,6 +149,11 @@ export const DATA = {
     {
      "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
      "translator": "George Long"
+    },
+    {
+     "text": "If something outside you is causing you pain, it is not the thing itself that troubles you but your judgment about it, and that you can wipe out right now.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -146,6 +176,11 @@ export const DATA = {
     {
      "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
      "translator": "George Long"
+    },
+    {
+     "text": "No more talk about what a good person should be. Be one.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -168,6 +203,11 @@ export const DATA = {
     {
      "text": "Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself.",
      "translator": "George Long"
+    },
+    {
+     "text": "People look for retreats in the country, by the sea, in the hills, and you too are in the habit of longing for such things. But this is altogether the mark of a very ordinary mind, since you can retreat into yourself whenever you choose.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -190,6 +230,11 @@ export const DATA = {
     {
      "text": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\" Take away the complaint, \"I have been harmed,\" and the harm is taken away.",
      "translator": "George Long"
+    },
+    {
+     "text": "Drop the judgment, and the thought 'I have been harmed' goes with it. Drop that thought, and the harm itself is gone.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -212,6 +257,11 @@ export const DATA = {
     {
      "text": "Though thou shouldest be going to live three thousand years and as many times ten thousand years, still remember that no man loses any other life than this which he now lives, nor lives any other than this which he now loses.",
      "translator": "George Long"
+    },
+    {
+     "text": "Even if you were to live three thousand years, or ten thousand times as long, remember that no one loses any life but the one they are living, or lives any life but the one they are losing.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -233,6 +283,11 @@ export const DATA = {
     {
      "text": "Cast away opinion: thou art saved. Who then hinders thee from casting it away?",
      "translator": "George Long"
+    },
+    {
+     "text": "Cast out the judgment and you are saved. What, then, prevents you from casting it out?",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -255,6 +310,11 @@ export const DATA = {
     {
      "text": "If it is not right, do not do it; if it is not true, do not say it.",
      "translator": "George Long"
+    },
+    {
+     "text": "If it is not right, do not do it. If it is not true, do not say it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -277,6 +337,11 @@ export const DATA = {
     {
      "text": "Do not waste the remainder of thy life in thoughts about others, when thou dost not refer thy thoughts to some object of common utility.",
      "translator": "George Long"
+    },
+    {
+     "text": "Do not waste what is left of your life thinking about other people, unless it serves the common good.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -299,6 +364,11 @@ export const DATA = {
     {
      "text": "The perfection of moral character consists in this: in passing every day as the last, and in being neither violently excited, nor torpid, nor playing the hypocrite.",
      "translator": "George Long"
+    },
+    {
+     "text": "This is the mark of a perfected character: to live each day as if it were your last, without frenzy, without sluggishness, and without pretending.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -322,6 +392,11 @@ export const DATA = {
     {
      "text": "Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice, and to give thyself relief from all other thoughts.",
      "translator": "George Long"
+    },
+    {
+     "text": "Every hour, resolve firmly, as a Roman and a man, to do what is in front of you with careful and unpretentious dignity, with affection, freedom and justice, and to give yourself rest from every other thought.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -340,7 +415,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "1",
    "translator": "Elizabeth Carter",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Some things are in our power and some are not. In our power are our opinions, our aims, our desires and aversions: in a word, whatever is our own doing. Not in our power are our body, our property, our reputation and our position: in a word, whatever is not our own doing.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "control",
     "dichotomy"
@@ -374,7 +455,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "8",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Do not ask for things to happen as you wish. Wish for them to happen as they do, and your life will go well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "acceptance",
     "serenity"
@@ -391,7 +478,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "46",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Never call yourself a philosopher, and do not talk much among ordinary people about your principles. Do what follows from them.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "action",
     "humility"
@@ -408,7 +501,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "33",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Settle right now on a character and a pattern for yourself, and keep to it whether you are alone or with other people.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "character",
     "integrity"
@@ -425,7 +524,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "21",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Keep death and exile and everything else that seems terrible before your eyes every day, death most of all. Then you will never have a base thought or want anything too much.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "memento mori"
@@ -442,7 +547,13 @@ export const DATA = {
    "work": "Discourses",
    "section": "III.23",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "First tell yourself what kind of person you want to be, then act accordingly in everything you do.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "action",
     "identity"
@@ -459,7 +570,13 @@ export const DATA = {
    "work": "Discourses",
    "section": "I.24",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Difficulties show what people are made of.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "adversity",
     "character",
@@ -477,7 +594,13 @@ export const DATA = {
    "work": "Discourses",
    "section": "IV.1",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "A person is free who lives as they wish, who cannot be compelled, hindered or forced, whose choices are unobstructed, who gets what they desire and does not fall into what they want to avoid.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "freedom",
     "discipline"
@@ -494,7 +617,13 @@ export const DATA = {
    "work": "Discourses",
    "section": "I.1",
    "translator": "W. A. Oldfather",
-   "alts": [],
+   "alts": [
+    {
+     "text": "I must die. If now, then I die now. If a little later, then I will eat lunch now, since it is lunchtime, and die afterward when the time comes.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "equanimity"
@@ -511,7 +640,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "43",
    "translator": "T. W. Higginson",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Everything has two handles: one you can carry it by, and one you cannot.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "perception",
     "forgiveness"
@@ -545,7 +680,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "1",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Everything else belongs to others; only time is ours. Nature gave us ownership of this one fleeting, slippery thing, and anyone who likes can push us out of it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "time",
     "mortality"
@@ -562,7 +703,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "1",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Claim yourself for yourself. Collect and hold on to your time, which up to now has been taken from you, or stolen, or has simply slipped away.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "time",
     "discipline"
@@ -579,7 +726,13 @@ export const DATA = {
    "work": "On the Shortness of Life",
    "section": "1.3",
    "translator": "Aubrey Stewart",
-   "alts": [],
+   "alts": [
+    {
+     "text": "We are not given a short life; we waste a great deal of it. Life is long enough to accomplish the greatest things, and we are given plenty, if only we invest all of it well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "time",
     "discipline"
@@ -596,7 +749,13 @@ export const DATA = {
    "work": "On Tranquillity of Mind",
    "section": "11.6",
    "translator": "Aubrey Stewart",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Whoever fears death will never do anything worthy of a living person.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "fear"
@@ -612,7 +771,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "2.2",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Whoever is everywhere is nowhere. A life spent on the road gives you many places to stay and no friendships.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "focus",
     "depth"
@@ -629,7 +794,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "83.2",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "From now on I will keep watch over myself and, most useful of all, review each day. What makes us so bad is that none of us looks back over our own life.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-examination",
     "evening"
@@ -646,7 +817,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "101.7",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "So let us set our minds in order as though we had reached the end. Let us put nothing off. Let us settle life's account every day.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "evening"
@@ -663,7 +840,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "26.10",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "'Rehearse death.' Whoever says this is telling us to rehearse freedom. Whoever has learned how to die has unlearned how to be a slave. They are above all power, or at least beyond its reach.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "memento mori"
@@ -679,7 +862,13 @@ export const DATA = {
    "work": "Fragments",
    "section": "DK 119 (Burnet fr. 121)",
    "translator": "John Burnet",
-   "alts": [],
+   "alts": [
+    {
+     "text": "A person's character is their fate.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "character",
     "destiny"
@@ -694,9 +883,15 @@ export const DATA = {
    "quote": "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.",
    "author": "Heraclitus",
    "work": "Fragments",
-   "section": "DK 91 (Burnet fr. 41, 42)",
+   "section": "DK B91 and B12 (Burnet fr. 41, 42)",
    "translator": "John Burnet",
-   "alts": [],
+   "alts": [
+    {
+     "text": "You cannot step twice into the same river, for new waters are always flowing in upon you.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "change",
     "impermanence"
@@ -712,7 +907,13 @@ export const DATA = {
    "work": "Fragments",
    "section": "DK 107 (Burnet fr. 4)",
    "translator": "John Burnet",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Eyes and ears are poor witnesses for people whose souls do not understand their language.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "perception",
     "discernment"
@@ -744,7 +945,13 @@ export const DATA = {
    "work": "Plato's Apology",
    "section": "29a",
    "translator": "F. J. Church",
-   "alts": [],
+   "alts": [
+    {
+     "text": "To fear death, my friends, is only to think yourself wise when you are not, for it is to think you know what you do not know.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "humility"
@@ -761,7 +968,13 @@ export const DATA = {
    "work": "Plato's Apology",
    "section": "21d",
    "translator": "Harold North Fowler",
-   "alts": [],
+   "alts": [
+    {
+     "text": "I am wiser than this man. Probably neither of us knows anything fine and good, but he thinks he knows something when he does not, while I, since I do not know, do not think I do either.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "humility",
     "self-knowledge"
@@ -777,7 +990,13 @@ export const DATA = {
    "work": "Nicomachean Ethics",
    "section": "II.6 (1106b36)",
    "translator": "W. D. Ross",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Virtue, then, is a settled disposition concerned with choice. It lies in a mean that is relative to us, a mean defined by reason, in the way a person of practical wisdom would define it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "virtue",
     "mean"
@@ -794,7 +1013,13 @@ export const DATA = {
    "work": "On Duties",
    "section": "I.7",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "The foundation of justice is good faith: being true to your word and keeping your agreements.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "integrity",
     "truth"
@@ -810,7 +1035,13 @@ export const DATA = {
    "work": "Tusculan Disputations",
    "section": "II.5 (II.13)",
    "translator": "C. D. Yonge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "A field, however fertile, cannot bear a crop without cultivation, and neither can a mind without teaching. Each is weak without the other.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "learning",
     "discipline"
@@ -875,9 +1106,15 @@ export const DATA = {
    "quote": "He who fears he shall suffer, already suffers what he fears.",
    "author": "Montaigne",
    "work": "Essays",
-   "section": "III.12",
+   "section": "III.13",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Whoever fears they will suffer already suffers from what they fear.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "fear",
     "anxiety"
@@ -894,7 +1131,13 @@ export const DATA = {
    "work": "Essays",
    "section": "I.26 \"Of the education of children\" (Cotton I.25)",
    "translator": "Charles Cotton",
-   "alts": [],
+   "alts": [
+    {
+     "text": "The clearest mark of wisdom is a steady joy. Her state is like that of things above the moon: always serene.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "equanimity",
     "character"
@@ -911,7 +1154,13 @@ export const DATA = {
    "work": "The Consolation of Philosophy",
    "section": "Book II",
    "translator": "W. V. Cooper",
-   "alts": [],
+   "alts": [
+    {
+     "text": "I know how Fortune is always most friendly and charming to those she means to deceive, until she abandons them when they least expect it and leaves them in unbearable grief.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "fortune",
     "impermanence"
@@ -928,7 +1177,13 @@ export const DATA = {
    "work": "The Consolation of Philosophy",
    "section": "Book II",
    "translator": "I.T.",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Nothing is miserable unless you think it so, and any lot is a happy one to the person who bears it calmly.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "perception",
     "contentment"
@@ -962,7 +1217,13 @@ export const DATA = {
    "work": "Tao Te Ching",
    "section": "64",
    "translator": "James Legge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "A tree too big to put your arms around grew from the tiniest shoot. A tower nine stories high rose from a small heap of earth. A journey of a thousand miles began with a single step.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "action",
     "beginning"
@@ -995,7 +1256,13 @@ export const DATA = {
    "work": "Analects",
    "section": "2.17",
    "translator": "James Legge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "When you know something, to hold that you know it, and when you do not know, to admit that you do not: this is knowledge.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "humility",
     "self-knowledge"
@@ -1064,6 +1331,11 @@ export const DATA = {
     {
      "text": "Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods, and yet dost not use it.",
      "translator": "George Long"
+    },
+    {
+     "text": "Remember how long you have been putting this off, and how many chances the gods have given you that you have not used.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1103,6 +1375,11 @@ export const DATA = {
     {
      "text": "Things have no hold on the soul. They have no access to it, cannot move or direct it. It is moved and directed by itself alone.",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "Things themselves cannot touch the soul at all. They have no way in, and no power to turn it or move it. The soul turns and moves itself alone.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1125,6 +1402,11 @@ export const DATA = {
     {
      "text": "How much trouble he avoids who does not look to see what his neighbor says or does or thinks, but only to what he does himself, that it may be just and pure.",
      "translator": "George Long"
+    },
+    {
+     "text": "How much time you gain by not looking at what your neighbor says or does or thinks, only at what you do yourself, to make it just and right.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1147,6 +1429,11 @@ export const DATA = {
     {
      "text": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
      "translator": "George Long"
+    },
+    {
+     "text": "Your mind will become like the thoughts you return to most often, for the soul is dyed by its thoughts.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1168,6 +1455,11 @@ export const DATA = {
     {
      "text": "If anyone can refute me — show me I'm making a mistake or looking at things from the wrong perspective — I'll gladly change. It's the truth I'm after.",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "If anyone can show me and convince me that something I think or do is wrong, I will gladly change. For I am looking for the truth, and no one has ever been harmed by it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1190,6 +1482,11 @@ export const DATA = {
     {
      "text": "Think not so much of what thou hast not as of what thou hast: but of the things which thou hast select the best, and then reflect how eagerly they would have been sought, if thou hadst them not.",
      "translator": "George Long"
+    },
+    {
+     "text": "Do not picture what you lack as though it were already yours. Count the best of what you have, and remind yourself how badly you would want it if it were gone.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1212,6 +1509,11 @@ export const DATA = {
     {
      "text": "Today I escaped from anxiety. Or no, I discarded it, because it was within me, in my own perceptions — not outside.",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "Today I escaped from all my troubles. Or rather, I threw them out, for they were not outside me but within, in my own judgments.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1234,6 +1536,11 @@ export const DATA = {
     {
      "text": "About pain: the pain which is intolerable carries us off; but that which lasts a long time is tolerable; and the mind maintains its own tranquillity by retiring into itself, and the ruling faculty is not made worse.",
      "translator": "George Long"
+    },
+    {
+     "text": "Pain that cannot be borne ends our life; pain that lasts can be borne. The mind keeps its calm by withdrawing into itself, and the ruling reason is not made worse.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1256,6 +1563,11 @@ export const DATA = {
     {
      "text": "You could leave life right now. Let that determine what you do and say and think.",
      "translator": "Gregory Hays"
+    },
+    {
+     "text": "Since you may leave life at this very moment, do and say and think each thing accordingly.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1278,6 +1590,11 @@ export const DATA = {
     {
      "text": "How small a part of the boundless and unfathomable time is assigned to every man, for it is very soon swallowed up in the eternal!",
      "translator": "George Long"
+    },
+    {
+     "text": "How tiny a part of boundless, fathomless time is given to each of us. In an instant it is swallowed up in eternity.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1300,6 +1617,11 @@ export const DATA = {
     {
      "text": "It is peculiar to man to love even those who do wrong.",
      "translator": "George Long"
+    },
+    {
+     "text": "It is a distinctly human thing to love even those who stumble.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1321,6 +1643,11 @@ export const DATA = {
     {
      "text": "Do not disturb thyself by thinking of the whole of thy life. Let not thy thoughts at once embrace all the various troubles which thou mayest expect to befall thee: but on every occasion ask thyself, What is there in this which is intolerable and past bearing?",
      "translator": "George Long"
+    },
+    {
+     "text": "Do not let the picture of your whole life overwhelm you. Do not try to take in at once all the troubles that may come. As each one arrives, ask yourself: what is there in this that I cannot bear or endure?",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1343,6 +1670,11 @@ export const DATA = {
     {
      "text": "Be not ashamed to be helped; for it is thy business to do thy duty like a soldier in the assault on a town.",
      "translator": "George Long"
+    },
+    {
+     "text": "Do not be ashamed to be helped. Your task is to do what falls to you, like a soldier in an assault on the walls.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
     }
    ],
    "themes": [
@@ -1361,7 +1693,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "15",
    "translator": "T. W. Higginson",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Remember to behave in life as you would at a dinner party. Something is passed around and comes to you: reach out and take your share politely. It passes by: do not hold it back. It has not come yet: do not stretch your desire toward it, but wait until it reaches you.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "acceptance",
     "desire"
@@ -1377,7 +1715,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "17",
    "translator": "Elizabeth Carter",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Remember that you are an actor in a play, and the playwright decides what kind. If he wants it short, it is short; if long, long. If he wants you to play a beggar, a cripple, a ruler or a private citizen, play the part well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "acceptance",
     "role"
@@ -1394,7 +1738,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "20",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Remember that it is not the person who abuses you or hits you who insults you, but your judgment that these things are insulting.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "perception",
     "anger"
@@ -1411,7 +1761,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "26",
    "translator": "Elizabeth Carter",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Someone else's child or wife dies, and there is no one who would not say, 'Such is human life.' But when our own child dies, at once it is 'Poor me, how wretched I am.' We ought to remember how we feel when we hear the same thing about others.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "equanimity",
     "perception"
@@ -1428,7 +1784,13 @@ export const DATA = {
    "work": "Discourses",
    "section": "I.15",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Nothing great is made in a moment, not even a bunch of grapes or a fig. If you tell me you want a fig, I answer that it needs time. Let it flower first, then put out fruit, then ripen.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "patience",
     "progress"
@@ -1462,7 +1824,13 @@ export const DATA = {
    "work": "Enchiridion",
    "section": "50",
    "translator": "T. W. Higginson",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Whatever principles you have set for yourself, keep them as laws, as though it would be sacrilege to break them. And pay no attention to what anyone says about you, for that is no longer yours to control.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "discipline",
     "integrity"
@@ -1479,7 +1847,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "5.7-8",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "'You will stop fearing,' he says, 'if you stop hoping.' … The main cause of both troubles is that we do not adapt to the present but send our thoughts far ahead.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "anxiety",
     "present"
@@ -1512,7 +1886,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "2.6",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "It is not the person who has too little who is poor, but the one who craves more.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "contentment",
     "wealth"
@@ -1528,7 +1908,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "104.8",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "What good does it do to cross the sea and move from city to city? If you want to escape what troubles you, you do not need to be somewhere else; you need to be someone else.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "inner life",
     "change"
@@ -1545,7 +1931,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "78.13",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Pain is slight if your opinion adds nothing to it. If you start encouraging yourself and say, 'It is nothing, or at least not much. Hold on, it will soon pass,' then by thinking it slight you will make it slight.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "suffering",
     "perception"
@@ -1562,7 +1954,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "96.5",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "To live, Lucilius, is to serve as a soldier.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "discipline",
     "duty"
@@ -1594,7 +1992,13 @@ export const DATA = {
    "work": "On Providence",
    "section": "5.10",
    "translator": "Aubrey Stewart",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Fire tests gold; misfortune tests the brave.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "resilience",
     "adversity"
@@ -1627,7 +2031,13 @@ export const DATA = {
    "work": "Letters to Lucilius",
    "section": "71.3",
    "translator": "Richard M. Gummere",
-   "alts": [],
+   "alts": [
+    {
+     "text": "If you do not know which harbor you are sailing for, no wind is the right one.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "purpose",
     "direction"
@@ -1643,7 +2053,13 @@ export const DATA = {
    "work": "Tusculan Disputations",
    "section": "III.30 (III.73)",
    "translator": "C. D. Yonge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "It is the special mark of folly to see the faults of others and forget its own.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-knowledge",
     "humility"
@@ -1658,9 +2074,15 @@ export const DATA = {
    "quote": "Such friendship enhances prosperity, and relieves adversity of its burden by halving and sharing it.",
    "author": "Cicero",
    "work": "On Friendship",
-   "section": "22 (ch. 6); first sentence from 86 (ch. 23)",
+   "section": "22 (ch. 6)",
    "translator": "E. S. Shuckburgh",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Friendship makes good fortune brighter and lightens hardship by dividing and sharing it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "friendship",
     "community"
@@ -1676,7 +2098,13 @@ export const DATA = {
    "work": "Nicomachean Ethics",
    "section": "II.9 (1109a27)",
    "translator": "W. D. Ross",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Anyone can get angry, that is easy, or give away or spend money. But to do it to the right person, in the right amount, at the right time, for the right reason, and in the right way is not something everyone can do, and it is not easy.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "anger",
     "discernment"
@@ -1693,7 +2121,13 @@ export const DATA = {
    "work": "Politics",
    "section": "III.4 (1277b)",
    "translator": "William Ellis",
-   "alts": [],
+   "alts": [
+    {
+     "text": "It is well said that no one can command well who has not first been commanded.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "humility",
     "leadership"
@@ -1710,7 +2144,13 @@ export const DATA = {
    "work": "Nicomachean Ethics",
    "section": "X.4 (1174b23-33)",
    "translator": "W. D. Ross",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Pleasure completes the activity, not as a settled state already present in it, but as a kind of crowning end that comes in addition, like the bloom on those in the prime of youth.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "work",
     "excellence"
@@ -1742,7 +2182,13 @@ export const DATA = {
    "work": "Plato's Crito",
    "section": "48b",
    "translator": "F. J. Church",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Consider whether we still hold that what matters most is not living, but living well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "integrity",
     "right living"
@@ -1759,7 +2205,13 @@ export const DATA = {
    "work": "The Consolation of Philosophy",
    "section": "II, prose 1",
    "translator": "W. V. Cooper",
-   "alts": [],
+   "alts": [
+    {
+     "text": "You have put yourself under Fortune's rule, so you must submit to your mistress's ways.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "fortune",
     "acceptance"
@@ -1776,7 +2228,13 @@ export const DATA = {
    "work": "The Consolation of Philosophy",
    "section": "II, prose 5",
    "translator": "I.T.",
-   "alts": [],
+   "alts": [
+    {
+     "text": "In other living creatures, not knowing themselves is nature. In human beings it is a fault.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-knowledge",
     "humanity"
@@ -1792,7 +2250,13 @@ export const DATA = {
    "work": "Essays",
    "section": "III.10 \"Of managing the will\"",
    "translator": "Charles Cotton",
-   "alts": [],
+   "alts": [
+    {
+     "text": "My view is that we should lend ourselves to others and give ourselves only to ourselves.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "inner life",
     "boundaries"
@@ -1809,7 +2273,13 @@ export const DATA = {
    "work": "Essays",
    "section": "I.39 \"Of solitude\" (Cotton I.38)",
    "translator": "Charles Cotton",
-   "alts": [],
+   "alts": [
+    {
+     "text": "The greatest thing in the world is knowing that you are your own.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-mastery",
     "inner life"
@@ -1826,7 +2296,13 @@ export const DATA = {
    "work": "Essays",
    "section": "I.20 (Cotton I.19), chapter title",
    "translator": "Charles Cotton",
-   "alts": [],
+   "alts": [
+    {
+     "text": "To study philosophy is to learn to die.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "mortality",
     "memento mori"
@@ -1843,7 +2319,13 @@ export const DATA = {
    "work": "Essays",
    "section": "I.23 \"Of custom\" (Cotton I.22)",
    "translator": "Charles Cotton",
-   "alts": [],
+   "alts": [
+    {
+     "text": "I believe no idea is so absurd or ridiculous that it has not somewhere been made public custom, and so found our reason willing to support and justify it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "judgment",
     "conformity"
@@ -2007,7 +2489,13 @@ export const DATA = {
    "work": "Tao Te Ching",
    "section": "76",
    "translator": "James Legge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "While alive, a person is soft and yielding; once dead, stiff and hard.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "flexibility",
     "life"
@@ -2024,7 +2512,13 @@ export const DATA = {
    "work": "Analects",
    "section": "4.25",
    "translator": "James Legge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Virtue never stands alone. Whoever practices it will have neighbors.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "virtue",
     "community"
@@ -2040,7 +2534,13 @@ export const DATA = {
    "work": "Analects",
    "section": "4.17",
    "translator": "James Legge",
-   "alts": [],
+   "alts": [
+    {
+     "text": "When you see a person of worth, think of how to equal them. When you see the opposite, turn inward and examine yourself.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-examination",
     "character"
@@ -2057,7 +2557,13 @@ export const DATA = {
    "work": "Analects",
    "section": "14.27",
    "translator": "",
-   "alts": [],
+   "alts": [
+    {
+     "text": "The noble person is ashamed to let their words outrun their deeds.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "integrity",
     "action"
@@ -2223,7 +2729,13 @@ export const DATA = {
    "work": "Bhagavad Gita",
    "section": "3.35",
    "translator": "Edwin Arnold",
-   "alts": [],
+   "alts": [
+    {
+     "text": "It is better to do your own duty imperfectly than to do another's duty well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "duty",
     "authenticity"
@@ -2240,7 +2752,13 @@ export const DATA = {
    "work": "Bhagavad Gita",
    "section": "6.5-6.6",
    "translator": "Edwin Arnold",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Lift yourself up by your own self; do not drag yourself down. For the self can be its own friend, and it can be its own enemy.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-mastery",
     "discipline"
@@ -2257,7 +2775,13 @@ export const DATA = {
    "work": "Bhagavad Gita",
    "section": "2.14",
    "translator": "Edwin Arnold",
-   "alts": [],
+   "alts": [
+    {
+     "text": "The touch of the senses on the world brings cold and heat, pleasure and pain. These come and go and do not last. Bear them patiently.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "impermanence",
     "endurance"
@@ -2290,7 +2814,13 @@ export const DATA = {
    "work": "Dhammapada",
    "section": "50",
    "translator": "F. Max Müller",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Do not look at the faults of others, at what they have done or left undone. Look at what you yourself have done and left undone.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-examination",
     "humility"
@@ -2341,7 +2871,13 @@ export const DATA = {
    "work": "Dhammapada",
    "section": "80",
    "translator": "F. Max Müller",
-   "alts": [],
+   "alts": [
+    {
+     "text": "Irrigators guide the water. Fletchers straighten the arrow. Carpenters shape the wood. The wise master themselves.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ],
    "themes": [
     "self-mastery",
     "discipline"
@@ -2527,6 +3063,1694 @@ export const DATA = {
    ],
    "virtues": [
     "courage"
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "quote": "If you will fear not life some time coming to an end, but never beginning life at all in accord with nature's law, then indeed you will be a man, worthy of the universe that begat you.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "XII.1",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "If what you fear is not that life will one day end, but that you will never begin to live according to nature, then you will be a person worthy of the universe that made you.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Modestly take, cheerfully resign.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VIII.33",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Accept without pride, let go without a struggle.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Circumscribe time to the present.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.29",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Confine yourself to the present.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Put yourself in harmony with the things among which your lot is cast; love those with whom you have your portion, with a true love.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VI.39",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Fit yourself to the circumstances you have been given. Love the people you have been given to live among, and love them truly.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Never prize anything as self-advantage, which will compel you to break faith, to forfeit self-respect, to suspect or hate or execrate another, to play false, to desire anything which requires screens or veils.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "III.7",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Never count anything as good for you if it will make you break your word, lose your self-respect, hate or suspect or curse another person, pretend, or want something that needs walls and curtains to hide it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Do not live as though you had a thousand years before you.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.17",
+   "translator": "Gerald Rendall",
+   "alts": []
+  },
+  {
+   "quote": "Loss is another word for change; and change is the joy of Nature. By Nature all things are ordered well, all were of the same form from the beginning, all will be like to everlasting.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IX.35",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Loss is nothing but change, and change is what Nature delights in. By Nature all things happen well. They have happened this way from the beginning and will go on this way forever.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Let not the future perturb you. You will face it, if so be, with the same reason which is yours to meet the present.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.8",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Do not let the future trouble you. You will meet it, if you must, with the same reason you use to meet the present.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Ever remember this, and also that true happiness lies in a very few things.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.67",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Always remember that a happy life depends on very little.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "First and foremost, keep unperturbed. For all things follow the law of Nature: and in a little while you will vanish and be nought, even as are Hadrian and Augustus.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VIII.5",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "First, do not be troubled, for everything happens according to the nature of the whole, and soon you will be nobody and nowhere, as Hadrian and Augustus now are.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "How much more unconscionable are our anger and vexation at the acts, than the acts which make us angry and vexed!",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "XI.18",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Our anger and distress at what people do bring us far more harm than the very things we are angry and distressed about.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "In action, not dilatory; in intercourse, not indiscriminate; in impressions, not rambling; your soul neither numb with constraint, nor fevered with transports; your life, undriven.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VIII.51",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Do not drag your feet in what you do, muddle what you say, or let your thoughts wander. Do not let your soul shrink into itself or boil over. And do not let your life be all busyness.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Life is more like wrestling than dancing; it must be ready to keep its feet against all onsets however unexpected.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.61",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Living is more like wrestling than dancing: you have to stand ready and firm against whatever comes at you without warning.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The perfecting of life is a power residing in the soul, realised by indifference towards things indifferent.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "XI.16",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "The power to live well lies in the soul, if it stays indifferent to the things that make no difference.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "I am in harmony with all, that is a part of thy harmony, great Universe.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.23",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Whatever is in tune with you, Universe, is in tune with me.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Review the past, its changing powers and dynasties, and you can forecast the future too.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.49",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Look back over the past, with all its changing empires, and you can foresee the future too.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Nowhere can man find retirement more peaceful and untroubled than in his own soul; specially he who hath stores within, a glance at which straightway sets him at perfect ease; meaning by ease good order in the soul, this and nothing else.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.3",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "There is nowhere a person can retreat to that is quieter or freer from trouble than their own soul, especially if they hold within them the kind of thoughts that bring complete ease the moment they are looked at. By ease I mean nothing other than a well-ordered mind.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Because your own strength is unequal to the task, do not assume that it is beyond the powers of man; but if anything is within the powers and province of man, believe that it is within your own compass also.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VI.19",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Do not assume that because something is hard for you, it is beyond human ability. If a thing is possible and proper for a human being, believe that you can reach it too.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Endeavour the best you may; do not look round for your cue to some one else. Do not hope for Utopia; suffice it, if the smallest thing makes head: to compass that one issue, believe, is no small feat.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IX.29",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Get moving, if you are given the chance, and do not look around to see whether anyone will notice. Do not hope for Plato's ideal state. Be satisfied if the smallest thing moves forward, and count even that result as no small matter.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "\"Survey the courses of the stars, and join their heavenly race.\" Constantly realise the mutual transformations of the elements. For such imaginings purge away the soils of this earth-life.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.47",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Watch the stars in their courses as though you ran alongside them, and keep in mind how the elements are forever changing into one another. Thoughts like these wash away the dirt of life on earth.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Thus in every case a man should ask himself, Is this one of the things not necessary?",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.24",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "So at every step ask yourself: is this one of the things that is not necessary?",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Begin at once to live, and count each separate day as a separate life.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "101.10",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "There are more things likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "13.4",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Such a man enjoys the present without anxiety for the future: for he who depends upon what is uncertain can rely confidently upon nothing.",
+   "author": "Seneca",
+   "work": "On Benefits",
+   "section": "VII.2",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Such a person enjoys the present and does not hang on the future, for whoever leans on what is uncertain has nothing solid to stand on.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "He suffers more than is necessary, who suffers before it is necessary.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "98.8",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Whoever suffers before it is necessary suffers more than is necessary.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Our lack of confidence is not the result of difficulty; the difficulty comes from our lack of confidence.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "104.26",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Everywhere means nowhere.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "2.2",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "The first thing which philosophy undertakes to give is fellow-feeling with all men; in other words, sympathy and sociability.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "5.4",
+   "translator": "",
+   "alts": [
+    {
+     "text": "The first thing philosophy promises is fellow feeling, humanity, and a sense of belonging with others.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "To consort with the crowd is harmful; there is no person who does not make some vice attractive to us, or stamp it upon us, or taint us unconsciously therewith.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "7.2",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Time spent with the crowd does us harm. There is no one who does not make some vice look appealing to us, or press it on us, or smear us with it before we notice.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The day will yet come when the progress of research through long ages will reveal to sight the mysteries of nature that are now concealed.",
+   "author": "Seneca",
+   "work": "Natural Questions",
+   "section": "VII.25.4",
+   "translator": "",
+   "alts": [
+    {
+     "text": "The day will come when time and the patient work of many generations bring to light what is now hidden.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Wisdom comes haphazard to no man.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "76.6",
+   "translator": "",
+   "alts": [
+    {
+     "text": "No one becomes wise by chance.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "I am not born for any one corner of the universe; this whole world is my country.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "28.4",
+   "translator": "",
+   "alts": [
+    {
+     "text": "I was not born for one corner of the world. The whole world is my country.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Therefore, let us so order our minds as if we had come to the very end.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "101.7",
+   "translator": "",
+   "alts": [
+    {
+     "text": "So let us set our minds in order as though we had reached the end.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "While we are postponing, life speeds by.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "1.2",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "If you would be loved, love.",
+   "author": "Hecato",
+   "work": "quoted by Seneca",
+   "section": "Seneca, Letters 9.6",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "If we believe the Greek poet, “it is sometimes pleasant to be mad”; again, Plato always knocked in vain at the door of poetry when he was sober; or, if we trust Aristotle, no great genius has ever been without a touch of insanity.",
+   "author": "Seneca",
+   "work": "On Tranquility of Mind",
+   "section": "XVII.10",
+   "translator": "",
+   "alts": [
+    {
+     "text": "If we believe the Greek poet, 'sometimes it is a pleasure to go mad.' Plato says the sober mind knocks in vain at the door of poetry, and Aristotle says no great genius has ever existed without a touch of madness.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "No easy way leads from the earth to heaven.",
+   "author": "Seneca",
+   "work": "Hercules Furens",
+   "section": "437",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Withdraw into yourself, as far as you can.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "7.8",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "We must make the best of what is under our control, and take the rest as its nature is.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "I.1.17",
+   "translator": "",
+   "alts": [
+    {
+     "text": "We must make the best of what is in our power, and take the rest as it naturally is.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "How long, then, will you delay to demand of yourself the noblest improvements, and in no instance to transgress the judgments of reason?",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "51",
+   "translator": "",
+   "alts": [
+    {
+     "text": "How much longer will you put off thinking yourself worthy of the best, and never once going against what reason decides?",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "If you would improve, be content to be thought foolish and dull with regard to externals.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "13",
+   "translator": "",
+   "alts": [
+    {
+     "text": "If you want to make progress, be willing to look foolish and clueless about outward things.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Seek not the good in things external; seek it in yourselves: if you do not, you will not find it.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "III.24",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Do not look for the good outside yourself. Look for it within, or you will never find it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Practise yourself, for Heaven's sake, in little things, and thence proceed to greater.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "I.18",
+   "translator": "",
+   "alts": [
+    {
+     "text": "For heaven's sake, practice on small things first, then move on to greater ones.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Know, first, who you are, and then adorn yourself accordingly.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "III.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "First know who you are, and then adorn yourself accordingly.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For reason is not measured by size or height, but by principles.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "I.12",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Reason is not measured by size or height, but by its judgments.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Neither should a ship rely on one small anchor, nor should life rest on a single hope.",
+   "author": "Epictetus",
+   "work": "Fragments",
+   "section": "30",
+   "translator": "",
+   "alts": [
+    {
+     "text": "A ship should not ride on a single anchor, nor a life on a single hope.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For in these matters we must not believe the many, who say that free persons only ought to be educated, but we should rather believe the philosophers who say that the educated only are free.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "II.1.22-23",
+   "translator": "",
+   "alts": [
+    {
+     "text": "On this we should not trust the crowd, who say only the free may be educated, but the philosophers, who say only the educated are free.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "All the difference in the world: for riches are slaves in the house of a wise man, but masters in that of a fool.",
+   "author": "Seneca",
+   "work": "On the Happy Life",
+   "section": "XXVI.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Wealth is a slave in a wise person's house and a master in a fool's.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "No great thing is created suddenly.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "I.15",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Be careful to leave your sons well instructed rather than rich, for the hopes of the instructed are better than the wealth of the ignorant.",
+   "author": "Epictetus",
+   "work": "",
+   "section": "",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Take care to leave your children well educated rather than rich, for the hopes of the educated are worth more than the wealth of the ignorant.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "It is the part of an uneducated person to blame others where he himself fares ill; to blame himself is the part of one whose education has begun; to blame neither another nor his own self is the part of one whose education is already complete.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "5",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Someone with no training blames others for their own troubles. Someone who has begun their training blames themselves. Someone whose training is complete blames no one, not others and not themselves.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The beginning of philosophy is to know the condition of one's own mind.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.",
+   "author": "Democritus",
+   "work": "Fragments",
+   "section": "Democritus, fragment B231",
+   "translator": "",
+   "alts": [
+    {
+     "text": "A sensible person does not grieve over what they lack, but is glad of what they have.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "And do you then, if you wish to be beautiful, young man, labor at this, the acquisition of human excellence?",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "III.1.6-7",
+   "translator": "",
+   "alts": [
+    {
+     "text": "So if you want to be beautiful, young man, work at this: becoming excellent as a human being.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Aye, the willing soul Fate leads, but the unwilling drags along.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "107.11",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Fate leads the willing and drags the unwilling.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "He who has hurt you must be either stronger or weaker than yourself. If he be weaker, spare him: if he be stronger, spare yourself.",
+   "author": "Seneca",
+   "work": "On Anger",
+   "section": "III.5",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Whoever has hurt you is either stronger or weaker than you. If weaker, spare them. If stronger, spare yourself.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "You fear everything, like mortals as you are, and yet you desire everything as if you were immortals.",
+   "author": "Seneca",
+   "work": "On the Shortness of Life",
+   "section": "III.4",
+   "translator": "",
+   "alts": [
+    {
+     "text": "You fear everything as mortals do, and want everything as if you were immortal.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "He who is going to do an injury is already doing it.",
+   "author": "Seneca",
+   "work": "On Anger",
+   "section": "I.3.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Whoever intends to do harm is already doing it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Leisure without study is death; it is a tomb for the living man.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "82.3",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Leisure without study is death, a tomb for the living.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "But it is quality, rather than quantity, that matters; a limited list of reading benefits; a varied assortment serves only for delight.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "45.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "What matters is not how many books you have but how good they are. Focused reading does you good; varied reading entertains.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "No one can wear a mask for long.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "That which is short of perfection must necessarily be unsteady, at one time progressing, at another slipping or growing faint; and it will surely slip back unless it keeps struggling ahead; for if a man slackens at all in zeal and faithful application, he must retrograde.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "71.35",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Whatever falls short of perfection is unsteady: now it advances, now it slips or gives way. It will slip back unless it keeps pressing forward, because the moment a person eases off in effort and steady attention, they lose ground.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Nothing, Lucilius, is ours, except time.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "1.3",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "It is, indeed, nobler by far to live as you would live under the eyes of some good man, always at your side; but nevertheless I am content if you only act, in whatever you do, as you would act if anyone at all were looking on; because solitude prompts us to all kinds of evil.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "25.5",
+   "translator": "",
+   "alts": [
+    {
+     "text": "It is far better to live as though some good person were always watching at your side. But I will be satisfied if you simply do whatever you do as though someone, anyone, were looking on. Being alone tempts us to every kind of wrong.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "What is not good for the swarm is not good for the bee.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VI.54",
+   "translator": "Gerald Rendall",
+   "alts": []
+  },
+  {
+   "quote": "Where life is possible, so too is right life; you live at court, then at court too live aright.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "V.16",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Wherever you can live, you can live well. You live at court; then you can live well at court.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Harvest the present.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VIII.44",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Make a gift of the present to yourself.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "And this you will secure, if you perform each task as though it were your last, free from all waywardness, from passions averse to the dictates of reason, from insincerity, self-love, and discontent with destiny.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "II.5",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "You will manage this if you do each thing as though it were the last act of your life: free of aimlessness, of passion that turns away from reason, of pretense, of self-love, and of resentment at your lot.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Whatever comes upon a man, nature has formed him to bear.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "V.18",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Nothing happens to anyone that they are not formed by nature to bear.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "8",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Do not ask for things to happen as you wish. Wish for them to happen as they do, and your life will go well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "There is only one way to happiness, and let this rule be ready both in the morning and during the day and by night: the rule is not to look towards things which are out of the power of our will, to think that nothing is our own, to give up all things to the Divinity, to Fortune.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "IV.4",
+   "translator": "",
+   "alts": [
+    {
+     "text": "There is one road to happiness, and keep this rule at hand morning, noon and night: stop reaching for what is outside your choice, count nothing as your own, and hand everything over to God and to Fortune.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "If you would be a reader, read; if a writer, write.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "II.18.2",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "For freedom is not acquired by satisfying yourself with what you desire, but by destroying your desire.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "IV.1.175",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Freedom is not won by getting what you desire, but by getting rid of the desire.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For it is impossible for a man to begin to learn that which he thinks that he knows.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "II.17.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "No one can begin to learn what they think they already know.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry. I used to be in passion every day; now every second day; then every third, then every fourth.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "II.18",
+   "translator": "",
+   "alts": [
+    {
+     "text": "If you do not want to be quick to anger, do not feed the habit. Give it nothing to grow on. Keep calm at first, and count the days you have not been angry: 'I used to be angry every day, now every other day, then every third, then every fourth.'",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Favorinus tells us how Epictetus would also say that there were two faults far graver and fouler than any others—inability to bear, and inability to forbear, when we neither patiently bear the blows that must be borne, nor abstain from the things and the pleasures we ought to abstain from.",
+   "author": "Epictetus",
+   "work": "Fragments",
+   "section": "10",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Favorinus reports that Epictetus also used to say there were two faults far worse and uglier than any others: failing to bear and failing to forbear. That is, when we do not patiently endure the wrongs we ought to endure, or do not hold back from the things and pleasures we ought to hold back from.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Every habit and faculty is preserved and increased by correspondent actions.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "II.18.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Every habit and ability is kept up and strengthened by the actions that match it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For nothing that the Will willeth not can hinder or hurt the Will, but itself only can hurt itself.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "III.19.2",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Nothing outside the will can block or harm the will. Only the will can harm itself.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "You may fetter my leg, but my will not even Zeus himself can overpower.",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "section": "I.1.23",
+   "translator": "",
+   "alts": [
+    {
+     "text": "You can put my leg in chains, but my power of choice not even Zeus can overcome.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The reason why we have two ears and only one mouth is that we may listen the more and talk the less.",
+   "author": "Zeno of Citium",
+   "work": "Diogenes Laertius",
+   "section": "VII.23",
+   "translator": "",
+   "alts": [
+    {
+     "text": "We have two ears and one mouth so that we may listen more and talk less.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Better to trip with the feet than with the tongue.",
+   "author": "Zeno of Citium",
+   "work": "Diogenes Laertius",
+   "section": "VII.26",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "It is not possible to live well today unless one thinks of it as his last.",
+   "author": "Musonius Rufus",
+   "work": "Fragments",
+   "section": "Fragment 22",
+   "translator": "",
+   "alts": [
+    {
+     "text": "You cannot live today well unless you treat it as your last.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "I will begin to speak when I am not going to say what were better left unsaid.",
+   "author": "Cato the Younger",
+   "work": "Plutarch",
+   "section": ", Cato the Younger 4.2",
+   "translator": "",
+   "alts": [
+    {
+     "text": "I will begin to speak when what I say is no longer better left unsaid.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "It is tragic for the soul to be apprehensive of the future and wretched in anticipation of wretchedness, consumed with an anxious desire that the objects which give pleasure may remain in its possession to the very end.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "98.6",
+   "translator": "",
+   "alts": [
+    {
+     "text": "It is a miserable thing for the mind to be anxious about the future, unhappy before unhappiness arrives, and consumed by worry that the things it enjoys might not last to the end.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "It is a rough road that leads to the heights of greatness.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "84.13",
+   "translator": "",
+   "alts": [
+    {
+     "text": "The road to the heights of rank and status is a rough one.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Continue to act thus, my dear Lucilius—set yourself free for your own sake; gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "1.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Keep doing this, my dear Lucilius: claim yourself for yourself. Collect and hold on to your time, which up to now has been taken from you, or stolen, or has simply slipped away.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Watch how all things continually change, and accustom yourself to realise that Nature's prime delight is in changing things that are, and making new things in their likeness.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.36",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Keep observing that everything comes about through change, and get used to the thought that Nature loves nothing so much as to alter the things that are and to make new ones of the same kind.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Whatever befalls was fore-prepared for you from all time; the woof of causation was from all eternity weaving the realisation of your being, and that which should befall it.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "X.5",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Whatever happens to you was being prepared for you from the beginning of time. The web of causes was weaving together your existence and this event from all eternity.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "How silly and how strange, to be amazed at anything in life!",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "XII.13",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "How ridiculous, and what a stranger to the world, is anyone surprised at anything in life.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "It is time to recognise that you have within you something higher and more divine than that which produces the affections of sense, or just pulls the strings within.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "XII.19",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "See at last that you have within you something better and more divine than the things that produce your passions and, in a word, pull your strings.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "There is no such obstacle to true living as waiting, which loses to-day while it is depending on the morrow.",
+   "author": "Seneca",
+   "work": "On the Shortness of Life",
+   "section": "IX.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Nothing gets in the way of living more than waiting for what comes next: it depends on tomorrow and throws away today.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Why need we weep over parts of our life? the whole of it calls for tears.",
+   "author": "Seneca",
+   "work": "Consolation to Marcia",
+   "section": "XI.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Why weep over parts of life? The whole of it calls for tears.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "It is not the man who has little, but the man who craves more, that is poor.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "2.6",
+   "translator": "",
+   "alts": [
+    {
+     "text": "It is not the person who has too little who is poor, but the one who craves more.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Hence it is that the larger part of goodness is the will to become good.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "34.3",
+   "translator": "",
+   "alts": [
+    {
+     "text": "A large part of goodness is wanting to become good.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For I am communing with myself on this very topic—that nothing is heavy if one accepts it with a light heart, and that nothing need provoke one’s anger if one does not add to one’s pile of troubles by getting angry.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "123.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "I keep telling myself this: nothing is heavy if you take it up lightly, and nothing need make you angry if you do not add your own anger to it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "For this is your business—to act well the given part, but to choose it belongs to another.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "17",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Your job is to play well the part you are given. Choosing the part belongs to someone else.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "In man's life, time is but a moment; being, a flux; sense is dim; the material frame corruptible; soul, an eddy of breath; fortune a thing inscrutable, and fame precarious.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "II.17",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "In human life, time is a point, substance a flow, perception dim, the body prone to decay, the soul a whirl, fortune hard to predict, and fame uncertain.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Every material thing fast vanishes into the sum of being; and every cause is quickly re-assumed into the universal reason; and the memory of everything is quickly buried beneath eternity.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.10",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Everything material soon disappears into the substance of the whole. Every cause is soon taken back into the reason of the universe. And the memory of everything is soon buried in eternity.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Everything — horse, vine, or what not — exists for some end. Marvel not that even the Sun says, 'I have a work to do,' and so too the other gods. What then is yours? Pleasure? Is the thought tolerable?",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VIII.19",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Everything exists for some purpose: a horse, a vine. Why be surprised? Even the Sun will say, 'I was made for a task,' and so will the other gods. What were you made for, then? For pleasure? See whether the thought will stand.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Time is a river, the mighty current of created things. No sooner is a thing in sight, than it is swept past, and another comes sweeping on, and will anon be by.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "IV.43",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Time is a river of passing events, and its current is strong. No sooner is a thing in sight than it is swept past, and another is carried along in its place, and that too will be swept away.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Keep in mind that it is not he who gives abuse or blows who affronts, but the view we take of these things as insulting.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "20",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Remember that it is not the person who abuses you or hits you who insults you, but your judgment that these things are insulting.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "If you would not have a man flinch when the crisis comes, train him before it comes.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "18.6",
+   "translator": "",
+   "alts": [
+    {
+     "text": "If you want someone not to flinch when the crisis comes, train them before it comes.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "He who has learned to die has unlearned slavery; he is above any external power, or, at any rate, he is beyond it.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "26.10",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Whoever has learned how to die has unlearned how to be a slave. They are above all power, or at least beyond its reach.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "I neither know nor think that I know.",
+   "author": "Socrates",
+   "work": "Apology 21d",
+   "section": "",
+   "translator": "",
+   "alts": [
+    {
+     "text": "I do not know, and I do not think I know.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Wonder is the feeling of a philosopher, and philosophy begins in wonder.",
+   "author": "Socrates",
+   "work": "Theaetetus 155d",
+   "section": "",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Wonder is what a philosopher feels, and philosophy begins in wonder.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "He who is unable to live in society, or who has no need because he is sufficient for himself, must be either a beast or a god.",
+   "author": "Aristotle",
+   "work": "Politics",
+   "section": "I.2",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Anyone who cannot live in society, or who has no need to because they are sufficient to themselves, must be either a beast or a god.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The roots of education are bitter, but the fruit is sweet.",
+   "author": "Aristotle",
+   "work": "Diogenes Laertius",
+   "section": "V.18",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "The least initial deviation from the truth is multiplied later a thousandfold.",
+   "author": "Aristotle",
+   "work": "On the Heavens",
+   "section": "I.5",
+   "translator": "",
+   "alts": [
+    {
+     "text": "The smallest step away from the truth at the start is multiplied a thousand times later on.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Poverty is the parent of revolution and crime.",
+   "author": "Aristotle",
+   "work": "Politics",
+   "section": "II.6",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "What is a friend? A single soul dwelling in two bodies.",
+   "author": "Aristotle",
+   "work": "Diogenes Laertius",
+   "section": "V.20",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Without friends no one would choose to live, though he had all other goods.",
+   "author": "Aristotle",
+   "work": "Nicomachean Ethics",
+   "section": "VIII.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "No one would choose to live without friends, even with every other good thing.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "God, grant me the serenity to accept the things I cannot change, the courage to change the things I can, and the wisdom to know the difference.",
+   "author": "The Serenity Prayer",
+   "work": "attributed to Reinhold Niebuhr",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "There are things which are within our power, and there are things which are beyond our power. Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own. Beyond our power are body, property, reputation, office, and, in one word, whatever are not properly our own affairs.",
+   "author": "Epictetus",
+   "work": "Enchiridion",
+   "section": "1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Some things are in our power and some are not. In our power are our opinions, our aims, our desires and aversions: in a word, whatever is our own doing. Not in our power are our body, our property, our reputation and our position: in a word, whatever is not our own doing.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "In the morning, when you feel loth to rise, fall back upon the thought 'I am rising for man's work. Why make a grievance of setting about that for which I was born, and for sake of which I have been brought into the world? Is the end of my existence to lie snug in the blankets and keep warm?'",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "V.1",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "In the morning, when you struggle to get up, keep this thought ready: 'I am getting up to do the work of a human being. Why am I complaining, if I am on my way to do what I exist for and what I was put in the world for? Or was I made for this, to lie under the blankets and keep warm?'",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "The mark of a moderate man is freedom from his own ideas.",
+   "author": "Lao Tzu",
+   "work": "Tao Te Ching, trans. Stephen Mitchell",
+   "section": "Tao Te Ching 59",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Fortune favors the bold.",
+   "author": "Virgil",
+   "work": "Aeneid",
+   "section": "X.284",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Be pitiful, for every man is fighting a hard battle.",
+   "author": "Ian Maclaren",
+   "work": "",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Let us cultivate our garden.",
+   "author": "Voltaire",
+   "work": "Candide",
+   "section": ", ch. 30",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+   "author": "Will Durant",
+   "work": "The Story of Philosophy",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Courage is rightly esteemed the first of human qualities, because, as has been said, it is the quality which guarantees all others.",
+   "author": "Winston Churchill",
+   "work": "",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Grasp the subject, the words will follow.",
+   "author": "Cato the Elder",
+   "work": "",
+   "section": "",
+   "translator": "",
+   "alts": []
+  },
+  {
+   "quote": "Know thyself.",
+   "author": "Delphic maxim",
+   "work": "Pausanias X.24.1; Plato, Protagoras 343b",
+   "section": "",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Know yourself.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "We should not spoil what we have by desiring what we have not, but remember that what we have too was the gift of fortune.",
+   "author": "Epicurus",
+   "work": "Vatican Sayings",
+   "section": "35",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Do not spoil what you have by wanting what you do not have. Remember that what you have now was once among the things you only hoped for.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Do not do to others that which angers you when they do it to you.",
+   "author": "Isocrates",
+   "work": "Isocrates, Nicocles",
+   "section": "61",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Do not do to others what angers you when they do it to you.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Pardon one offense, and you encourage the commission of many more.",
+   "author": "Publilius Syrus",
+   "work": "Publilius Syrus, Sentences",
+   "section": "",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Forgive one offense and you invite many more.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "As one dead, and who has heretofore not found life, resolve to live out what is left in nature's way, as a gift of grace.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "VII.56",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Think of yourself as someone who has died, whose life up to now is over. Live what remains as a bonus, in keeping with nature.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "How many people have without your knowledge stolen parts of your life from you, how much you have lost.",
+   "author": "Seneca",
+   "work": "On the Shortness of Life",
+   "section": "III.3",
+   "translator": "",
+   "alts": [
+    {
+     "text": "How many people have robbed you of your life without your noticing what you were losing.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Thus it is: we do not receive a short life, but we make it a short one, and we are not poor in days, but wasteful of them. … Life is long enough, if you know how to use it.",
+   "author": "Seneca",
+   "work": "On the Shortness of Life",
+   "section": "I.4 + II.1",
+   "translator": "",
+   "alts": [
+    {
+     "text": "So it is: the life we are given is not short, but we make it short. We are not poor in life; we are wasteful of it. … Life is long, if you know how to use it.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Death is not an evil; why need you ask? Death alone is the equal privilege of mankind.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "123.16",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Death is not an evil. What is it, you ask? The one right that all of humanity holds equally.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Let sleep not come upon thy languid eyes Before each daily action thou hast scann’d; What’s done amiss, what done, what left undone; From first to last examine all, and then Blame what is wrong, in what is right rejoice.",
+   "author": "The Golden Verses",
+   "work": "quoted by Epictetus",
+   "section": "Epictetus, Discourses III.10.2-3",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Do not let sleep close your tired eyes until you have gone over each thing you did today: Where did I go wrong? What did I do? What duty did I leave undone? Begin from the first and go through them all. Then blame yourself for what was done badly, and be glad of what was done well.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Let us go to our sleep with joy and gladness; let us say: I have lived; the course which Fortune set for me is finished.",
+   "author": "Seneca",
+   "work": "Letters",
+   "section": "12.9",
+   "translator": "",
+   "alts": [
+    {
+     "text": "Let us go to sleep glad and cheerful, saying: I have lived, and I have finished the course Fortune gave me.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
+   ]
+  },
+  {
+   "quote": "Bethink thee often of the swiftness with which things that are or come to be sweep past and disappear.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations",
+   "section": "V.23",
+   "translator": "Gerald Rendall",
+   "alts": [
+    {
+     "text": "Think often of how quickly everything that exists, and everything coming into being, is swept past and carried away.",
+     "translator": "the Marcus app (plain-English rendering)",
+     "app": true
+    }
    ]
   }
  ],

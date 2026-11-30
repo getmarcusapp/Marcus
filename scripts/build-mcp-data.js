@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadModule } = require('./build-quote-checker');
 
+const { APP_CREDIT, poolPassages } = require('./app-wordings.js');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'api', '_data', 'quotes.js');
 
@@ -26,8 +27,17 @@ function data() {
   return {
     corpus: STOIC_QUOTES.map(q => ({
       id: q.id, quote: q.quote, author: q.author, work: q.work || '', section: q.source || '',
-      translator: q.translator || '', alts: q.alts || [],
+      translator: q.translator || '',
+      // The app's plain-English rendering is one more wording a person may
+      // paste. `app: true` makes the answer say whose words they are.
+      alts: [...(q.alts || []), ...(q.plain ? [{ text: q.plain, translator: APP_CREDIT, app: true }] : [])],
       themes: q.themes || [], virtues: q.virtues || [],
+    })),
+    // The app's daily-quote passages the cited corpus does not hold. Checked
+    // against, never counted as cited passages, never returned by find_quotes.
+    extra: poolPassages().map(p => ({
+      quote: p.quote, author: p.author, work: p.work, section: p.section, translator: p.translator,
+      alts: p.plain ? [{ text: p.plain, translator: APP_CREDIT, app: true }] : [],
     })),
     mis: MISATTRIBUTIONS.map(m => ({
       id: m.id, text: m.text, credited: m.credited, actual: m.actual || '', note: m.note, confidence: m.confidence,

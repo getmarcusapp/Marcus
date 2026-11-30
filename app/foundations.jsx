@@ -42,8 +42,16 @@ export default function FoundationsScreen() {
   // clears that letter's Dispatches nudge; notify once the read is persisted so
   // the More tab dot updates immediately.
   useEffect(() => {
-    markLetterRead(letterNum).then(() => notifyDispatchesChanged());
-    track('letter_read', { letter: letterNum });
+    // Counts only: which letter, whether it was a first reading, how many are
+    // read so far, and how many days into the series this device is. Enough to
+    // see where people stop, and whether anyone finishes.
+    Promise.all([markLetterRead(letterNum), getFoundationsState()]).then(([r, st]) => {
+      notifyDispatchesChanged();
+      // `which` repeats the letter as text: the dashboard only breaks down text
+      // values, and gave a median for the number, which hid where people stop.
+      track('letter_read', { letter: letterNum, which: 'letter-' + letterNum, first: r.first ? 1 : 0, read: r.read, day: Math.min(30, st.daysSinceStart + 1) });
+      if (r.finished) track('foundations_finished', { day: Math.min(30, st.daysSinceStart + 1) });
+    });
   }, [letterNum]);
 
   const hasNext = letterNum < FOUNDATIONS_LETTERS.length;

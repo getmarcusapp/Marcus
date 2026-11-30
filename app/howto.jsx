@@ -52,6 +52,10 @@ const sections = [
     content: 'Marcus can put the day\'s passage where you will see it without opening the app: on your Home Screen and on your Lock Screen.\n\nHome Screen: Touch and hold an empty spot until the apps jiggle, tap Edit, then Add Widget. Search for Marcus and pick a size. Small, medium, and large all show the same passage as your Practice tab, and change at midnight.\n\nLock Screen: Touch and hold the Lock Screen, tap Customize, then choose the Lock Screen. Tap Add Widgets and choose Marcus. The rectangle shows a short passage, the circle is a skull that opens the app, and the line above the clock holds a one-line passage.\n\nThe Lock Screen is small, and a quotation cut off to fit is a misquotation. So on days when the day\'s passage is too long, the Lock Screen shows a shorter one instead.\n\nOpen Marcus at least once every two weeks and the widgets stay current on their own.',
   },
   {
+    title: 'The passages and their wording',
+    content: 'Every passage in Marcus comes from a real work and can be traced to its book and section. Nothing is credited to someone who did not write it.\n\nMost ancient passages are shown in plain modern English, in a rendering made for this app. The translations that are free to use were written between 1860 and 1928 and are hard going today, so each passage has been put into current English, clause for clause, and checked against the original and a published translation.\n\nThese renderings are ours. They are not the words of any published translator. Lines written in English, such as Emerson or Thoreau, are quoted exactly as written.\n\nTo see the published translation behind any line, paste it into the quote checker at getmarcus.app.',
+  },
+  {
     title: 'About streaks',
     content: 'Marcus tracks three streak metrics:\n\nCurrent streak: Your active run of consecutive days completing the full daily practice: compass, daily reading, morning journal, and evening journal. A day must be fully sealed (all four) to count.\n\nLongest streak: Your best ever run. This never resets.\n\nTotal days practiced: Your cumulative count of fully sealed days, ever.\n\nGrace day: Missing a single day does not break your streak. Marcus carries you forward. If you miss two days in a row, the current streak resets. Your longest and total are preserved.\n\nIf you break your current streak, the app won\'t berate you. The Stoic response to a missed day is simple: begin again.',
   },
@@ -135,7 +139,7 @@ export default function HowToScreen() {
         </View>
 
         <View style={s.footer}>
-          <Text style={s.footerQuote}>“No more mere talk of what the good man should be. Be it!”</Text>
+          <Text style={s.footerQuote}>“No more talk about what a good person should be. Be one.”</Text>
           <Text style={s.footerAttr}>Marcus Aurelius · Meditations</Text>
         </View>
 

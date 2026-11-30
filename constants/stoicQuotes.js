@@ -28,7 +28,7 @@ export const STOIC_QUOTES = [
   // ─── MARCUS AURELIUS · Meditations ───────────────────────────────────────
   {
     id: 'aurelius-meditations-2-1-difficult-people',
-    quote: "When you wake, say to yourself — To-day I shall encounter meddling, ingratitude, violence, cunning, malice, self-seeking; all of them the results of men not knowing what is good and what is evil.",
+    quote: "When you wake, say to yourself — To-day I shall encounter meddling, ingratitude, violence, cunning, malice, self-seeking; all of them the results of men not knowing what is good and what is evil.", plain: "First thing in the morning, say to yourself: I will meet people who are meddling, ungrateful, overbearing, deceitful, envious and unsociable. All of this has come upon them through ignorance of what is good and what is evil.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "II.1",
@@ -40,7 +40,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-5-1-do-the-work',
-    quote: "In the morning, when you feel loth to rise, fall back upon the thought 'I am rising for man's work. Why make a grievance of setting about that for which I was born, and for sake of which I have been brought into the world?'",
+    quote: "In the morning, when you feel loth to rise, fall back upon the thought 'I am rising for man's work. Why make a grievance of setting about that for which I was born, and for sake of which I have been brought into the world?'", plain: "In the morning, when you struggle to get up, keep this thought ready: 'I am getting up to do the work of a human being. Why am I complaining, if I am on my way to do what I exist for and what I was put in the world for?'",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "V.1",
@@ -52,7 +52,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-5-20-impediment',
-    quote: "For the understanding modifies and converts every hindrance to action into furtherance of its prime aim; so that checks to action actually advance it, and obstacles in the way promote progress.",
+    quote: "For the understanding modifies and converts every hindrance to action into furtherance of its prime aim; so that checks to action actually advance it, and obstacles in the way promote progress.", plain: "The mind turns whatever blocks its action to its own purpose. What hinders the work ends up advancing it, and the obstacle on the road helps you along it.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "V.20",
@@ -64,7 +64,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-6-6-revenge',
-    quote: "Not to do likewise is the best revenge.",
+    quote: "Not to do likewise is the best revenge.", plain: "The best way to avenge yourself is not to become like the wrongdoer.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VI.6",
@@ -76,7 +76,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-7-59-fountain',
-    quote: "Dig within. Within is the fountain of good; ever dig, and it will ever well forth water.",
+    quote: "Dig within. Within is the fountain of good; ever dig, and it will ever well forth water.", plain: "Dig within. The spring of good is there, and it can always flow if you always dig.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.59",
@@ -88,7 +88,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-8-47-judgment',
-    quote: "If you are pained by anything without, it is not the thing agitates you, but your own judgment concerning the thing; and this it is in your own power to efface.",
+    quote: "If you are pained by anything without, it is not the thing agitates you, but your own judgment concerning the thing; and this it is in your own power to efface.", plain: "If something outside you is causing you pain, it is not the thing itself that troubles you but your judgment about it, and that you can wipe out right now.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VIII.47",
@@ -100,7 +100,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-10-16-be-good',
-    quote: "No more mere talk of what the good man should be. Be it!",
+    quote: "No more mere talk of what the good man should be. Be it!", plain: "No more talk about what a good person should be. Be one.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "X.16",
@@ -112,7 +112,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-4-3-retreat',
-    quote: "Men seek retirement in country house, on shore or hill; and you too know full well what that yearning means. Surely a very simple wish; for at what hour you will, you can retire into yourself.",
+    quote: "Men seek retirement in country house, on shore or hill; and you too know full well what that yearning means. Surely a very simple wish; for at what hour you will, you can retire into yourself.", plain: "People look for retreats in the country, by the sea, in the hills, and you too are in the habit of longing for such things. But this is altogether the mark of a very ordinary mind, since you can retreat into yourself whenever you choose.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "IV.3",
@@ -124,7 +124,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-4-7-injury',
-    quote: "Get rid of the assumption, and therewith you get rid of the sense 'I am an injured man'; get rid of the sense of injury, you get rid of the injury itself.",
+    quote: "Get rid of the assumption, and therewith you get rid of the sense 'I am an injured man'; get rid of the sense of injury, you get rid of the injury itself.", plain: "Drop the judgment, and the thought 'I have been harmed' goes with it. Drop that thought, and the harm itself is gone.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "IV.7",
@@ -136,7 +136,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-2-14-present',
-    quote: "Though you live three thousand years, ay or three million, no man, remember, can lose another life than that which he now lives, or live another than that which he now loses.",
+    quote: "Though you live three thousand years, ay or three million, no man, remember, can lose another life than that which he now lives, or live another than that which he now loses.", plain: "Even if you were to live three thousand years, or ten thousand times as long, remember that no one loses any life but the one they are living, or lives any life but the one they are losing.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "II.14",
@@ -148,7 +148,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-3-10-quickly-leave',
-    quote: "Reject the view — and straightway, you are whole. Who hinders the rejection?",
+    quote: "Reject the view — and straightway, you are whole. Who hinders the rejection?", plain: "Cast out the judgment and you are saved. What, then, prevents you from casting it out?",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "XII.25",
@@ -160,7 +160,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-12-17-not-vexed',
-    quote: "If it is not your duty, do not do it: if it is not true, do not say it.",
+    quote: "If it is not your duty, do not do it: if it is not true, do not say it.", plain: "If it is not right, do not do it. If it is not true, do not say it.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "XII.17",
@@ -172,7 +172,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-9-29-do-the-good',
-    quote: "Do not waste what is left of life in regarding other men, except when bent upon some unselfish gain.",
+    quote: "Do not waste what is left of life in regarding other men, except when bent upon some unselfish gain.", plain: "Do not waste what is left of your life thinking about other people, unless it serves the common good.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "III.4",
@@ -184,7 +184,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-7-69-perfection',
-    quote: "Herein is the way of perfection — to live out each day as one's last, with no fever, no torpor, and no acting a part.",
+    quote: "Herein is the way of perfection — to live out each day as one's last, with no fever, no torpor, and no acting a part.", plain: "This is the mark of a perfected character: to live each day as if it were your last, without frenzy, without sluggishness, and without pretending.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.69",
@@ -196,7 +196,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-2-5-roman',
-    quote: "Every hour staunchly, as a Roman and a man, resolve to do the work in hand, with scrupulous and unaffected dignity, affectionately, freely, justly; securing respite for yourself from all other intruding regards.",
+    quote: "Every hour staunchly, as a Roman and a man, resolve to do the work in hand, with scrupulous and unaffected dignity, affectionately, freely, justly; securing respite for yourself from all other intruding regards.", plain: "Every hour, resolve firmly, as a Roman and a man, to do what is in front of you with careful and unpretentious dignity, with affection, freedom and justice, and to give yourself rest from every other thought.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "II.5",
@@ -210,7 +210,7 @@ export const STOIC_QUOTES = [
   // ─── EPICTETUS · Enchiridion + Discourses ────────────────────────────────
   {
     id: 'epictetus-enchiridion-1-control',
-    quote: "Of things, some are in our power and others not. In our power are opinion, pursuit, desire, aversion, and, in one word, whatever are our own actions. Not in our power are body, property, reputation, command, and, in one word, whatever are not our own actions.",
+    quote: "Of things, some are in our power and others not. In our power are opinion, pursuit, desire, aversion, and, in one word, whatever are our own actions. Not in our power are body, property, reputation, command, and, in one word, whatever are not our own actions.", plain: "Some things are in our power and some are not. In our power are our opinions, our aims, our desires and aversions: in a word, whatever is our own doing. Not in our power are our body, our property, our reputation and our position: in a word, whatever is not our own doing.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "1",
@@ -230,7 +230,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-8-wish',
-    quote: "Do not seek to have everything that happens happen as you wish, but wish for everything to happen as it actually does happen, and your life will be serene.",
+    quote: "Do not seek to have everything that happens happen as you wish, but wish for everything to happen as it actually does happen, and your life will be serene.", plain: "Do not ask for things to happen as you wish. Wish for them to happen as they do, and your life will go well.",
     author: 'Epictetus',
     work: 'Enchiridion',
     source: '8',
@@ -240,7 +240,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-46-philosopher',
-    quote: "On no occasion call yourself a philosopher, and do not, for the most part, talk among laymen about your philosophic principles, but do what follows from your principles.",
+    quote: "On no occasion call yourself a philosopher, and do not, for the most part, talk among laymen about your philosophic principles, but do what follows from your principles.", plain: "Never call yourself a philosopher, and do not talk much among ordinary people about your principles. Do what follows from them.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "46",
@@ -250,7 +250,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-33-character',
-    quote: "Lay down for yourself, at the outset, a certain stamp and type of character for yourself, which you are to maintain whether you are by yourself or are meeting with people.",
+    quote: "Lay down for yourself, at the outset, a certain stamp and type of character for yourself, which you are to maintain whether you are by yourself or are meeting with people.", plain: "Settle right now on a character and a pattern for yourself, and keep to it whether you are alone or with other people.",
     author: 'Epictetus',
     work: 'Enchiridion',
     source: '33',
@@ -260,7 +260,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-21-death',
-    quote: "Let death and exile, and all other things which appear terrible, be daily before your eyes, but most of all death; and you will never entertain any abject thought, nor too eagerly covet anything.",
+    quote: "Let death and exile, and all other things which appear terrible, be daily before your eyes, but most of all death; and you will never entertain any abject thought, nor too eagerly covet anything.", plain: "Keep death and exile and everything else that seems terrible before your eyes every day, death most of all. Then you will never have a base thought or want anything too much.",
     author: 'Epictetus',
     work: 'Enchiridion',
     source: '21',
@@ -269,7 +269,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-discourses-3-23-be-then-do',
-    quote: "First say to yourself what you would be; and then do what you have to do.",
+    quote: "First say to yourself what you would be; and then do what you have to do.", plain: "First tell yourself what kind of person you want to be, then act accordingly in everything you do.",
     author: 'Epictetus',
     work: 'Discourses',
     source: 'III.23',
@@ -284,7 +284,7 @@ export const STOIC_QUOTES = [
     // the line the newsletter needed was the real one this chapter begins with.
     // Verified verbatim against Oldfather (Loeb, 1925), November 2026 audit.
     id: 'epictetus-discourses-1-24-difficulties',
-    quote: "It is difficulties that show what men are.",
+    quote: "It is difficulties that show what men are.", plain: "Difficulties show what people are made of.",
     author: 'Epictetus',
     work: 'Discourses',
     source: 'I.24',
@@ -294,7 +294,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-discourses-4-1-freedom',
-    quote: "He is free who lives as he wills, who is subject neither to compulsion, nor hindrance, nor force, whose choices are unhampered, whose desires attain their end, whose aversions do not fall into what they would avoid.",
+    quote: "He is free who lives as he wills, who is subject neither to compulsion, nor hindrance, nor force, whose choices are unhampered, whose desires attain their end, whose aversions do not fall into what they would avoid.", plain: "A person is free who lives as they wish, who cannot be compelled, hindered or forced, whose choices are unobstructed, who gets what they desire and does not fall into what they want to avoid.",
     author: 'Epictetus',
     work: "Discourses",
     source: "IV.1",
@@ -304,7 +304,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-discourses-1-1-prohaeresis',
-    quote: "I must die. If forthwith, I die; and if a little later, I will take lunch now, since the hour for lunch has come, and afterwards I will die at the appointed time.",
+    quote: "I must die. If forthwith, I die; and if a little later, I will take lunch now, since the hour for lunch has come, and afterwards I will die at the appointed time.", plain: "I must die. If now, then I die now. If a little later, then I will eat lunch now, since it is lunchtime, and die afterward when the time comes.",
     author: 'Epictetus',
     work: "Discourses",
     source: "I.1",
@@ -314,7 +314,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-43-handles',
-    quote: "Everything has two handles: one by which it may be borne, another by which it cannot.",
+    quote: "Everything has two handles: one by which it may be borne, another by which it cannot.", plain: "Everything has two handles: one you can carry it by, and one you cannot.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "43",
@@ -336,7 +336,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-1-time',
-    quote: "Nothing is ours, except time. We were entrusted by nature with the ownership of this single thing, so fleeting and slippery that anyone who will can oust us from possession.",
+    quote: "Nothing is ours, except time. We were entrusted by nature with the ownership of this single thing, so fleeting and slippery that anyone who will can oust us from possession.", plain: "Everything else belongs to others; only time is ours. Nature gave us ownership of this one fleeting, slippery thing, and anyone who likes can push us out of it.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "1",
@@ -345,7 +345,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-1-vindicate-yourself',
-    quote: "Set yourself free for your own sake; gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.",
+    quote: "Set yourself free for your own sake; gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.", plain: "Claim yourself for yourself. Collect and hold on to your time, which up to now has been taken from you, or stolen, or has simply slipped away.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "1",
@@ -354,7 +354,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-shortness-of-life-busy',
-    quote: "We do not have a very short time assigned to us, but we lose a great deal of it: life is long enough to carry out the most important projects: we have an ample portion, if we do but arrange the whole of it aright",
+    quote: "We do not have a very short time assigned to us, but we lose a great deal of it: life is long enough to carry out the most important projects: we have an ample portion, if we do but arrange the whole of it aright", plain: "We are not given a short life; we waste a great deal of it. Life is long enough to accomplish the greatest things, and we are given plenty, if only we invest all of it well.",
     author: 'Seneca',
     work: "On the Shortness of Life",
     source: "1.3",
@@ -364,7 +364,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-47-fortune',
-    quote: "He who fears death will never act as becomes a living man.",
+    quote: "He who fears death will never act as becomes a living man.", plain: "Whoever fears death will never do anything worthy of a living person.",
     author: 'Seneca',
     work: "On Tranquillity of Mind",
     source: "11.6",
@@ -374,7 +374,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-2-everywhere-nowhere',
-    quote: "Everywhere means nowhere. When a person spends all his time in foreign travel, he ends by having many acquaintances, but no friends.",
+    quote: "Everywhere means nowhere. When a person spends all his time in foreign travel, he ends by having many acquaintances, but no friends.", plain: "Whoever is everywhere is nowhere. A life spent on the road gives you many places to stay and no friendships.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "2.2",
@@ -384,7 +384,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-on-anger-3-36-self-examination',
-    quote: "I shall keep watching myself continually, and—a most useful habit—shall review each day. For this is what makes us wicked: that no one of us looks back over his own life.",
+    quote: "I shall keep watching myself continually, and—a most useful habit—shall review each day. For this is what makes us wicked: that no one of us looks back over his own life.", plain: "From now on I will keep watch over myself and, most useful of all, review each day. What makes us so bad is that none of us looks back over our own life.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "83.2",
@@ -394,7 +394,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-101-each-day',
-    quote: "Therefore, let us so order our minds as if we had come to the very end. Let us postpone nothing. Let us balance life’s account every day.",
+    quote: "Therefore, let us so order our minds as if we had come to the very end. Let us postpone nothing. Let us balance life’s account every day.", plain: "So let us set our minds in order as though we had reached the end. Let us put nothing off. Let us settle life's account every day.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "101.7",
@@ -404,7 +404,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-26-rehearse-death',
-    quote: "“Think on death.” In saying this, he bids us think on freedom. He who has learned to die has unlearned slavery; he is above any external power, or, at any rate, he is beyond it.",
+    quote: "“Think on death.” In saying this, he bids us think on freedom. He who has learned to die has unlearned slavery; he is above any external power, or, at any rate, he is beyond it.", plain: "'Rehearse death.' Whoever says this is telling us to rehearse freedom. Whoever has learned how to die has unlearned how to be a slave. They are above all power, or at least beyond its reach.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "26.10",
@@ -416,7 +416,7 @@ export const STOIC_QUOTES = [
   // ─── HERACLITUS · Fragments ──────────────────────────────────────────────
   {
     id: 'heraclitus-fragment-character',
-    quote: "Man’s character is his fate.",
+    quote: "Man’s character is his fate.", plain: "A person's character is their fate.",
     author: 'Heraclitus',
     work: 'Fragments',
     source: "DK 119 (Burnet fr. 121)",
@@ -426,17 +426,17 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'heraclitus-fragment-river',
-    quote: "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.",
+    quote: "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.", plain: "You cannot step twice into the same river, for new waters are always flowing in upon you.",
     author: 'Heraclitus',
     work: 'Fragments',
-    source: "DK 91 (Burnet fr. 41, 42)",
+    source: "DK B91 and B12 (Burnet fr. 41, 42)",
     translator: "John Burnet",
     virtues: ['wisdom'],
     themes: ['change', 'impermanence'],
   },
   {
     id: 'heraclitus-fragment-thunderbolt',
-    quote: "Eyes and ears are bad witnesses to men if they have souls that understand not their language.",
+    quote: "Eyes and ears are bad witnesses to men if they have souls that understand not their language.", plain: "Eyes and ears are poor witnesses for people whose souls do not understand their language.",
     author: 'Heraclitus',
     work: 'Fragments',
     source: "DK 107 (Burnet fr. 4)",
@@ -457,7 +457,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'socrates-apology-fearing-death',
-    quote: "For to fear death, my friends, is only to think ourselves wise, without being wise: for it is to think that we know what we do not know.",
+    quote: "For to fear death, my friends, is only to think ourselves wise, without being wise: for it is to think that we know what we do not know.", plain: "To fear death, my friends, is only to think yourself wise when you are not, for it is to think you know what you do not know.",
     author: 'Socrates',
     work: "Plato's Apology",
     source: "29a",
@@ -467,7 +467,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'socrates-apology-wisest',
-    quote: "I am wiser than this man; for neither of us really knows anything fine and good, but this man thinks he knows something when he does not, whereas I, as I do not know anything, do not think I do either.",
+    quote: "I am wiser than this man; for neither of us really knows anything fine and good, but this man thinks he knows something when he does not, whereas I, as I do not know anything, do not think I do either.", plain: "I am wiser than this man. Probably neither of us knows anything fine and good, but he thinks he knows something when he does not, while I, since I do not know, do not think I do either.",
     author: 'Socrates',
     work: "Plato's Apology",
     source: '21d',
@@ -479,7 +479,7 @@ export const STOIC_QUOTES = [
   // ─── ARISTOTLE · Nicomachean Ethics ──────────────────────────────────────
   {
     id: 'aristotle-ethics-virtue-mean',
-    quote: "Virtue, then, is a state of character concerned with choice, lying in a mean, i.e. the mean relative to us, this being determined by a rational principle, and by that principle by which the man of practical wisdom would determine it.",
+    quote: "Virtue, then, is a state of character concerned with choice, lying in a mean, i.e. the mean relative to us, this being determined by a rational principle, and by that principle by which the man of practical wisdom would determine it.", plain: "Virtue, then, is a settled disposition concerned with choice. It lies in a mean that is relative to us, a mean defined by reason, in the way a person of practical wisdom would define it.",
     author: 'Aristotle',
     work: "Nicomachean Ethics",
     source: "II.6 (1106b36)",
@@ -491,7 +491,7 @@ export const STOIC_QUOTES = [
   // ─── CICERO · De Officiis ────────────────────────────────────────────────
   {
     id: 'cicero-de-officiis-foundation',
-    quote: "The foundation of justice is good faith — that is, truth and fidelity to promises and agreements.",
+    quote: "The foundation of justice is good faith — that is, truth and fidelity to promises and agreements.", plain: "The foundation of justice is good faith: being true to your word and keeping your agreements.",
     author: 'Cicero',
     work: 'On Duties',
     source: 'I.7',
@@ -500,7 +500,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'cicero-tusculan-disputations-mind',
-    quote: "As a field, although it may be naturally fruitful, cannot produce a crop without dressing, so neither can the mind without education; such is the weakness of either without the other.",
+    quote: "As a field, although it may be naturally fruitful, cannot produce a crop without dressing, so neither can the mind without education; such is the weakness of either without the other.", plain: "A field, however fertile, cannot bear a crop without cultivation, and neither can a mind without teaching. Each is weak without the other.",
     author: 'Cicero',
     work: "Tusculan Disputations",
     source: "II.5 (II.13)",
@@ -542,16 +542,16 @@ export const STOIC_QUOTES = [
   // ─── MONTAIGNE · Essays ──────────────────────────────────────────────────
   {
     id: 'montaigne-essays-fear',
-    quote: "He who fears he shall suffer, already suffers what he fears.",
+    quote: "He who fears he shall suffer, already suffers what he fears.", plain: "Whoever fears they will suffer already suffers from what they fear.",
     author: 'Montaigne',
     work: 'Essays',
-    source: 'III.12',
+    source: 'III.13',
     virtues: ['courage', 'wisdom'],
     themes: ['fear', 'anxiety'],
   },
   {
     id: 'montaigne-essays-life-and-virtue',
-    quote: "The most manifest sign of wisdom is a continual cheerfulness; her state is like that of things in the regions above the moon, always clear and serene.",
+    quote: "The most manifest sign of wisdom is a continual cheerfulness; her state is like that of things in the regions above the moon, always clear and serene.", plain: "The clearest mark of wisdom is a steady joy. Her state is like that of things above the moon: always serene.",
     author: 'Montaigne',
     work: "Essays",
     source: "I.26 \"Of the education of children\" (Cotton I.25)",
@@ -563,7 +563,7 @@ export const STOIC_QUOTES = [
   // ─── BOETHIUS · Consolation of Philosophy ────────────────────────────────
   {
     id: 'boethius-consolation-fortune',
-    quote: "I know how Fortune is ever most friendly and alluring to those whom she strives to deceive, until she overwhelms them with grief beyond bearing, by deserting them when least expected.",
+    quote: "I know how Fortune is ever most friendly and alluring to those whom she strives to deceive, until she overwhelms them with grief beyond bearing, by deserting them when least expected.", plain: "I know how Fortune is always most friendly and charming to those she means to deceive, until she abandons them when they least expect it and leaves them in unbearable grief.",
     author: 'Boethius',
     work: 'The Consolation of Philosophy',
     source: 'Book II',
@@ -573,7 +573,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'boethius-consolation-stillness',
-    quote: "Nothing is miserable but what is thought so, and contrariwise, every estate is happy if he that bears it be content.",
+    quote: "Nothing is miserable but what is thought so, and contrariwise, every estate is happy if he that bears it be content.", plain: "Nothing is miserable unless you think it so, and any lot is a happy one to the person who bears it calmly.",
     author: 'Boethius',
     work: 'The Consolation of Philosophy',
     source: 'Book II',
@@ -595,7 +595,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'laozi-ttc-64-journey',
-    quote: "The tree which fills the arms grew from the tiniest sprout; the tower of nine storeys rose from a (small) heap of earth; the journey of a thousand li commenced with a single step.",
+    quote: "The tree which fills the arms grew from the tiniest sprout; the tower of nine storeys rose from a (small) heap of earth; the journey of a thousand li commenced with a single step.", plain: "A tree too big to put your arms around grew from the tiniest shoot. A tower nine stories high rose from a small heap of earth. A journey of a thousand miles began with a single step.",
     author: 'Lao Tzu',
     work: "Tao Te Ching",
     source: "64",
@@ -617,7 +617,7 @@ export const STOIC_QUOTES = [
   // ─── CONFUCIUS · Analects ────────────────────────────────────────────────
   {
     id: 'confucius-analects-wisdom-knowledge',
-    quote: "When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;-- this is knowledge.",
+    quote: "When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;-- this is knowledge.", plain: "When you know something, to hold that you know it, and when you do not know, to admit that you do not: this is knowledge.",
     author: 'Confucius',
     work: "Analects",
     source: "2.17",
@@ -661,7 +661,7 @@ export const STOIC_QUOTES = [
   // ─── MARCUS AURELIUS · Meditations (more) ────────────────────────────────
   {
     id: 'aurelius-meditations-2-4-time',
-    quote: "Think how long you have gone on postponing, how often the gods have granted days of grace, which you have failed to use.",
+    quote: "Think how long you have gone on postponing, how often the gods have granted days of grace, which you have failed to use.", plain: "Remember how long you have been putting this off, and how many chances the gods have given you that you have not used.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "II.4",
@@ -683,7 +683,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-4-12-things',
-    quote: "Things material cannot touch the soul in anyway whatever, nor find entrance there, nor have power to sway or move it. Soul is self-swayed, self-moved.",
+    quote: "Things material cannot touch the soul in anyway whatever, nor find entrance there, nor have power to sway or move it. Soul is self-swayed, self-moved.", plain: "Things themselves cannot touch the soul at all. They have no way in, and no power to turn it or move it. The soul turns and moves itself alone.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "V.19",
@@ -695,7 +695,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-4-18-neighbor',
-    quote: "How much valuable time may be gained by not looking at what some neighbour says or does or thinks, but only taking care that our own acts are just and holy.",
+    quote: "How much valuable time may be gained by not looking at what some neighbour says or does or thinks, but only taking care that our own acts are just and holy.", plain: "How much time you gain by not looking at what your neighbor says or does or thinks, only at what you do yourself, to make it just and right.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "IV.18",
@@ -707,7 +707,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-5-16-thoughts',
-    quote: "Repeat impressions, and your understanding will assimilate itself to them; for the soul takes the dye of its impressions.",
+    quote: "Repeat impressions, and your understanding will assimilate itself to them; for the soul takes the dye of its impressions.", plain: "Your mind will become like the thoughts you return to most often, for the soul is dyed by its thoughts.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "V.16",
@@ -719,7 +719,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-6-21-truth',
-    quote: "If any one can convince and show me that some view or action of mine is wrong, I will cheerfully change: I seek the truth, which never yet hurt any man.",
+    quote: "If any one can convince and show me that some view or action of mine is wrong, I will cheerfully change: I seek the truth, which never yet hurt any man.", plain: "If anyone can show me and convince me that something I think or do is wrong, I will gladly change. For I am looking for the truth, and no one has ever been harmed by it.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VI.21",
@@ -731,7 +731,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-7-27-not-there',
-    quote: "Do not imagine yourself to have what you have not; but take full account of the excellences which you do possess, and in gratitude remember how you would hanker after them, if you had them not.",
+    quote: "Do not imagine yourself to have what you have not; but take full account of the excellences which you do possess, and in gratitude remember how you would hanker after them, if you had them not.", plain: "Do not picture what you lack as though it were already yours. Count the best of what you have, and remind yourself how badly you would want it if it were gone.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.27",
@@ -743,7 +743,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-9-13-judgment',
-    quote: "To-day I got clear of trouble; say rather, I cleared trouble out; the trouble was not without but within, a matter of views.",
+    quote: "To-day I got clear of trouble; say rather, I cleared trouble out; the trouble was not without but within, a matter of views.", plain: "Today I escaped from all my troubles. Or rather, I threw them out, for they were not outside me but within, in my own judgments.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "IX.13",
@@ -755,7 +755,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-9-40-pain',
-    quote: "Pain that is past bearing, brings an end; pain that lasts, can be borne. The understanding in abstraction maintains its calm, and the Inner Self is unimpaired.",
+    quote: "Pain that is past bearing, brings an end; pain that lasts, can be borne. The understanding in abstraction maintains its calm, and the Inner Self is unimpaired.", plain: "Pain that cannot be borne ends our life; pain that lasts can be borne. The mind keeps its calm by withdrawing into itself, and the ruling reason is not made worse.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.33",
@@ -767,7 +767,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-12-1-now',
-    quote: "Whatever you do or say or think, it is in your power, remember, to take leave of life.",
+    quote: "Whatever you do or say or think, it is in your power, remember, to take leave of life.", plain: "Since you may leave life at this very moment, do and say and think each thing accordingly.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "II.11",
@@ -779,7 +779,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-12-32-tiny-share',
-    quote: "What a jot of infinite unfathomable time is assigned to any one of us! In a moment it vanishes into eternity.",
+    quote: "What a jot of infinite unfathomable time is assigned to any one of us! In a moment it vanishes into eternity.", plain: "How tiny a part of boundless, fathomless time is given to each of us. In an instant it is swallowed up in eternity.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "XII.32",
@@ -791,7 +791,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-7-22-love',
-    quote: "It is man's special gift to love even those who fall into blunders.",
+    quote: "It is man's special gift to love even those who fall into blunders.", plain: "It is a distinctly human thing to love even those who stumble.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.22",
@@ -803,7 +803,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-8-36-burden',
-    quote: "Do not let the impression of life as a whole confound you. Do not focus in one all the train of possible and painful consequences; but as each trouble comes, say to yourself — What is there here too hard to bear or to endure?",
+    quote: "Do not let the impression of life as a whole confound you. Do not focus in one all the train of possible and painful consequences; but as each trouble comes, say to yourself — What is there here too hard to bear or to endure?", plain: "Do not let the picture of your whole life overwhelm you. Do not try to take in at once all the troubles that may come. As each one arrives, ask yourself: what is there in this that I cannot bear or endure?",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VIII.36",
@@ -815,7 +815,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aurelius-meditations-9-29-do-good',
-    quote: "Do not be ashamed of being helped. It is incumbent upon you to do your appointed work, like a soldier in the breach.",
+    quote: "Do not be ashamed of being helped. It is incumbent upon you to do your appointed work, like a soldier in the breach.", plain: "Do not be ashamed to be helped. Your task is to do what falls to you, like a soldier in an assault on the walls.",
     author: 'Marcus Aurelius',
     work: 'Meditations',
     source: "VII.7",
@@ -829,7 +829,7 @@ export const STOIC_QUOTES = [
   // ─── EPICTETUS · Discourses + Enchiridion (more) ─────────────────────────
   {
     id: 'epictetus-enchiridion-7-banquet',
-    quote: "Remember that you must behave as at a banquet. Is anything brought round to you? Put out your hand and take a moderate share. Does it pass by you? Do not stop it. Is it not yet come? Do not yearn in desire toward it, but wait till it reaches you.",
+    quote: "Remember that you must behave as at a banquet. Is anything brought round to you? Put out your hand and take a moderate share. Does it pass by you? Do not stop it. Is it not yet come? Do not yearn in desire toward it, but wait till it reaches you.", plain: "Remember to behave in life as you would at a dinner party. Something is passed around and comes to you: reach out and take your share politely. It passes by: do not hold it back. It has not come yet: do not stretch your desire toward it, but wait until it reaches you.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "15",
@@ -839,7 +839,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-17-actor',
-    quote: "Remember that you are an actor in a drama, of such a kind as the author pleases to make it. If short, of a short one; if long, of a long one. If it be his pleasure you should act a poor man, a cripple, a governor, or a private person, see that you act it naturally.",
+    quote: "Remember that you are an actor in a drama, of such a kind as the author pleases to make it. If short, of a short one; if long, of a long one. If it be his pleasure you should act a poor man, a cripple, a governor, or a private person, see that you act it naturally.", plain: "Remember that you are an actor in a play, and the playwright decides what kind. If he wants it short, it is short; if long, long. If he wants you to play a beggar, a cripple, a ruler or a private citizen, play the part well.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "17",
@@ -849,7 +849,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-20-insults',
-    quote: "It is not a man who reviles you or strikes you who insults you, but it is your opinion about these things as being insulting.",
+    quote: "It is not a man who reviles you or strikes you who insults you, but it is your opinion about these things as being insulting.", plain: "Remember that it is not the person who abuses you or hits you who insults you, but your judgment that these things are insulting.",
     author: 'Epictetus',
     work: 'Enchiridion',
     source: '20',
@@ -858,7 +858,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-26-misfortune',
-    quote: "Is the child or wife of another dead? There is no one who would not say, “This is a human accident.” But if any one’s own child happens to die, it is presently, “Alas! how wretched am I?” But it should be remembered how we are affected in hearing the same thing concerning others.",
+    quote: "Is the child or wife of another dead? There is no one who would not say, “This is a human accident.” But if any one’s own child happens to die, it is presently, “Alas! how wretched am I?” But it should be remembered how we are affected in hearing the same thing concerning others.", plain: "Someone else's child or wife dies, and there is no one who would not say, 'Such is human life.' But when our own child dies, at once it is 'Poor me, how wretched I am.' We ought to remember how we feel when we hear the same thing about others.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "26",
@@ -868,7 +868,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-discourses-1-15-progress',
-    quote: "No great thing is created suddenly, any more than a bunch of grapes or a fig. If you tell me that you desire a fig, I answer you that there must be time. Let it first blossom, then bear fruit, then ripen.",
+    quote: "No great thing is created suddenly, any more than a bunch of grapes or a fig. If you tell me that you desire a fig, I answer you that there must be time. Let it first blossom, then bear fruit, then ripen.", plain: "Nothing great is made in a moment, not even a bunch of grapes or a fig. If you tell me you want a fig, I answer that it needs time. Let it flower first, then put out fruit, then ripen.",
     author: 'Epictetus',
     work: 'Discourses',
     source: 'I.15',
@@ -886,7 +886,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'epictetus-enchiridion-50-rules',
-    quote: "Whatever rules you have adopted, abide by them as laws, and as if you would be impious to transgress them; and do not regard what anyone says of you, for this, after all, is no concern of yours.",
+    quote: "Whatever rules you have adopted, abide by them as laws, and as if you would be impious to transgress them; and do not regard what anyone says of you, for this, after all, is no concern of yours.", plain: "Whatever principles you have set for yourself, keep them as laws, as though it would be sacrilege to break them. And pay no attention to what anyone says about you, for that is no longer yours to control.",
     author: 'Epictetus',
     work: "Enchiridion",
     source: "50",
@@ -898,7 +898,7 @@ export const STOIC_QUOTES = [
   // ─── SENECA · Letters + Essays (more) ────────────────────────────────────
   {
     id: 'seneca-letter-4-fortune',
-    quote: "“Cease to hope,” he says, “and you will cease to fear.” … But the chief cause of both these ills is that we do not adapt ourselves to the present, but send our thoughts a long way ahead.",
+    quote: "“Cease to hope,” he says, “and you will cease to fear.” … But the chief cause of both these ills is that we do not adapt ourselves to the present, but send our thoughts a long way ahead.", plain: "'You will stop fearing,' he says, 'if you stop hoping.' … The main cause of both troubles is that we do not adapt to the present but send our thoughts far ahead.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "5.7-8",
@@ -917,7 +917,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-16-control',
-    quote: "It is not the man who has too little, but the man who craves more, that is poor.",
+    quote: "It is not the man who has too little, but the man who craves more, that is poor.", plain: "It is not the person who has too little who is poor, but the one who craves more.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "2.6",
@@ -927,7 +927,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-28-travel',
-    quote: "What profit is there in crossing the sea and in going from one city to another? If you would escape your troubles, you need not another place but another personality.",
+    quote: "What profit is there in crossing the sea and in going from one city to another? If you would escape your troubles, you need not another place but another personality.", plain: "What good does it do to cross the sea and move from city to city? If you want to escape what troubles you, you do not need to be somewhere else; you need to be someone else.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "104.8",
@@ -937,7 +937,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-78-pain',
-    quote: "Pain is slight if opinion has added nothing to it; but if, on the other hand, you begin to encourage yourself and say, “It is nothing,—a trifling matter at most; keep a stout heart and it will soon cease”; then in thinking it slight, you will make it slight.",
+    quote: "Pain is slight if opinion has added nothing to it; but if, on the other hand, you begin to encourage yourself and say, “It is nothing,—a trifling matter at most; keep a stout heart and it will soon cease”; then in thinking it slight, you will make it slight.", plain: "Pain is slight if your opinion adds nothing to it. If you start encouraging yourself and say, 'It is nothing, or at least not much. Hold on, it will soon pass,' then by thinking it slight you will make it slight.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "78.13",
@@ -947,7 +947,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-96-soldier',
-    quote: "And yet life, Lucilius, is really a battle.",
+    quote: "And yet life, Lucilius, is really a battle.", plain: "To live, Lucilius, is to serve as a soldier.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "96.5",
@@ -966,7 +966,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-providence-fire',
-    quote: "Fire tries gold, misfortune tries brave men.",
+    quote: "Fire tries gold, misfortune tries brave men.", plain: "Fire tests gold; misfortune tests the brave.",
     author: 'Seneca',
     work: "On Providence",
     source: "5.10",
@@ -985,7 +985,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'seneca-letter-71-good-character',
-    quote: "When a man does not know what harbour he is making for, no wind is the right wind.",
+    quote: "When a man does not know what harbour he is making for, no wind is the right wind.", plain: "If you do not know which harbor you are sailing for, no wind is the right one.",
     author: 'Seneca',
     work: "Letters to Lucilius",
     source: "71.3",
@@ -999,7 +999,7 @@ export const STOIC_QUOTES = [
   // ─── CICERO · De Officiis + Tusculan Disputations (more) ─────────────────
   {
     id: 'cicero-de-officiis-honesty',
-    quote: "For it is the peculiar characteristic of folly to perceive the vices of others, but to forget its own.",
+    quote: "For it is the peculiar characteristic of folly to perceive the vices of others, but to forget its own.", plain: "It is the special mark of folly to see the faults of others and forget its own.",
     author: 'Cicero',
     work: "Tusculan Disputations",
     source: "III.30 (III.73)",
@@ -1009,10 +1009,10 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'cicero-friendship-light',
-    quote: "Such friendship enhances prosperity, and relieves adversity of its burden by halving and sharing it.",
+    quote: "Such friendship enhances prosperity, and relieves adversity of its burden by halving and sharing it.", plain: "Friendship makes good fortune brighter and lightens hardship by dividing and sharing it.",
     author: 'Cicero',
     work: "On Friendship",
-    source: "22 (ch. 6); first sentence from 86 (ch. 23)",
+    source: "22 (ch. 6)",
     translator: "E. S. Shuckburgh",
     virtues: ['justice'],
     themes: ['friendship', 'community'],
@@ -1021,7 +1021,7 @@ export const STOIC_QUOTES = [
   // ─── ARISTOTLE · Nicomachean Ethics (more) ───────────────────────────────
   {
     id: 'aristotle-ethics-end',
-    quote: "Any one can get angry—that is easy—or give or spend money; but to do this to the right person, to the right extent, at the right time, with the right motive, and in the right way, that is not for every one, nor is it easy.",
+    quote: "Any one can get angry—that is easy—or give or spend money; but to do this to the right person, to the right extent, at the right time, with the right motive, and in the right way, that is not for every one, nor is it easy.", plain: "Anyone can get angry, that is easy, or give away or spend money. But to do it to the right person, in the right amount, at the right time, for the right reason, and in the right way is not something everyone can do, and it is not easy.",
     author: 'Aristotle',
     work: "Nicomachean Ethics",
     source: "II.9 (1109a27)",
@@ -1031,7 +1031,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aristotle-courage-fear',
-    quote: "For well is it said, no one knows how to command who has not himself been under command of another.",
+    quote: "For well is it said, no one knows how to command who has not himself been under command of another.", plain: "It is well said that no one can command well who has not first been commanded.",
     author: 'Aristotle',
     work: "Politics",
     source: "III.4 (1277b)",
@@ -1041,7 +1041,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'aristotle-ethics-pleasure',
-    quote: "Pleasure completes the activity not as the corresponding permanent state does, by its immanence, but as an end which supervenes as the bloom of youth does on those in the flower of their age.",
+    quote: "Pleasure completes the activity not as the corresponding permanent state does, by its immanence, but as an end which supervenes as the bloom of youth does on those in the flower of their age.", plain: "Pleasure completes the activity, not as a settled state already present in it, but as a kind of crowning end that comes in addition, like the bloom on those in the prime of youth.",
     author: 'Aristotle',
     work: "Nicomachean Ethics",
     source: "X.4 (1174b23-33)",
@@ -1065,7 +1065,7 @@ export const STOIC_QUOTES = [
   // ─── SOCRATES · via Plato (more) ─────────────────────────────────────────
   {
     id: 'socrates-crito-just',
-    quote: "Now consider whether we still hold to the belief, that we should set the highest value, not on living, but on living well?",
+    quote: "Now consider whether we still hold to the belief, that we should set the highest value, not on living, but on living well?", plain: "Consider whether we still hold that what matters most is not living, but living well.",
     author: 'Socrates',
     work: "Plato's Crito",
     source: "48b",
@@ -1077,7 +1077,7 @@ export const STOIC_QUOTES = [
   // ─── BOETHIUS · Consolation of Philosophy (more) ─────────────────────────
   {
     id: 'boethius-consolation-fortune-wheel',
-    quote: "You have given yourself over to Fortune's rule, and you must bow yourself to your mistress's ways.",
+    quote: "You have given yourself over to Fortune's rule, and you must bow yourself to your mistress's ways.", plain: "You have put yourself under Fortune's rule, so you must submit to your mistress's ways.",
     author: 'Boethius',
     work: "The Consolation of Philosophy",
     source: "II, prose 1",
@@ -1087,7 +1087,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'boethius-consolation-virtue-strength',
-    quote: "For in other living creatures the ignorance of themselves is nature, but in men it is vice.",
+    quote: "For in other living creatures the ignorance of themselves is nature, but in men it is vice.", plain: "In other living creatures, not knowing themselves is nature. In human beings it is a fault.",
     author: 'Boethius',
     work: "The Consolation of Philosophy",
     source: "II, prose 5",
@@ -1099,7 +1099,7 @@ export const STOIC_QUOTES = [
   // ─── MONTAIGNE · Essays (more) ───────────────────────────────────────────
   {
     id: 'montaigne-essays-lend-yourself',
-    quote: "‘Tis my opinion that a man should lend himself to others, and only give himself to himself.",
+    quote: "‘Tis my opinion that a man should lend himself to others, and only give himself to himself.", plain: "My view is that we should lend ourselves to others and give ourselves only to ourselves.",
     author: 'Montaigne',
     work: "Essays",
     source: "III.10 \"Of managing the will\"",
@@ -1109,7 +1109,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'montaigne-essays-master',
-    quote: "The greatest thing in the world is for a man to know that he is his own.",
+    quote: "The greatest thing in the world is for a man to know that he is his own.", plain: "The greatest thing in the world is knowing that you are your own.",
     author: 'Montaigne',
     work: "Essays",
     source: "I.39 \"Of solitude\" (Cotton I.38)",
@@ -1119,7 +1119,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'montaigne-essays-philosophy-die',
-    quote: "That to study philosophy is to learn to die.",
+    quote: "That to study philosophy is to learn to die.", plain: "To study philosophy is to learn to die.",
     author: 'Montaigne',
     work: "Essays",
     source: "I.20 (Cotton I.19), chapter title",
@@ -1129,7 +1129,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'montaigne-essays-judgment',
-    quote: "I do believe, that no so absurd or ridiculous fancy can enter into human imagination, that does not meet with some example of public practice, and that, consequently, our reason does not ground and back up.",
+    quote: "I do believe, that no so absurd or ridiculous fancy can enter into human imagination, that does not meet with some example of public practice, and that, consequently, our reason does not ground and back up.", plain: "I believe no idea is so absurd or ridiculous that it has not somewhere been made public custom, and so found our reason willing to support and justify it.",
     author: 'Montaigne',
     work: "Essays",
     source: "I.23 \"Of custom\" (Cotton I.22)",
@@ -1234,7 +1234,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'laozi-ttc-76-soft',
-    quote: "Man at his birth is supple and weak; at his death, firm and strong.",
+    quote: "Man at his birth is supple and weak; at his death, firm and strong.", plain: "While alive, a person is soft and yielding; once dead, stiff and hard.",
     author: 'Lao Tzu',
     work: "Tao Te Ching",
     source: "76",
@@ -1246,7 +1246,7 @@ export const STOIC_QUOTES = [
   // ─── CONFUCIUS · Analects (more) ─────────────────────────────────────────
   {
     id: 'confucius-analects-virtue',
-    quote: "Virtue is not left to stand alone. He who practises it will have neighbors.",
+    quote: "Virtue is not left to stand alone. He who practises it will have neighbors.", plain: "Virtue never stands alone. Whoever practices it will have neighbors.",
     author: 'Confucius',
     work: 'Analects',
     source: '4.25',
@@ -1256,7 +1256,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'confucius-analects-self-cultivation',
-    quote: "When we see men of worth, we should think of equalling them; when we see men of a contrary character, we should turn inwards and examine ourselves.",
+    quote: "When we see men of worth, we should think of equalling them; when we see men of a contrary character, we should turn inwards and examine ourselves.", plain: "When you see a person of worth, think of how to equal them. When you see the opposite, turn inward and examine yourself.",
     author: 'Confucius',
     work: "Analects",
     source: "4.17",
@@ -1266,7 +1266,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'confucius-analects-quiet-mind',
-    quote: "The superior man is modest in his speech, but exceeds in his actions.",
+    quote: "The superior man is modest in his speech, but exceeds in his actions.", plain: "The noble person is ashamed to let their words outrun their deeds.",
     author: 'Confucius',
     work: 'Analects',
     source: '14.27',
@@ -1365,7 +1365,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'gita-3-35-own-duty',
-    quote: "Finally, this is better, that one do His own task as he may, even though he fail, Than take tasks not his own, though they seem good.",
+    quote: "Finally, this is better, that one do His own task as he may, even though he fail, Than take tasks not his own, though they seem good.", plain: "It is better to do your own duty imperfectly than to do another's duty well.",
     author: 'Bhagavad Gita',
     work: "Bhagavad Gita",
     source: "3.35",
@@ -1375,7 +1375,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'gita-6-5-self-conqueror',
-    quote: "Let each man raise The Self by Soul, not trample down his Self, Since Soul that is Self's friend may grow Self's foe.",
+    quote: "Let each man raise The Self by Soul, not trample down his Self, Since Soul that is Self's friend may grow Self's foe.", plain: "Lift yourself up by your own self; do not drag yourself down. For the self can be its own friend, and it can be its own enemy.",
     author: 'Bhagavad Gita',
     work: "Bhagavad Gita",
     source: "6.5-6.6",
@@ -1385,7 +1385,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'gita-2-14-impermanence',
-    quote: "Bringing thee heat and cold, sorrows and joys, 'Tis brief and mutable! Bear with it, Prince! As the wise bear.",
+    quote: "Bringing thee heat and cold, sorrows and joys, 'Tis brief and mutable! Bear with it, Prince! As the wise bear.", plain: "The touch of the senses on the world brings cold and heat, pleasure and pain. These come and go and do not last. Bear them patiently.",
     author: 'Bhagavad Gita',
     work: "Bhagavad Gita",
     source: "2.14",
@@ -1409,7 +1409,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'dhammapada-50-others',
-    quote: "Not the perversities of others, not their sins of commission or omission, but his own misdeeds and negligences should a sage take notice of.",
+    quote: "Not the perversities of others, not their sins of commission or omission, but his own misdeeds and negligences should a sage take notice of.", plain: "Do not look at the faults of others, at what they have done or left undone. Look at what you yourself have done and left undone.",
     author: 'Buddha',
     work: "Dhammapada",
     source: "50",
@@ -1439,7 +1439,7 @@ export const STOIC_QUOTES = [
   },
   {
     id: 'dhammapada-80-water',
-    quote: "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.",
+    quote: "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.", plain: "Irrigators guide the water. Fletchers straighten the arrow. Carpenters shape the wood. The wise master themselves.",
     author: 'Buddha',
     work: "Dhammapada",
     source: "80",

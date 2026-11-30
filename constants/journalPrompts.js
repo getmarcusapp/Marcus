@@ -3,29 +3,51 @@
 // (app/journal-history.jsx) can render the same prompt copy when
 // displaying or editing past entries.
 
+// Three optional fields shape the writing screen (lib/carryForward.js):
+//   carry     the person's own last answer is shown and can be kept. Morning
+//             only: those questions are about standing things. An evening
+//             prompt examines one particular day and must never carry.
+//   short     the prompt IS the short form, for a day with no time: one per
+//             journal, and the first one shown, so going on to the full
+//             journal continues in order. Morning: I · Discern. Evening:
+//             I · Examine, where the examination begins.
+//   starters  sentence openings offered to someone with almost no entries yet.
+//             A starter is scaffolding: a field holding only starters counts
+//             as empty. Never write a starter that is a complete answer.
 export const morningPrompts = [
   {
     num: 'I · Discern',
+    carry: true,
+    short: true,
+    starters: ['In my control today: ', 'Not mine to control: '],
     q: 'What is in my control today — and what must I release?',
     hint: "The Stoics divide all things into two categories: what is 'up to us' and what is not. Up to us: our judgments, intentions, how we respond. Not up to us: other people's behavior, outcomes, reputation, the weather, the economy.\n\nImportantly, your thoughts themselves are not fully in your control: they arise unbidden. What is in your control is whether you assent to a thought, dwell on it, act on it. The Stoic practice is not suppression but discernment: this impression is mine to engage with; that one I can let pass.\n\nReleasing what is not yours doesn't mean you don't care. It means you stop exhausting yourself on things you cannot move.",
   },
   {
     num: 'II · Meet',
+    carry: true,
+    starters: ['Today I will meet ', 'What I owe them: '],
     q: 'Who will I meet today that I find difficult, and what do I owe them anyway?',
     hint: "Marcus began his mornings by naming who he would meet: the meddling, the ungrateful, the arrogant. He was not being pessimistic. He was refusing to be surprised. Then he added the part that matters, that none of them can implicate him in ugliness, and that he cannot be angry with his own kin.\n\nJustice is one of the four cardinal Virtues, and the Stoics meant something demanding by it. Oikeiōsis, the widening of concern outward, holds that the circle beginning with you extends to your household, your city, and finally every rational being. What you owe a person does not depend on how they treat you.\n\nThat is the whole force of anyway. The difficult person is still owed your patience, your honesty, the work you promised. Naming them before the day begins is what lets you meet them as a person rather than as an interruption.\n\nIf no one difficult is coming, answer it plainly. Name whoever has a claim on you today, and what it is.",
   },
   {
     num: 'III · Name',
+    carry: true,
+    starters: ['I keep postponing '],
     q: 'What am I postponing that matters? Name one thing.',
     hint: "Seneca opened On the Shortness of Life with a charge: it is not that we have a short time to live, but that we waste much of it. We are experts at deferring what matters in favor of what is urgent, easy, or comfortable.\n\nThe Stoics were deeply aware of mortality as a clarifying force. If you knew today was your last, what would you regret not having done? That regret is information. It points at what actually matters to you beneath the noise of daily preference.\n\nPostponement is rarely a problem of scheduling. It is usually a failure of nerve, which is why courage is the Virtue this question exercises. Naming the thing is the first courageous act available to you today.\n\nNaming one thing — just one — makes it real. The act of naming is the act of committing. Not to completing it today necessarily, but to acknowledging that it exists and that you are responsible for it.",
   },
   {
     num: 'IV · Foresee',
+    carry: true,
+    starters: ['What may come: ', 'How I would bear it: '],
     q: 'What might come at me today that I cannot control, and how would a person of Virtue bear it?',
     hint: "This is premeditatio malorum: the premeditation of adversity. The Stoics practiced it daily, rehearsing the difficulties of the day before it began.\n\nNotice what this asks that the earlier questions did not. II and III asked what is yours to do: who you owe, and what you keep putting off. This one asks what may be done to you. The plan that collapses at noon, the delay, the news you did not ask for. Epictetus reduced the whole practice to two words, bear and forbear, and this is the bearing half.\n\nModern research confirms what the Stoics intuited: mentally simulating obstacles before they occur reduces anxiety and improves performance. It works because the obstacle loses its power to surprise you. You've already met it, already chosen your response.\n\nAsk not 'what bad thing might happen' in a fearful way, but 'how would a person who embodies wisdom, courage, and justice bear this?' You're not predicting disaster. You're rehearsing Virtue.",
   },
   {
     num: 'V · Question',
+    carry: true,
+    starters: ['I am telling myself that ', 'What I actually know: '],
     q: 'What am I already telling myself about today, and is it true?',
     hint: "A worry, assumption, or reaction I haven't questioned yet.",
     info: {
@@ -53,6 +75,8 @@ export const eveningPrompts = [
   {
     order: 0,
     num: 'I · Examine',
+    short: true,
+    starters: ['I did well when '],
     q: 'Where did I act in accordance with my Virtue today?',
     // `sub` carries Epictetus's canonical question in a quiet register beneath
     // the app's fuller one, so the three-question spine of the evening reads
@@ -65,6 +89,7 @@ export const eveningPrompts = [
   {
     order: 1,
     num: 'II · Confess',
+    starters: ['I fell short when ', 'A person of Virtue would have '],
     q: 'Where did I fall short? What would a person of Virtue have done?',
     sub: 'What did I do badly?',
     hint: "The Stoics were unflinching self-examiners. Seneca wrote that we should 'censure' ourselves each evening, not to generate guilt but to learn. The goal is not punishment. It's accuracy.\n\nWhere you fell short tells you something true about yourself: a pattern of avoidance, a recurring trigger, a Virtue you haven't yet developed. That information is valuable only if you look at it clearly rather than explaining it away or dwelling in shame.\n\nThe second question — what would a person of Virtue have done? — is the productive pivot. It transforms the failure from a verdict into a lesson. You're not broken. You're practicing.",
@@ -72,12 +97,14 @@ export const eveningPrompts = [
   {
     order: 3,
     num: 'IV · Release',
+    starters: ['Tonight I set down '],
     q: 'What am I carrying that I must set down before I sleep?',
     hint: "Epictetus taught that many of our burdens are not ours to carry. We've picked them up through habit, obligation, or the failure to distinguish what is ours from what is not.\n\nSome things you carry are legitimate: responsibilities, relationships, real problems that need your attention tomorrow. But many are not: the conversation that looped all day, the slight that happened and cannot be undone, the worry about something you cannot control.\n\nSetting something down doesn't mean it disappears. It means you stop running it in the background when it serves no purpose. Sleep is not for processing. What needs to be carried tomorrow will be there tomorrow. What doesn't — let it go tonight.\n\nSeneca's own examination ends with a line the practice needs: see that you do it no more, for now I pardon you. The accounting is finished when it is finished. Carrying the verdict past the examination is not rigor, it is one more burden picked up out of habit.",
   },
   {
     order: 4,
     num: 'V · Gratitude',
+    starters: ['I owe thanks to '],
     q: 'Who, or what, deserves my thanks today? Name one, and be specific.',
     hint: "Marcus opens the Meditations not with doctrine but with debts: what his grandfather taught him about temper, what Rusticus taught him about writing plainly, what his mother showed him about generosity. Book One is almost entirely gratitude, and nearly all of it is owed to people.\n\nStoic gratitude is not the forced positivity of modern self-help. It is a corrective to a perceptual error: we habituate to what we have and stop seeing it. The practice is attention, not cheerfulness.\n\nThe specificity matters. 'I'm grateful for my health' is a thought. 'I noticed my body carried me through a hard day without complaint' is perception.\n\nOne thing. However small. The smaller the better, in some ways. It proves you were paying attention.",
   },
@@ -85,6 +112,7 @@ export const eveningPrompts = [
     // Appended (index 4) to preserve saved-entry keys; displays third.
     order: 2,
     num: 'III · Undone',
+    starters: ['I left undone: '],
     q: 'What did I leave undone that was mine to do?',
     hint: 'A duty deferred, not a thing done badly.',
     info: {

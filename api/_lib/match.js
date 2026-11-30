@@ -63,7 +63,12 @@ export function verdict(raw, data) {
   const m = best(input, data.mis, r => r.text);
   // Each passage matches in the wording we show or in any other translation of
   // it we hold (alts); the row returned carries the wording that matched.
-  const rows = data.corpus.flatMap(r => [r, ...(r.alts || []).map(a => ({ ...r, quote: a.text, translator: a.translator }))]);
+  // A match on the app's own plain rendering carries the published wording it
+  // was rendered from, so the answer can show both and say whose words are whose.
+  const rows = [...data.corpus, ...(data.extra || [])].flatMap(r => [r, ...(r.alts || []).map(a => ({
+    ...r, quote: a.text, translator: a.translator,
+    ...(a.app ? { published: { text: r.quote, translator: r.translator || null } } : {}),
+  }))]);
   const v = best(input, rows, r => r.quote);
   if (m.score >= 0.82) return { kind: 'misattributed', row: m.row, score: m.score };
   if (v.score >= 0.82) return { kind: 'verified', row: v.row, score: v.score };

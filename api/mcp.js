@@ -103,6 +103,16 @@ export function checkQuote({ quote, attributed_to }, client) {
     // A real passage credited to the wrong person is its own answer.
     const who = attributed_to && !q.author.toLowerCase().includes(String(attributed_to).toLowerCase().trim().split(/\s+/).pop())
       ? `The wording is genuine, but it is ${q.author}'s, not ${attributed_to}'s. ` : '';
+    if (q.published) {
+      const pub = q.published.translator ? `${q.published.translator}'s translation` : 'the published translation it was checked against';
+      return out({
+        verdict: 'verified', quote: q.quote, author: q.author, work: q.work || null, section: q.section || null,
+        translator: null, rendering: 'Plain-English rendering made for the Marcus app; not a published translation.',
+        published_translation: q.published.text, published_translator: q.published.translator,
+        wrong_author: !!who, citation: cite(q), library: size,
+        note: 'A genuine passage, in the wording the Marcus app shows. Quote the published translation when exact words matter.',
+      }, `${who}Verified passage (${cite(q)}), in the Marcus app's own plain-English rendering: "${q.quote}". In ${pub}: "${q.published.text}".`);
+    }
     return out({
       verdict: 'verified', quote: q.quote, author: q.author, work: q.work, section: q.section || null,
       translator: q.translator || null,

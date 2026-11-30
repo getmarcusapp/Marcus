@@ -174,8 +174,13 @@ function build() {
     'not appear, however good the line is.</li>' +
     '<li><strong>Attribution over provenance.</strong> A non-Stoic may be quoted when the content is ' +
     'defensibly Stoic and the byline is accurate. Voltaire is credited to Voltaire.</li>' +
-    '<li><strong>Translations are not silently edited.</strong> House style is American English; ' +
-    'quotations keep the wording their translator used, and titles keep their own spelling.</li>' +
+    '<li><strong>Published translations are not silently edited.</strong> House style is American English; ' +
+    'a quotation credited to a translator keeps that translator’s wording, and titles keep their own spelling.</li>' +
+    '<li><strong>The app’s own wording is labelled as ours.</strong> Inside the app, most ancient passages ' +
+    'are shown in a plain modern-English rendering made for Marcus, because the translations that are free to use ' +
+    'date from 1860 to 1928 and read that way. Each rendering is tied to a cited passage and to the published ' +
+    'translation it was made from. It is never credited to a translator, and the ' +
+    '<a href="/check-a-stoic-quote">quote checker</a> says so when it recognises one.</li>' +
     '<li><strong>Interpretations are labelled as interpretations.</strong> Sharon Lebell’s ' +
     '<em>The Art of Living</em> is a rendering, not a translation, and is credited to her.</li>' +
     '</ol>' +

@@ -17,7 +17,10 @@ import { HeroOverlayChip } from '../components/HeroOverlayChip';
 import { colors, radius, spacing, font } from '../constants/theme';
 import { GoldPrimary, GoldSecondary } from '../components/GoldButton';
 
-import { saveJournal, getTodayJournal, incrementStreak } from '../store/db';
+import { saveJournal, getTodayJournal, getJournals, incrementStreak } from '../store/db';
+import { earlierAnswers, priorEntries, keptKeys, writtenAnswers, isBlank, withStarter, STARTERS_UNTIL } from '../lib/carryForward';
+import { IS_DEV_BUILD } from '../lib/devGate';
+import { EarlierAnswers } from '../components/EarlierAnswers';
 import { cancelJournalNotification } from '../notifications';
 import * as haptics from '../lib/haptics';
 import { track } from '../lib/analytics';
@@ -91,6 +94,15 @@ export default function JournalScreen() {
   }, [params?.type]);
   const [answers, setAnswers] = useState({});
   const [openPrompt, setOpenPrompt] = useState(-1);
+  // The short form: a morning or evening with no time gets one step (the prompts marked
+  // `short`) instead of five. Chosen on the landing, never the default.
+  const [shortForm, setShortForm] = useState(false);
+  // The person's own earlier answers, and how many earlier entries exist
+  // (lib/carryForward.js). Morning prompts only; evening returns nothing.
+  const [last, setLast] = useState({});
+  const [prior, setPrior] = useState(0);
+  // Which earlier answer is showing for each prompt (0 = the most recent).
+  const [pick, setPick] = useState({});
   // onLanding is defined below, after wizardPrompts.
   const [openHint, setOpenHint] = useState(null);
   const promptInputRefs = useRef({});
@@ -109,9 +121,14 @@ export default function JournalScreen() {
     // editable={false} but iOS partially registers the focus and leaves
     // the InputAccessoryView floating above the tab bar.
     if (!hasAccess) return;
+    // When an earlier answer is on offer, leave the keyboard down: reading
+    // your own words is the point of the step, and the keyboard would cover
+    // them. Tapping the field brings it up as usual.
+    if (offerRef.current) return;
     const t = setTimeout(() => promptInputRefs.current[openPrompt]?.focus(), 200);
     return () => clearTimeout(t);
   }, [openPrompt, hasAccess]);
+  const offerRef = useRef(false);
   const [alreadySaved, setAlreadySaved] = useState(false);
   // Loop-closure: what the user committed to this morning (III · Name,
   // falling back to II · Meet). Seeds the Reckoning — a conditional first
@@ -146,7 +163,10 @@ export default function JournalScreen() {
   // auditing the morning's intention, which was Seneca's whole point. It rides
   // on that prompt rather than adding a step, so the evening length is
   // constant whether or not a morning entry exists.
-  const wizardPrompts = React.useMemo(() => {
+  // Every prompt of this session, whether or not the short form is showing
+  // them. Saving, snapshotting and counting all run on the full list, so an
+  // answer typed in the full journal survives a detour through the short one.
+  const allPrompts = React.useMemo(() => {
     if (isMorning) return morningPrompts.map((p, i) => ({ ...p, answerKey: i }));
     return eveningPromptsInOrder.map(p =>
       p.answerKey === UNDONE_KEY && morningEcho
@@ -154,6 +174,18 @@ export default function JournalScreen() {
         : p
     );
   }, [isMorning, morningEcho]);
+  const shortPrompts = React.useMemo(() => allPrompts.filter(p => p.short), [allPrompts]);
+  const inShortForm = shortForm && shortPrompts.length > 0;
+  const wizardPrompts = inShortForm ? shortPrompts : allPrompts;
+
+  const loadEarlier = useCallback(async () => {
+    const journals = await getJournals();
+    const type = isMorning ? 'morning' : 'evening';
+    const prompts = (isMorning ? morningPrompts : []).map((p, i) => ({ ...p, answerKey: i }));
+    setLast(earlierAnswers(journals, type, prompts));
+    setPick({});
+    setPrior(priorEntries(journals, type));
+  }, [isMorning]);
 
   // True when the user is on the landing screen. Out-of-range openPrompt
   // values are treated as landing too — that catches the race when the
@@ -167,8 +199,10 @@ export default function JournalScreen() {
       if (existing) { setAnswers(existing.answers || {}); setAlreadySaved(true); }
       else { setAnswers({}); setAlreadySaved(false); }
       loadMorningEcho();
+      loadEarlier();
     }
     reload();
+    setShortForm(false);
     // Reset wizard position when switching morning <-> evening — the two
     // prompt arrays have different lengths (morning: 5, evening: 4), so
     // an openPrompt index valid for one can be out of range for the other.
@@ -192,14 +226,25 @@ export default function JournalScreen() {
         );
       }
       loadMorningEcho();
+      loadEarlier();
     })();
     // Reset scaffolding state on focus — info bubbles are help, not user input.
     setOpenHint(null);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
     return () => { cancelled = true; };
-  }, [sessionType, loadMorningEcho]));
+  }, [sessionType, loadMorningEcho, loadEarlier]));
 
-  const answeredCount = Math.min(Object.values(answers).filter(v => v && v.trim().length > 0).length, wizardPrompts.length);
+  // A field holding only a sentence starter is not an answer.
+  const written = writtenAnswers(answers, allPrompts);
+  const answeredCount = Object.keys(written).length;
+
+  // Beta builds only: open a step directly (marcus://journal?type=morning&step=0
+  // or &short=1), so a screen can be checked without tapping through.
+  useEffect(() => {
+    if (!IS_DEV_BUILD) return;
+    if (params?.short === '1') { setShortForm(true); setOpenPrompt(0); }
+    else if (params?.step != null) { setShortForm(false); setOpenPrompt(parseInt(params.step, 10) || 0); }
+  }, [params?.short, params?.step]);
   // Gate completion on at least one prompt having content. An empty
   // "completion" defeats the purpose of journaling and pollutes the
   // archive with no-op entries. The caption swaps to a prompt asking
@@ -216,13 +261,20 @@ export default function JournalScreen() {
       id: Date.now().toString(),
       type: isMorning ? 'morning' : 'evening',
       date: new Date().toISOString(),
-      answers,
+      answers: written,
       // The questions as they were asked tonight, keyed like `answers`. The
       // archive reads from this rather than looking the prompt up live, so
       // rewording a prompt can never re-label an entry already written. See
       // the WHAT WAS ASKED note in constants/journalPrompts.
-      qs: snapshotPrompts(wizardPrompts),
+      qs: snapshotPrompts(allPrompts),
     };
+    // An honest record: which answers were an earlier answer kept as it stood,
+    // and whether this was the short form (only its prompts answered).
+    const kept = keptKeys(written, last);
+    if (Object.keys(kept).length) entry.kept = kept;
+    const shortKeys = shortPrompts.map(p => String(p.answerKey));
+    const isShort = inShortForm && Object.keys(written).every(k => shortKeys.includes(String(k)));
+    if (isShort) entry.short = true;
     // Preserve what the reckoning was ABOUT — the answer alone ("yes,
     // finally") is meaningless in the archive without the morning's words.
     // Keyed to III · Undone, which the morning echo now rides on.
@@ -231,13 +283,17 @@ export default function JournalScreen() {
     }
     const ok = await saveJournal(entry);
     if (ok) {
-      track('journal_saved', { type: isMorning ? 'morning' : 'evening' });
+      // Counts only, as everywhere in analytics: how many answers were kept,
+      // never what any of them said.
+      track('journal_saved', { type: isMorning ? 'morning' : 'evening', short: isShort ? 1 : 0, kept: Object.keys(kept).length });
       haptics.success();
       commitMindfulSession();
       cancelJournalNotification(isMorning ? 'morning' : 'evening');
       maybeAskHealthPermission();
       await incrementStreak();
       setAlreadySaved(true);
+      setAnswers(written);
+      setShortForm(false);
       // Reset the wizard so re-entry lands on the landing ("Edit ... journal"),
       // not the last step — the screen stays mounted across navigation.
       setOpenPrompt(-1);
@@ -254,7 +310,7 @@ export default function JournalScreen() {
         <PracticeHeader current={isMorning ? 'morning' : 'evening'} />
       ) : (
         <WizardHeader
-          title={isMorning ? 'Morning Journal' : 'Evening Journal'}
+          title={inShortForm ? (isMorning ? 'Morning, short form' : 'Evening, short form') : isMorning ? 'Morning Journal' : 'Evening Journal'}
           step={openPrompt}
           total={wizardPrompts.length}
           onBack={() => {
@@ -380,7 +436,7 @@ export default function JournalScreen() {
 
                 <GoldPrimary
                   style={[s.editBtn, s.saveBtn]}
-                  onPress={() => { haptics.tap(); setOpenPrompt(0); }}
+                  onPress={() => { haptics.tap(); setShortForm(false); setOpenPrompt(0); }}
                 >
                   <Text style={[s.editBtnText, s.editBtnSaveText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
                     {alreadySaved
@@ -388,9 +444,19 @@ export default function JournalScreen() {
                       : `Begin ${isMorning ? 'morning' : 'evening'} journal`}
                   </Text>
                 </GoldPrimary>
-                <Text style={s.saveBtnSub}>
-                  {wizardPrompts.length} steps · about 5 minutes
+                <Text style={[s.saveBtnSub, shortPrompts.length > 0 && !alreadySaved && { marginBottom: 18 }]}>
+                  {allPrompts.length} steps · about 5 minutes
                 </Text>
+                {shortPrompts.length > 0 && !alreadySaved && (
+                  <TouchableOpacity
+                    style={s.shortLink}
+                    onPress={() => { haptics.tap(); setShortForm(true); setOpenPrompt(0); }}
+                    hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+                    accessibilityRole="button"
+                  >
+                    <Text style={s.shortLinkText}>Short on time? One question, about a minute  →</Text>
+                  </TouchableOpacity>
+                )}
               </View>
             </>
           ) : (
@@ -403,6 +469,21 @@ export default function JournalScreen() {
             <View style={s.body}>
               {(() => {
                 const prompt = wizardPrompts[openPrompt];
+                const value = answers[prompt.answerKey] || '';
+                const empty = isBlank(value, prompt.starters);
+                // Your earlier answers, newest first. Offered only while the
+                // field is empty; swipe back to one that is still true.
+                const options = last[prompt.answerKey] || [];
+                const at = Math.min(pick[prompt.answerKey] || 0, Math.max(0, options.length - 1));
+                const earlier = options[at];
+                const offer = !!earlier && empty;
+                offerRef.current = offer;
+                const keptAsIs = !!earlier && !empty && keptKeys({ [prompt.answerKey]: value }, { [prompt.answerKey]: options })[prompt.answerKey];
+                // Starters are for someone with almost no entries and nothing
+                // of their own to carry forward.
+                const starters = !earlier && prior < STARTERS_UNTIL && hasAccess
+                  ? (prompt.starters || []).filter(st => !value.includes(st.trim()))
+                  : [];
                 return (
                   <View style={[s.promptCard, s.promptCardOpen]}>
                     <View style={s.promptTopRow}>
@@ -447,6 +528,36 @@ export default function JournalScreen() {
                         )}
                       </View>
                     )}
+                    {offer && (
+                      <EarlierAnswers
+                        key={prompt.answerKey}
+                        options={options}
+                        index={at}
+                        onIndex={i => setPick(prev => ({ ...prev, [prompt.answerKey]: i }))}
+                        onKeep={chosen => requireAccess(() => {
+                          haptics.tap();
+                          setAnswers(prev => ({ ...prev, [prompt.answerKey]: chosen.text }));
+                        })}
+                      />
+                    )}
+                    {starters.length > 0 && (
+                      <View style={s.starterRow}>
+                        {starters.map(st => (
+                          <TouchableOpacity
+                            key={st}
+                            style={s.starter}
+                            onPress={() => {
+                              haptics.tap();
+                              setAnswers(prev => ({ ...prev, [prompt.answerKey]: withStarter(prev[prompt.answerKey], st) }));
+                              promptInputRefs.current[openPrompt]?.focus();
+                            }}
+                            accessibilityRole="button"
+                          >
+                            <Text style={s.starterText}>{st.trim().replace(/:$/, '')}…</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
                     <TouchableOpacity
                       style={s.promptAnswer}
                       activeOpacity={hasAccess ? 1 : 0.85}
@@ -456,9 +567,9 @@ export default function JournalScreen() {
                         ref={el => { promptInputRefs.current[openPrompt] = el; }}
                         style={s.promptInput}
                         multiline
-                        placeholder={hasAccess ? "Write here. No judgment, only honesty..." : "Start your 7-day free trial to write."}
+                        placeholder={!hasAccess ? "Start your 7-day free trial to write." : offer ? "Or write today's answer here..." : "Write here. No judgment, only honesty..."}
                         placeholderTextColor={colors.textSecondary}
-                        value={answers[prompt.answerKey] || ''}
+                        value={value}
                         onChangeText={text => setAnswers(prev => ({ ...prev, [prompt.answerKey]: text }))}
                         onFocus={() => setOpenHint(null)}
                         onContentSizeChange={onGrow(`prompt-${openPrompt}`)}
@@ -469,6 +580,9 @@ export default function JournalScreen() {
                         inputAccessoryViewID={Platform.OS === 'ios' && hasAccess ? 'journalAccessory' : undefined}
                       />
                     </TouchableOpacity>
+                    {keptAsIs ? (
+                      <Text style={s.keptNote}>Kept from an earlier morning. Change it if today is different.</Text>
+                    ) : null}
                   </View>
                 );
               })()}
@@ -507,6 +621,21 @@ export default function JournalScreen() {
                     </GoldPrimary>
                   )}
                 </View>
+              )}
+              {inShortForm && !keyboardUp && (
+                <TouchableOpacity
+                  style={s.goOn}
+                  onPress={() => {
+                    haptics.tap();
+                    const next = allPrompts.findIndex(p => !p.short);
+                    setShortForm(false);
+                    setOpenPrompt(next < 0 ? 0 : next);
+                  }}
+                  hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+                  accessibilityRole="button"
+                >
+                  <Text style={s.shortLinkText}>Go on to the full journal  →</Text>
+                </TouchableOpacity>
               )}
             </View>
           )}
@@ -683,4 +812,13 @@ const s = StyleSheet.create({
   // InputAccessoryView covers the keyboard-up case; this is the parallel
   // body row so the user can always navigate without re-focusing the input.
   wizardNavRow: { flexDirection: 'row', gap: 10, marginTop: 14, marginBottom: 36 },
+  // The short form's way in (landing) and way out to the full journal.
+  shortLink: { alignSelf: 'center', marginBottom: 36, paddingVertical: 4 },
+  goOn: { alignSelf: 'center', marginTop: -14, marginBottom: 36, paddingVertical: 4 },
+  shortLinkText: { fontSize: 14, color: colors.accent, fontFamily: font.bodyMedium, letterSpacing: 0.2 },
+  keptNote: { fontSize: 13, color: colors.textSecondary, fontFamily: font.body, marginTop: 10, lineHeight: 19 },
+  // Sentence starters for someone facing their first blank pages.
+  starterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  starter: { borderWidth: 0.5, borderColor: colors.border, borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12, backgroundColor: colors.bg },
+  starterText: { fontSize: 13, color: colors.textSecondary, fontFamily: font.body },
 });

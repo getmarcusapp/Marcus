@@ -690,8 +690,11 @@ function widgetSetup() {
   // January 1 by design, so the loop stays inside one year.)
   const pool = m.q.morningQuotes;
   for (let i = 1; i < 365; i++) {
-    const a = pool.indexOf(m.q.getQuoteForDate(pool, new Date(2026, 0, i)));
-    const b = pool.indexOf(m.q.getQuoteForDate(pool, new Date(2026, 0, i + 1)));
+    // The app is handed the plain rendering of an entry; find the entry by
+    // the translation it was rendered from.
+    const at = q => pool.findIndex(p => p.text === (q.sourceText || q.text));
+    const a = at(m.q.getQuoteForDate(pool, new Date(2026, 0, i)));
+    const b = at(m.q.getQuoteForDate(pool, new Date(2026, 0, i + 1)));
     if (b !== (a + 1) % pool.length) {
       fail.push(`constants/quotes.js: the quote for ${new Date(2026, 0, i + 1).toDateString()} does not follow the day before`);
       break;
@@ -2069,7 +2072,19 @@ function readingUniqueness() {
 
 function savedLogic() {
   const fail = [];
-  const { lineId, resurfacedLine } = evalExports('lib/saved.js', ['lineId', 'resurfacedLine']);
+  const { lineId, resurfacedLine, buildGroups } = evalExports('lib/saved.js', ['lineId', 'resurfacedLine', 'buildGroups']);
+
+  // One passage, several wordings: a line hearted in last month's translation
+  // must still show as saved when the passage returns in new words.
+  const g = buildGroups([['Old wording of a line.', 'New wording of it.'], ['New wording of it.', null, 'A third wording.'], ['Alone.', undefined], ['Another passage.', 'Its plain form.']]);
+  const ids = t => (g.get(lineId(t)) || [lineId(t)]);
+  if (!ids('Old wording of a line.').includes(lineId('A third wording.')) || !ids('A third wording.').includes(lineId('Old wording of a line.'))) fail.push('lib/saved.js: wordings of one passage that meet through a shared wording are not treated as the same passage');
+  if (ids('Old wording of a line.').includes(lineId('Its plain form.'))) fail.push('lib/saved.js: two different passages are being treated as one');
+  if (ids('Alone.').length !== 1) fail.push('lib/saved.js: a line with one wording should stand alone');
+  const savedSrc = read('lib/saved.js').replace(/\/\/.*$/gm, '');
+  if (!/q\.text, q\.plain\]/.test(savedSrc) || !/q\.quote, q\.plain, \.\.\.\(q\.alts/.test(savedSrc)) fail.push('lib/saved.js: the passage groups no longer cover the plain renderings and the other translations');
+  if (!/const existing = cache\.findIndex\(l => ids\.includes\(l\.id\)\)/.test(savedSrc) || !/setSaved\(list\.some\(l => ids\.includes\(l\.id\)\)\)/.test(savedSrc) || !/cache\.some\(l => ids\.includes\(l\.id\)\)/.test(savedSrc)) fail.push('lib/saved.js: the heart matches on exact wording again, so a line saved before a rewording shows as unsaved and can be stored twice');
+
 
   // Identity must survive whitespace and curly quotes, or the same line saved
   // from two screens stores twice.
@@ -2597,7 +2612,9 @@ function firstSession() {
   const counts = (usage.split('export async function usageCounts')[1] || '').split('\nexport ')[0];
   const ret = (counts.match(/return \{([\s\S]*?)\n    \};/) || [])[1] || '';
   const keys = [...ret.matchAll(/^\s*([a-z_]+):\s*(.*?),?$/gm)].map(m => [m[1], m[2]]);
-  const want = ['days_sealed', 'entries', 'readings', 'meditations', 'days_since_first_open', 'took_free_day'];
+  // letters_read (Nov 2026): how many Foundations letters were read, to learn
+  // whether the people who start a trial or pay are the ones who read them.
+  const want = ['days_sealed', 'entries', 'readings', 'meditations', 'letters_read', 'days_since_first_open', 'took_free_day'];
   if (keys.map(k => k[0]).join() !== want.join()) fail.push(`lib/usage.js: usageCounts returns [${keys.map(k => k[0]).join(', ')}], expected [${want.join(', ')}]. Reports read these keys; a new one needs a reason`);
   for (const [k, v] of keys) {
     if (!/cap\(/.test(v) && !/\? 1 : 0$/.test(v)) fail.push(`lib/usage.js: ${k} is not capped, so it could single out one long-time user`);
@@ -2614,6 +2631,214 @@ function firstSession() {
   if (!/noteSubscriptionMoments\(\)/.test(home)) fail.push('app/index.jsx: nothing calls noteSubscriptionMoments, so conversions and cancellations go uncounted');
   if (!/noteMeditation\(\)/.test(code('lib/meditationPlayer.js'))) fail.push('lib/meditationPlayer.js: meditations are no longer counted');
   if (!/noteFirstOpen\(\)/.test(code('app/_layout.jsx'))) fail.push('app/_layout.jsx: the first open is no longer remembered');
+  const letters = code('app/foundations.jsx');
+  const lr = (letters.match(/track\('letter_read', \{([^}]*)\}/) || [])[1] || '';
+  if (!/letter: letterNum/.test(lr) || !/which: 'letter-' \+ letterNum/.test(lr) || !/first: r\.first \? 1 : 0/.test(lr) || !/read: r\.read/.test(lr) || !/day: Math\.min\(30,/.test(lr)) fail.push('app/foundations.jsx: letter_read no longer says which letter, whether it was a first reading, how many are read, or the day (capped)');
+  if (!/if \(r\.finished\) track\('foundations_finished'/.test(letters)) fail.push('app/foundations.jsx: finishing the Foundations series is no longer counted');
+  if (!/finished: first && read\.length >= FOUNDATIONS_LETTERS\.length/.test(code('lib/foundations.js'))) fail.push('lib/foundations.js: the series would be counted as finished on a re-read, or never');
+  return fail;
+}
+
+// The morning journal may hand a person their own earlier answer to keep. It
+// must never answer for them. The ways this goes wrong are all quiet: an
+// evening prompt carrying yesterday's examination into today, a sentence
+// starter saved as if it were an answer, today's entry offered back as "last
+// time", a kept answer passing in the archive as freshly written, or the
+// short form becoming the default.
+function carryForward() {
+  const fail = [];
+  const cf = evalExports('lib/carryForward.js', ['isBlank', 'writtenAnswers', 'earlierAnswers', 'EARLIER_MAX', 'weekRepeats', 'lastAnswers', 'priorEntries', 'keptKeys', 'stillKept', 'whenLead', 'withStarter', 'STARTERS_UNTIL']);
+  const { morningPrompts, eveningPrompts } = evalExports('constants/journalPrompts.js', ['morningPrompts', 'eveningPrompts']);
+  const lib = read('lib/carryForward.js');
+  if (/^\s*import /m.test(lib) || /AsyncStorage|track\(/.test(lib)) fail.push('lib/carryForward.js: must stay pure (no imports, storage or analytics) so this check can run it');
+
+  for (const p of eveningPrompts) {
+    if (p.carry) fail.push(`constants/journalPrompts.js: evening prompt "${p.num}" carries. An evening answer examines one day and is false on the next`);
+  }
+  if (morningPrompts.filter(p => p.short).length !== 1 || !morningPrompts[0].short) fail.push('constants/journalPrompts.js: the morning short form is exactly one prompt, I · Discern');
+  const eveShort = eveningPrompts.filter(p => p.short);
+  if (eveShort.length !== 1 || eveShort[0].order !== 0) fail.push('constants/journalPrompts.js: the evening short form is exactly one prompt, the first one shown (I · Examine), so the full journal continues in order from it');
+  for (const p of [...morningPrompts, ...eveningPrompts]) {
+    for (const st of p.starters || []) {
+      if (/[.!?]\s*$/.test(st)) fail.push(`constants/journalPrompts.js: starter "${st}" under ${p.num} ends like a finished sentence. A starter opens an answer; it is never one`);
+      if (st.trim().split(/\s+/).length > 6) fail.push(`constants/journalPrompts.js: starter "${st}" under ${p.num} is long enough to be an answer`);
+      if (/—/.test(st)) fail.push(`constants/journalPrompts.js: starter "${st}" has an em dash`);
+      if (!cf.isBlank(st, p.starters)) fail.push(`lib/carryForward.js: the starter "${st}" alone counts as an answer`);
+    }
+    if ((p.starters || []).length && !cf.isBlank(p.starters.join('\n'), p.starters)) fail.push(`lib/carryForward.js: ${p.num} with every starter tapped and nothing written counts as an answer`);
+  }
+
+  const prompts = morningPrompts.map((p, i) => ({ ...p, answerKey: i }));
+  const now = new Date(2026, 10, 28, 8, 0);
+  const at = (daysAgo, h = 7) => new Date(2026, 10, 28 - daysAgo, h, 0).toISOString();
+  const journals = [
+    { id: 'today', type: 'morning', date: at(0), answers: { 0: 'today, already saved' } },
+    { id: 'y', type: 'morning', date: at(1), answers: { 0: 'My effort. Not the outcome.', 2: 'I keep postponing ' } },
+    { id: 'eve', type: 'evening', date: at(1, 21), answers: { 0: 'evening words', 1: 'evening words' } },
+    { id: 'old', type: 'morning', date: at(9), answers: { 0: 'older', 1: 'My brother. Patience.', 2: 'The tax return.' } },
+  ];
+  const last = cf.lastAnswers(journals, 'morning', prompts, now);
+  if (last[0]?.text !== 'My effort. Not the outcome.') fail.push(`lib/carryForward.js: the last Discern answer should be yesterday's, got "${last[0]?.text}" (today's own entry must never be offered back)`);
+  if (last[1]?.text !== 'My brother. Patience.') fail.push('lib/carryForward.js: a prompt skipped yesterday should fall back to the most recent day it was answered');
+  if (last[2]?.text !== 'The tax return.') fail.push('lib/carryForward.js: a starter-only answer was offered back as something the person wrote');
+  if (last[3] || last[4]) fail.push('lib/carryForward.js: an answer was offered for a prompt never answered');
+  if (JSON.stringify(last).includes('evening words')) fail.push('lib/carryForward.js: an evening answer was offered in the morning journal');
+  if (Object.keys(cf.lastAnswers(journals, 'evening', eveningPrompts.map((p, i) => ({ ...p, answerKey: i })), now)).length) fail.push('lib/carryForward.js: the evening journal is offering earlier answers');
+  // Swiping back: every distinct earlier answer once, newest first, never today's.
+  const week = [
+    { id: 't', type: 'morning', date: at(0), answers: { 0: 'today' } },
+    { id: 'a', type: 'morning', date: at(1), answers: { 0: 'My effort.' } },
+    { id: 'b', type: 'morning', date: at(2), answers: { 0: 'my  effort. ' } },
+    { id: 'c', type: 'morning', date: at(3), answers: { 0: 'The talk with Sam.' } },
+    { id: 'd', type: 'morning', date: at(20), answers: { 0: 'Only my judgments.', 1: 'Today I will meet ' } },
+    ...Array.from({ length: 20 }, (_, i) => ({ id: 'x' + i, type: 'morning', date: at(30 + i), answers: { 0: 'old ' + i } })),
+  ];
+  const back = cf.earlierAnswers(week, 'morning', prompts, now);
+  const texts = (back[0] || []).map(e => e.text);
+  if (texts.slice(0, 3).join('|') !== 'My effort.|The talk with Sam.|Only my judgments.') fail.push(`lib/carryForward.js: earlier answers should be distinct and newest first, got [${texts.slice(0, 4).join(' | ')}]`);
+  if (texts.includes('today')) fail.push('lib/carryForward.js: today\'s own entry is among the earlier answers');
+  if (back[0] && back[0][0].date !== at(1)) fail.push('lib/carryForward.js: a repeated answer should carry the most recent day it was written');
+  if (texts.length !== cf.EARLIER_MAX || !(cf.EARLIER_MAX >= 5 && cf.EARLIER_MAX <= 20)) fail.push(`lib/carryForward.js: earlier answers should stop at EARLIER_MAX, a small number; got ${texts.length}`);
+  if (back[1]) fail.push('lib/carryForward.js: a starter-only field appears among the earlier answers');
+  if (!cf.keptKeys({ 0: 'only my judgments.'.replace('o', 'O') }, back)[0] || cf.keptKeys({ 0: 'Something new.' }, back)[0]) fail.push('lib/carryForward.js: an older answer chosen by swiping back should be marked kept, and a new one should not');
+  // The weekly review shows an answer kept all week once, where it first appears.
+  const wk = cf.weekRepeats([
+    { id: 'w3', type: 'morning', date: at(1), answers: { 0: 'My effort.', 1: 'New today.' } },
+    { id: 'w1', type: 'morning', date: at(3), answers: { 0: 'My effort.' } },
+    { id: 'w2', type: 'morning', date: at(2), answers: { 0: ' my  effort. ', 2: 'My effort.' } },
+    { id: 'e2', type: 'evening', date: at(2, 21), answers: { 0: 'My effort.' } },
+  ]);
+  if (wk.w1.count !== 0 || !wk.w2.repeated[0] || wk.w2.repeated[2] || !wk.w3.repeated[0] || wk.w3.repeated[1] || wk.w3.count !== 1) fail.push('lib/carryForward.js: weekRepeats should mark an answer repeated only after its first appearance, per question');
+  if (wk.e2.count !== 0) fail.push('lib/carryForward.js: weekRepeats treated an evening answer as a repeat of a morning one');
+  const weekView = read('components/WeekInYourWords.jsx');
+  if (!/weekRepeats\(entries\)/.test(weekView) || !/\.filter\(\(\{ key \}\) => !repeats\[entry\.id \|\| entry\.date\]\?\.repeated\[key\]\)/.test(weekView)) fail.push('components/WeekInYourWords.jsx: a kept answer is shown again on every day it was kept');
+  if (!/kept from earlier in the week/.test(weekView)) fail.push('components/WeekInYourWords.jsx: an entry no longer says it held answers over, so those days look emptier than they were');
+  if (cf.priorEntries(journals, 'morning', now) !== 2) fail.push('lib/carryForward.js: priorEntries should count earlier entries of the same type and not today\'s');
+
+  const kept = cf.keptKeys({ 0: '  My effort.  Not the outcome. ', 1: 'My brother. Patience, and the truth.' }, last);
+  if (!kept[0] || kept[1]) fail.push('lib/carryForward.js: keptKeys should mark an answer kept word for word, and only that');
+  const after = cf.stillKept({ 0: true, 1: true }, { 0: 'a', 1: 'b' }, { 0: 'a', 1: 'b, changed' });
+  if (!after[0] || after[1]) fail.push('lib/carryForward.js: an answer edited in the archive is still marked as kept');
+  const w = cf.writtenAnswers({ 0: 'In my control today: ', 1: 'Today I will meet my brother', 2: '   ' }, prompts);
+  if (Object.keys(w).join() !== '1') fail.push(`lib/carryForward.js: writtenAnswers kept [${Object.keys(w)}]; only the answer with words of the person's own should be saved`);
+  if (cf.whenLead(at(1, 23), now) !== 'Yesterday you wrote' || cf.whenLead(at(3), now) !== 'On Wednesday you wrote' || cf.whenLead(at(25), now) !== 'On November 3 you wrote') fail.push('lib/carryForward.js: whenLead names the wrong day');
+  if (cf.withStarter('', 'A: ') !== 'A: ' || cf.withStarter('A: mine\n', 'B: ') !== 'A: mine\nB: ') fail.push('lib/carryForward.js: withStarter should start a field or add a new line');
+  if (!(cf.STARTERS_UNTIL >= 1 && cf.STARTERS_UNTIL <= 5)) fail.push('lib/carryForward.js: starters are for the first few entries only');
+
+  const screen = read('app/journal.jsx').replace(/\/\/.*$/gm, '');
+  if (!/answers: written,/.test(screen)) fail.push('app/journal.jsx: the entry is saved without dropping starter-only fields');
+  if (!/entry\.kept = kept/.test(screen)) fail.push('app/journal.jsx: a kept answer is no longer marked on the entry, so the archive cannot tell it from one written that day');
+  if (!/const canSave = answeredCount > 0/.test(screen) || !/answeredCount = Object\.keys\(written\)/.test(screen)) fail.push('app/journal.jsx: an entry with nothing written can be completed');
+  if (!/useState\(false\);\s*\n[\s\S]{0,200}const \[last, setLast\]/.test(screen) || !/const \[shortForm, setShortForm\] = useState\(false\)/.test(screen)) fail.push('app/journal.jsx: the short form must start off; it is chosen, never the default');
+  const begin = (screen.match(/onPress=\{\(\) => \{ haptics\.tap\(\); setShortForm\((\w+)\); setOpenPrompt\(0\); \}\}\s*>\s*<Text style=\{\[s\.editBtnText/) || [])[1];
+  if (begin !== 'false') fail.push('app/journal.jsx: the main Begin button no longer opens the full journal');
+  const offer = (screen.split('{offer && (')[1] || '').split('{starters.length')[0];
+  const strip = read('components/EarlierAnswers.jsx').replace(/\/\/.*$/gm, '');
+  if (!/options=\{options\}/.test(offer) || !/\[prompt\.answerKey\]: chosen\.text/.test(offer) || !/const options = last\[prompt\.answerKey\]/.test(screen) || !/const earlier = options\[at\]/.test(screen)) fail.push('app/journal.jsx: "Still true today" no longer fills the field with the person\'s own earlier answer');
+  if (!/const shown = options\[at\]/.test(strip) || !/\{shown\.text\}/.test(strip) || !/onKeep\(shown\)/.test(strip)) fail.push('components/EarlierAnswers.jsx: the answer kept is no longer the answer showing');
+  if (/numberOfLines|slice\(0,|substring|ScrollView|height:/.test(strip)) fail.push('components/EarlierAnswers.jsx: an earlier answer is being cut off or boxed to a fixed height. It shows in full, at its own height');
+  const saved = (screen.match(/track\('journal_saved',[^\n]*/) || [''])[0];
+  if (/written|answers|\.text|earlier/.test(saved.replace('Object.keys(kept).length', ''))) fail.push('app/journal.jsx: journal_saved is sending something a person wrote. It may carry counts only');
+  if (!/entry\.kept\?\.\[idx\]/.test(read('app/journal-history.jsx'))) fail.push('app/journal-history.jsx: the archive no longer shows which answers were kept');
+  if (!/stillKept\(/.test(read('components/JournalEntryEditor.jsx'))) fail.push('components/JournalEntryEditor.jsx: editing an entry no longer clears the kept mark from a changed answer');
+  return fail;
+}
+
+// The app shows each translated passage in plain modern English written for
+// it (`plain`), beside the named translation it was rendered from. That is
+// only honest while a few things hold: the rendering belongs to a real,
+// checked passage; a line written in English is never reworded; the wording
+// is not lifted from a modern copyrighted translation; and the same passage
+// reads the same on every screen.
+function plainRenderings() {
+  const fail = [];
+  const { morningQuotes, mementoMoriQuotes, appQuote, getQuoteForDate } = evalExports('constants/quotes.js', ['morningQuotes', 'mementoMoriQuotes', 'appQuote', 'getQuoteForDate']);
+  const { STOIC_QUOTES } = evalExports('constants/stoicQuotes.js', ['STOIC_QUOTES']);
+  const rows = [
+    ...[...morningQuotes, ...mementoMoriQuotes].map(q => ({ where: 'constants/quotes.js', text: q.text, plain: q.plain, author: q.author, translator: q.translator, alts: [] })),
+    ...STOIC_QUOTES.map(q => ({ where: 'constants/stoicQuotes.js', text: q.quote, plain: q.plain, author: q.author, translator: q.translator, alts: q.alts || [] })),
+  ];
+  // Wrote in English, or reach us only in a modern translation still in
+  // copyright: quoted as published, never reworded.
+  const AS_WRITTEN = ['The Serenity Prayer', 'Ian Maclaren', 'Voltaire', 'Will Durant', 'Winston Churchill', 'Ralph Waldo Emerson', 'Henry David Thoreau', 'Viktor Frankl', 'Pierre Hadot', 'Iris Murdoch', 'James Stockdale', 'Simone Weil', 'Hannah Arendt', 'Maya Angelou', 'Friedrich Nietzsche'];
+  const MODERN = ['Gregory Hays', 'Robert Dobbin', 'Stephen Mitchell', 'Gia-fu Feng & Jane English', 'D. C. Lau', 'Narada Thera', 'A. C. Bhaktivedanta Swami Prabhupada', 'Robin Hard', 'Robin Campbell', 'Martin Hammond', 'Robin Waterfield'];
+  const words = t => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const squash = t => words(t).join(' ');
+  const overlap = (a, b) => { const A = new Set(words(a)), B = new Set(words(b)); let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.max(1, Math.min(A.size, B.size)); };
+  const byPassage = new Map();
+  let count = 0;
+  for (const r of rows) {
+    if (r.plain == null) continue;
+    count++;
+    const label = `${r.where}: "${String(r.plain).slice(0, 50)}…"`;
+    if (typeof r.plain !== 'string' || !r.plain.trim()) { fail.push(`${label} is empty`); continue; }
+    if (!r.text || !String(r.text).trim()) fail.push(`${label} has no source translation beside it`);
+    if (AS_WRITTEN.includes(r.author)) fail.push(`${label} rewords ${r.author}, who is quoted as written`);
+    if (MODERN.includes(r.translator)) fail.push(`${label} sits on a modern copyrighted translation (${r.translator}); render from a public-domain text or leave it`);
+    if (squash(r.plain) === squash(r.text)) fail.push(`${label} is the same as its source; drop the plain field`);
+    if (/\b(thou|thee|thy|thine|hath|doth|ye|unto|whence|wherefore|nought|anon|loth)\b/i.test(r.plain)) fail.push(`${label} still has archaic wording`);
+    if (/—|--/.test(r.plain)) fail.push(`${label} has an em dash`);
+    const ratio = words(r.plain).length / Math.max(1, words(r.text).length);
+    if (words(r.text).length >= 12 && (ratio < 0.55 || ratio > 1.6)) fail.push(`${label} is ${ratio.toFixed(2)}x the length of its source; a clause was probably dropped or added`);
+    for (const alt of r.alts) {
+      if (MODERN.includes(alt.translator) && words(alt.text).length >= 8 && overlap(r.plain, alt.text) > 0.85 && squash(r.plain).length > 40) fail.push(`${label} is nearly ${alt.translator}'s wording, which is in copyright`);
+    }
+    const key = squash(r.text);
+    if (byPassage.has(key) && byPassage.get(key) !== r.plain) fail.push(`${label} differs from the rendering of the same passage elsewhere`);
+    byPassage.set(key, r.plain);
+  }
+  // Marcus Aurelius is where a modern translation is easiest to echo without
+  // meaning to: Hays is the wording most people carry in their heads. Eight
+  // renderings were found too close to his on first review (Nov 2026). Where
+  // the comparison text is on disk (scripts/.corpus is not committed), no
+  // rendering of Marcus may share a run of six words with it.
+  const haysPath = path.join(ROOT, 'scripts', '.corpus', 'hays-vreeman.txt');
+  if (fs.existsSync(haysPath)) {
+    const run = t => String(t).toLowerCase().replace(/[’']/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ');
+    const hays = ' ' + run(fs.readFileSync(haysPath, 'utf8')).join(' ') + ' ';
+    for (const r of rows) {
+      if (!r.plain || r.author !== 'Marcus Aurelius') continue;
+      const ws = run(r.plain);
+      for (let i = 0; i + 6 <= ws.length; i++) {
+        const g = ws.slice(i, i + 6).join(' ');
+        if (hays.includes(' ' + g + ' ')) { fail.push(`${r.where}: "${r.plain.slice(0, 50)}…" shares "${g}" with the Hays translation, which is in copyright`); break; }
+      }
+    }
+  }
+  if (count < 150) fail.push(`only ${count} entries carry a plain rendering; the app would be showing the old translations again`);
+
+  const sample = morningQuotes.find(q => q.plain);
+  const shown = appQuote(sample);
+  if (shown.text !== sample.plain || shown.sourceText !== sample.text || appQuote(shown) !== shown || appQuote(sample) !== shown) fail.push('constants/quotes.js: appQuote should give the plain rendering, keep the source beside it, and return the same object each time');
+  if (sample.text === sample.plain) fail.push('constants/quotes.js: appQuote changed the entry it was given; the checked translation must stay intact');
+  const plainPool = [sample];
+  if (getQuoteForDate(plainPool, new Date(2026, 0, 1)).text !== sample.plain) fail.push('constants/quotes.js: the daily quote is not shown in its plain rendering');
+  const reading = read('app/read.jsx').replace(/\/\/.*$/gm, '');
+  if (!/const shownQuote = q => q\.plain \|\| q\.quote/.test(reading) || (reading.match(/result\.quote = shownQuote\(/g) || []).length !== 2 || /result\.quote = canonical2?\.quote/.test(reading)) fail.push('app/read.jsx: the daily reading no longer shows the plain rendering of the passage it chose');
+  if (!/quote: "\$\{shownQuote\(c\)\}"/.test(reading)) fail.push('app/read.jsx: the reflection is being written about one wording while the screen shows another');
+  if (!/q\.plain \? \[\[normaliseQuote\(q\.plain\), q\.id\]\]/.test(reading)) fail.push('app/read.jsx: a reading saved in its plain wording can no longer be traced to its passage, so it could be served twice');
+  if (!/sourceQuotes\.map\(appQuote\)/.test(read('lib/widget.js'))) fail.push('lib/widget.js: the widget would show a different wording from the app');
+  // While the app shows wording of its own, three places have to say so: the
+  // About page, the in-app help, and the checkers, which must recognise a line
+  // shared from the app and name it as the app's rendering, never a translator's.
+  if (!/own wording is labelled as ours/.test(read('scripts/build-about.js')) || !/labelled as ours/.test(read('public/about.html'))) fail.push('the About page no longer says the app shows passages in its own rendering');
+  if (/quotations keep the wording their translator used/.test(read('public/about.html'))) fail.push('public/about.html: still says every quotation keeps its translator\'s wording, which the app no longer does');
+  if (!/These renderings are ours\. They are not the words of any published translator/.test(read('app/howto.jsx'))) fail.push('app/howto.jsx: the help screen no longer says the wording is the app\'s own');
+  const aw = require(path.join(ROOT, 'scripts', 'app-wordings.js'));
+  const pool = aw.poolPassages();
+  if (pool.length < 50 || !pool.some(p => p.plain)) fail.push('scripts/app-wordings.js: the daily-quote pool is missing from the checkers, so a quote shared from the app would come back "not in our library"');
+  const checker = read('public/check-a-stoic-quote.html');
+  const anyPlain = STOIC_QUOTES.find(q => q.plain), anyPool = pool.find(p => p.plain);
+  for (const [what, text] of [['a corpus passage', anyPlain.plain], ['a daily-pool passage', anyPool.plain]]) {
+    if (!checker.includes(JSON.stringify(text).slice(1, -1))) fail.push(`public/check-a-stoic-quote.html: does not know the app's rendering of ${what}; rebuild with node scripts/build-quote-checker.js`);
+  }
+  if (!/in the Marcus app&rsquo;s wording/.test(checker) || !/They are ours, not a published translation/.test(checker)) fail.push('public/check-a-stoic-quote.html: a match on the app\'s rendering is not labelled as the app\'s');
+  const mcpData = read('api/_data/quotes.js');
+  if (!mcpData.includes('"app": true') || !/"extra": \[/.test(mcpData)) fail.push('api/_data/quotes.js: the connector does not know the app\'s renderings; rebuild with node scripts/build-mcp-data.js');
+  if (!/a\.app \? \{ published:/.test(read('api/_lib/match.js')) || !/if \(q\.published\)/.test(read('api/mcp.js')) || !/not a published translation/.test(read('api/mcp.js'))) fail.push('api/mcp.js: a match on the app\'s rendering is answered as if it were a translator\'s words');
+  for (const [file, src] of [['app/index.jsx', read('app/index.jsx')], ['app/read.jsx', read('app/read.jsx')]]) {
+    if (/trans(lated|\.)? by|translator/i.test(src.replace(/\/\/.*$/gm, ''))) fail.push(`${file}: credits a translator beside a quote. The plain renderings are ours and must not be credited to anyone else`);
+  }
   return fail;
 }
 
@@ -2658,6 +2883,8 @@ const CHECKS = [
   ['the quote study says what its dataset says', quoteStudy],
   ['the cancel question is asked once, of the right people, and sells nothing', cancelSurvey],
   ['the first session asks for nothing, and usage counts stay counts', firstSession],
+  ['the journal offers back only your own words, and never answers for you', carryForward],
+  ['plain renderings stay tied to a checked passage and are ours alone', plainRenderings],
 ];
 
 let total = 0;

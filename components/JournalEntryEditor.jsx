@@ -6,6 +6,7 @@ import {
 import { colors, radius, font } from '../constants/theme';
 import { GoldPrimary, GoldSecondary } from './GoldButton';
 import { morningPrompts, eveningPromptsInOrder, askedPrompt } from '../constants/journalPrompts';
+import { stillKept } from '../lib/carryForward';
 
 // Inline editor for editing a saved journal entry. Used from the
 // Past Entries view (app/journal-history.jsx). Rebuilds the same prompt
@@ -26,6 +27,12 @@ export function JournalEntryEditor({ entry, onSave, onCancel, onInputGrow }) {
     : eveningPromptsInOrder
   ).map(p => askedPrompt(entry, p, p.answerKey));
   const [answers, setAnswers] = useState(entry.answers || {});
+  // An answer edited here is no longer one that was kept from an earlier day.
+  const edited = () => {
+    const next = { ...entry, answers };
+    if (entry.kept) next.kept = stillKept(entry.kept, entry.answers, answers);
+    return next;
+  };
   const [openPrompt, setOpenPrompt] = useState(-1);
   const [openHint, setOpenHint] = useState(null);
 
@@ -104,7 +111,7 @@ export function JournalEntryEditor({ entry, onSave, onCancel, onInputGrow }) {
         <GoldSecondary style={s.cancelBtn} onPress={onCancel}>
           <Text style={s.cancelBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Cancel</Text>
         </GoldSecondary>
-        <GoldPrimary style={s.saveBtn} onPress={() => onSave({ ...entry, answers })}>
+        <GoldPrimary style={s.saveBtn} onPress={() => onSave(edited())}>
           <Text style={s.saveBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Save changes</Text>
         </GoldPrimary>
       </View>
@@ -120,7 +127,7 @@ export function JournalEntryEditor({ entry, onSave, onCancel, onInputGrow }) {
             </GoldSecondary>
             <GoldPrimary
               style={s.accessoryBtn}
-              onPress={() => { Keyboard.dismiss(); onSave({ ...entry, answers }); }}
+              onPress={() => { Keyboard.dismiss(); onSave(edited()); }}
             >
               <Text style={[s.accessoryBtnText, s.accessoryBtnSaveText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Save changes</Text>
             </GoldPrimary>

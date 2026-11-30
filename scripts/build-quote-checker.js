@@ -183,6 +183,16 @@ const CLIENT = `
     }
     if (v.score >= 0.82) {
       var q = v.row;
+      if (q[5]) {
+        render(
+          '<p class="qc-verdict">A real passage, in the Marcus app&rsquo;s wording</p>' +
+          '<p class="qc-quoted">' + q[0] + '</p>' +
+          '<p class="qc-fact"><b>' + q[1] + '</b>' + (q[2] ? ', ' + q[2] : '') + (q[3] ? ' ' + q[3] : '') + '</p>' +
+          '<p class="qc-note">These words are the plain-English rendering the Marcus app shows for this passage. They are ours, not a published translation. ' +
+          (q[6] ? 'In ' + q[6] + '&rsquo;s translation it reads:' : 'In the published translation we checked it against, it reads:') + '</p>' +
+          '<p class="qc-quoted">' + q[5] + '</p>', 'good');
+        return;
+      }
       render(
         '<p class="qc-verdict">In our checked library</p>' +
         '<p class="qc-quoted">' + q[0] + '</p>' +
@@ -249,6 +259,8 @@ const NAV =
 
 const FOOTER = footerHtml('qc', '/check-a-stoic-quote');
 
+const { poolPassages } = require('./app-wordings.js');
+
 function build() {
   const { STOIC_QUOTES } = loadModule('stoicQuotes.js', ['STOIC_QUOTES']);
   const { MISATTRIBUTIONS } = loadModule('misattributions.js', ['MISATTRIBUTIONS']);
@@ -262,8 +274,17 @@ function build() {
   const data = {
     // One row per wording: the passage as the app shows it, then any other
     // translation of it that people paste (q.alts), each credited.
-    corpus: STOIC_QUOTES.flatMap(q => [[q.quote, q.author, q.work, q.source || '', q.translator || ''],
-      ...(q.alts || []).map(a => [a.text, q.author, q.work, q.source || '', a.translator])]),
+    // A sixth and seventh field mark a row as the app's own plain-English
+    // rendering and carry the published translation it was rendered from
+    // (scripts/app-wordings.js). The result says so; it is never shown as a
+    // translator's words.
+    corpus: [
+      ...STOIC_QUOTES.flatMap(q => [[q.quote, q.author, q.work, q.source || '', q.translator || ''],
+        ...(q.alts || []).map(a => [a.text, q.author, q.work, q.source || '', a.translator]),
+        ...(q.plain ? [[q.plain, q.author, q.work, q.source || '', '', q.quote, q.translator || '']] : [])]),
+      ...poolPassages().flatMap(p => [[p.quote, p.author, p.work, p.section, p.translator],
+        ...(p.plain ? [[p.plain, p.author, p.work, p.section, '', p.quote, p.translator]] : [])]),
+    ],
     n: STOIC_QUOTES.length,
     mis: MISATTRIBUTIONS.map(m => [m.text, m.credited, m.actual || '', m.note, m.confidence, m.id]),
   };

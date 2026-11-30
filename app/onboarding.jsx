@@ -219,7 +219,7 @@ function WelcomeStep({ onNext }) {
           {!isSmall && (
             <>
               <Text style={s.welcomeTagline}>
-                {'“No more mere talk of what the good man should be.\nBe it!”'}
+                {'“No more talk about what a good person should be.\nBe one.”'}
               </Text>
               <Text style={s.welcomeAttr}>— Marcus Aurelius, Meditations X.16</Text>
             </>

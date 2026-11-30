@@ -40,9 +40,13 @@ const normaliseQuote = t => String(t || '')
   .replace(/\s+/g, ' ')
   .trim()
   .toLowerCase();
+// Both wordings map to the id: the named translation (what history rows held
+// before the plain renderings shipped) and the plain rendering shown since.
 const QUOTE_TEXT_TO_ID = new Map(
-  STOIC_QUOTES.map(q => [normaliseQuote(q.quote ?? q.text), q.id])
+  STOIC_QUOTES.flatMap(q => [[normaliseQuote(q.quote ?? q.text), q.id], ...(q.plain ? [[normaliseQuote(q.plain), q.id]] : [])])
 );
+// The wording the app shows for a corpus passage (see constants/quotes.js).
+const shownQuote = q => q.plain || q.quote;
 const idForQuoteText = text => QUOTE_TEXT_TO_ID.get(normaliseQuote(text)) || null;
 
 // Reading generation goes through our server proxy (api/generate-reading.js,
@@ -175,7 +179,7 @@ export default function ReadScreen() {
         limit: 24,
       });
       const candidateBlock = candidates
-        .map(c => `- id: ${c.id}\n  quote: "${c.quote}"\n  author: ${c.author}\n  work: ${c.work}\n  source: ${c.source}\n  virtues: ${c.virtues.join(', ')}\n  themes: ${c.themes.join(', ')}`)
+        .map(c => `- id: ${c.id}\n  quote: "${shownQuote(c)}"\n  author: ${c.author}\n  work: ${c.work}\n  source: ${c.source}\n  virtues: ${c.virtues.join(', ')}\n  themes: ${c.themes.join(', ')}`)
         .join('\n');
 
       // The Compass is only a signal once the user has written it. Until then
@@ -251,7 +255,7 @@ Return only the JSON object.`;
         ? STOIC_QUOTES.find(q => q.id === result.quote_id)
         : null;
       if (canonical) {
-        result.quote = canonical.quote;
+        result.quote = shownQuote(canonical);
         result.author = canonical.author;
         result.work = canonical.work;
       } else {
@@ -269,7 +273,7 @@ Return only the JSON object.`;
           ? STOIC_QUOTES.find(q => q.id === result.quote_id)
           : null;
         if (canonical2) {
-          result.quote = canonical2.quote;
+          result.quote = shownQuote(canonical2);
           result.author = canonical2.author;
           result.work = canonical2.work;
         }

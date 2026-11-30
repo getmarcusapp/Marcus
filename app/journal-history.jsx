@@ -231,6 +231,9 @@ export default function JournalHistoryScreen() {
                             {entry.virtue && (
                               <Text style={s.histEntryVirtue}>{entry.virtue}</Text>
                             )}
+                            {entry.short && (
+                              <Text style={s.histEntryVirtue}>Short form</Text>
+                            )}
                           </View>
                           <GoldSecondary
                             style={s.editBtn}
@@ -275,7 +278,14 @@ export default function JournalHistoryScreen() {
                             const showsEcho = !isMorning && parseInt(idx) === UNDONE_KEY && entry.reckonOf;
                             return (
                               <View key={idx} style={s.histAnswerBlock}>
-                                {prompt && <Text style={s.histPromptNum}>{prompt.num}</Text>}
+                                {/* An answer held over from an earlier day says so:
+                                    the archive records what was written and what was kept. */}
+                                {prompt && (
+                                  <Text style={s.histPromptNum}>
+                                    {prompt.num}
+                                    {entry.kept?.[idx] ? <Text style={s.histKept}>{'  ·  kept'}</Text> : null}
+                                  </Text>
+                                )}
                                 {showsEcho ? (
                                   <Text style={s.histReckonOf}>“{entry.reckonOf}”</Text>
                                 ) : null}
@@ -339,6 +349,7 @@ const s = StyleSheet.create({
   editBtn: { borderRadius: 4, paddingHorizontal: 10, paddingVertical: 5 },
   editBtnText: { fontSize: 12, color: colors.accent, letterSpacing: 0.3 },
   histAnswerBlock: { marginTop: 8 },
+  histKept: { color: colors.textSecondary },
   histPromptNum: { fontSize: 9, letterSpacing: 1.5, color: colors.accent, fontFamily: font.bodyMedium, textTransform: 'uppercase', marginBottom: 4 },
   histAnswer: { fontSize: 14, color: colors.textSecondary, lineHeight: 22 },
   // The morning commitment a reckoning answered — quoted context line.

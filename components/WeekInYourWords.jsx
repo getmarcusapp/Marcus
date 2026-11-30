@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, font, radius } from '../constants/theme';
 import { morningPrompts, eveningPrompts, askedPrompt } from '../constants/journalPrompts';
 import * as haptics from '../lib/haptics';
+import { weekRepeats } from '../lib/carryForward';
 
 // The week's journal entries, readable inside the weekly review.
 //
@@ -25,6 +26,8 @@ export function WeekInYourWords({ entries, style }) {
   if (!days.length) return null;
 
   const entryCount = entries.length;
+  // An answer kept across several days is shown once, where it first appears.
+  const repeats = weekRepeats(entries);
 
   return (
     <View style={[s.panel, style]}>
@@ -66,12 +69,21 @@ export function WeekInYourWords({ entries, style }) {
                     <Text style={s.entryType}>
                       {entry.type === 'morning' ? 'Morning' : 'Evening'}
                     </Text>
-                    {answersInOrder(entry).map(({ key, num, text }) => (
-                      <View key={key} style={s.answer}>
-                        {num ? <Text style={s.answerNum}>{num}</Text> : null}
-                        <Text style={s.answerText}>{text}</Text>
-                      </View>
-                    ))}
+                    {answersInOrder(entry)
+                      .filter(({ key }) => !repeats[entry.id || entry.date]?.repeated[key])
+                      .map(({ key, num, text }) => (
+                        <View key={key} style={s.answer}>
+                          {num ? <Text style={s.answerNum}>{num}</Text> : null}
+                          <Text style={s.answerText}>{text}</Text>
+                        </View>
+                      ))}
+                    {repeats[entry.id || entry.date]?.count ? (
+                      <Text style={s.kept}>
+                        {repeats[entry.id || entry.date].count === 1
+                          ? 'One answer kept from earlier in the week.'
+                          : `${repeats[entry.id || entry.date].count} answers kept from earlier in the week.`}
+                      </Text>
+                    ) : null}
                   </View>
                 ))}
               </View>
@@ -148,4 +160,5 @@ const s = StyleSheet.create({
   answer: { marginBottom: 12 },
   answerNum: { fontSize: 11, letterSpacing: 1, color: colors.textSecondary, fontFamily: font.bodyMedium, marginBottom: 4 },
   answerText: { fontSize: 15, lineHeight: 24, color: colors.textPrimary, fontFamily: font.body },
+  kept: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, fontFamily: font.body, fontStyle: 'italic', marginTop: 8 },
 });
