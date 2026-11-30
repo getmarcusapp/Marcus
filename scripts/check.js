@@ -2842,6 +2842,50 @@ function plainRenderings() {
   return fail;
 }
 
+// A trial gets three notices of its own. They are only worth having if they
+// are quiet and true: none on a day the person already came back, none for
+// someone who cancelled, none that sells, none naming a letter that is not
+// there. And the offer screen may promise a reminder only when one can arrive.
+function trialWeek() {
+  const fail = [];
+  const { trialWeekPlan, TRIAL_WEEK_IDS, TRIAL_DAYS } = evalExports('lib/trialWeek.js', ['trialWeekPlan', 'TRIAL_WEEK_IDS', 'TRIAL_DAYS']);
+  if (/^\s*import /m.test(read('lib/trialWeek.js'))) fail.push('lib/trialWeek.js: must stay pure (no imports) so this check can run it');
+  const start = new Date(2026, 11, 1, 14, 30);                       // trial begins Dec 1, 2:30pm
+  const end = new Date(start.getTime() + TRIAL_DAYS * 864e5).toISOString();
+  const list = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map((num, i) => ({ num, title: 'Letter title ' + (i + 1) }));
+  const plan = (now, extra = {}) => trialWeekPlan({ expirationDate: end, willRenew: true, now, letters: { daysSinceStart: 0, read: [1], list }, ...extra });
+  const d = p => p.map(n => `${n.id}@${n.date.getMonth() + 1}/${n.date.getDate()} ${n.date.getHours()}h`).join(', ');
+
+  const day1 = plan(start);
+  if (d(day1) !== 'trial-day-2@12/2 9h, trial-day-3@12/3 9h, trial-day-4@12/4 9h') fail.push(`lib/trialWeek.js: on day one the week should be planned for the next three mornings, got [${d(day1)}]`);
+  if (!/Letter II, Letter title 2, is ready/.test(day1[0]?.body || '')) fail.push('lib/trialWeek.js: day two should name the Foundations letter that unlocks that morning');
+  if (/Letter/.test(plan(start, { letters: { daysSinceStart: 0, read: [1, 2], list } })[0]?.body || '')) fail.push('lib/trialWeek.js: day two names a letter that has already been read');
+  if (/Letter/.test(plan(start, { letters: { daysSinceStart: 20, read: [], list } })[0]?.body || '')) fail.push('lib/trialWeek.js: day two names a letter when the series has no letter left to unlock');
+  if (/Letter/.test(plan(start, { letters: null })[0]?.body || '') || plan(start, { letters: null }).length !== 3) fail.push('lib/trialWeek.js: without Foundations state the week should still be planned, with no letter named');
+  const day3 = plan(new Date(2026, 11, 3, 7, 0));
+  if (d(day3) !== 'trial-day-4@12/4 9h') fail.push(`lib/trialWeek.js: opening the app on day three should leave only later days, never today's or a past one; got [${d(day3)}]`);
+  if (plan(start, { willRenew: false }).length) fail.push('lib/trialWeek.js: someone who turned renewal off is still being sent trial notices');
+  if (plan(new Date(2026, 11, 9)).length || trialWeekPlan({ expirationDate: null }).length || trialWeekPlan({ expirationDate: 'nonsense' }).length) fail.push('lib/trialWeek.js: notices are planned with no trial, a bad date, or after the trial ended');
+  for (const n of [...day1, ...plan(start, { letters: null })]) {
+    if (/\$|price|subscri|renew|charge|stay|offer|discount|don.t (lose|miss)|last chance/i.test(n.title + ' ' + n.body)) fail.push(`lib/trialWeek.js: "${n.title}: ${n.body}" sells or pleads. These notices point at the practice and nothing else`);
+    if (/—/.test(n.title + n.body)) fail.push(`lib/trialWeek.js: "${n.body}" has an em dash`);
+    if (!TRIAL_WEEK_IDS.includes(n.id)) fail.push(`lib/trialWeek.js: notice id ${n.id} is not in TRIAL_WEEK_IDS, so it could never be cancelled`);
+  }
+
+  const notif = read('notifications.js').replace(/\/\/.*$/gm, '');
+  const week = (notif.split('export async function scheduleTrialWeek')[1] || '').split('\nexport ')[0];
+  if (!/TRIAL_WEEK_IDS\.map\(id => Notifications\.cancelScheduledNotificationAsync\(id\)/.test(week)) fail.push('notifications.js: the trial week is not cleared before it is re-planned, so a notice could fire on a day the person already returned, or after the trial');
+  if (week.indexOf('cancelScheduledNotificationAsync') > week.indexOf('if (!trial')) fail.push('notifications.js: with no trial the week\'s notices are left scheduled');
+  const ending = (notif.split('export async function scheduleTrialEndingNotice')[1] || '').split('\nexport ')[0];
+  if (!/if \(willRenew === false\)[\s\S]{0,160}cancelScheduledNotificationAsync\(TRIAL_NOTICE_ID\)/.test(ending)) fail.push('notifications.js: the trial-ending notice still goes to people who already cancelled, telling them to do nothing to keep it');
+  const ent = read('lib/useEntitlement.js').replace(/\/\/.*$/gm, '');
+  if (!/scheduleTrialEndingNotice\(days, status\.willRenew\)/.test(ent) || !/scheduleTrialWeek\(\{ expirationDate: status\.expirationDate, willRenew: status\.willRenew \}\)/.test(ent) || !/scheduleTrialWeek\(null\)/.test(ent)) fail.push('lib/useEntitlement.js: the trial week is not planned during a trial and cleared outside one');
+  const pay = read('app/paywall.jsx').replace(/\/\/.*$/gm, '');
+  if (!/: canRemind\s*\? 'No charge until day 7\. We will remind you two days before\. Cancel anytime\.'/.test(pay)) fail.push('app/paywall.jsx: the reminder is promised without checking that notifications are allowed (or is no longer promised at all)');
+  if (!/setCanRemind\(!!ok\)/.test(pay) || !/notificationsGranted\(\)\.then\(setCanRemind\)/.test(pay)) fail.push('app/paywall.jsx: canRemind no longer reflects whether iOS will deliver the notice');
+  return fail;
+}
+
 const CHECKS = [
   ['copy counts agree with the data', copyCounts],
   ['the misattribution count matches the list', misattributionCount],
@@ -2885,6 +2929,7 @@ const CHECKS = [
   ['the first session asks for nothing, and usage counts stay counts', firstSession],
   ['the journal offers back only your own words, and never answers for you', carryForward],
   ['plain renderings stay tied to a checked passage and are ours alone', plainRenderings],
+  ['a trial\'s week of notices is quiet, true, and sells nothing', trialWeek],
 ];
 
 let total = 0;

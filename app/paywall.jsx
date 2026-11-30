@@ -12,6 +12,7 @@ import { ScreenHeader } from '../components/ScreenHeader';
 import { GoldPrimary } from '../components/GoldButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { track } from '../lib/analytics';
+import { notificationsGranted, requestNotificationPermissions } from '../notifications';
 import { dayOneRecap } from '../lib/dayTwo';
 
 
@@ -49,6 +50,15 @@ export default function PaywallScreen() {
   // overrides so testers still see the purchase flow when they hit the
   // paywall during onboarding.
   const { trialDaysLeft, subscriptionPeriod, isLifetime } = useEntitlement();
+  // Whether the "your trial ends in two days" notice can actually reach this
+  // person. The promise below is only made when it can be kept.
+  const [canRemind, setCanRemind] = useState(false);
+  useEffect(() => { notificationsGranted().then(setCanRemind).catch(() => {}); }, []);
+  async function askToRemind() {
+    const ok = await requestNotificationPermissions();
+    setCanRemind(!!ok);
+    track('trial_reminder_asked', { granted: ok ? 1 : 0 });
+  }
   const alreadySubscribed = isLifetime || subscriptionPeriod === 'TRIAL' || subscriptionPeriod === 'NORMAL';
   // Whether this person can still take their one free day (see useEntitlement).
   const [freeDay, setFreeDay] = useState(null);
@@ -370,8 +380,15 @@ export default function PaywallScreen() {
         <Text style={s.ctaNote}>
           {selectedPackage === 'lifetime'
             ? 'One payment. No subscription, nothing renews.'
+            : canRemind
+            ? 'No charge until day 7. We will remind you two days before. Cancel anytime.'
             : 'No charge until day 7. Cancel anytime.'}
         </Text>
+        {selectedPackage !== 'lifetime' && !canRemind && (
+          <TouchableOpacity onPress={askToRemind} hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }} accessibilityRole="button">
+            <Text style={s.remindLink}>Remind me two days before the trial ends  →</Text>
+          </TouchableOpacity>
+        )}
         </>
         )}
         </>
@@ -521,6 +538,7 @@ const s = StyleSheet.create({
   },
   ctaDisabled: { opacity: 0.6 },
   ctaText: { fontSize: 15, fontFamily: font.bodyBold, color: '#000', letterSpacing: 0.3 },
+  remindLink: { fontSize: 13, color: colors.accent, textAlign: 'center', marginTop: 10, fontFamily: font.bodyMedium },
   ctaNote: { fontSize: 12, color: colors.textSecondary, textAlign: 'center', marginTop: 10, marginHorizontal: spacing.md },
 
   restoreBtn: { alignItems: 'center', padding: 16, marginTop: 4 },

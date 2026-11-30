@@ -1,4 +1,7 @@
 import * as Notifications from 'expo-notifications';
+import { trialWeekPlan, TRIAL_WEEK_IDS } from './lib/trialWeek';
+import { getFoundationsState } from './lib/foundations';
+import { FOUNDATIONS_LETTERS } from './constants/foundations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isAppWrittenCompassText } from './constants/compassFields';
 
@@ -301,8 +304,14 @@ export async function cancelJournalNotification(_type) {
 
 const TRIAL_NOTICE_ID = 'trial-ending-notice';
 
-export async function scheduleTrialEndingNotice(trialDaysLeft) {
+export async function scheduleTrialEndingNotice(trialDaysLeft, willRenew) {
   try {
+    // Someone who has already turned renewal off is not about to be charged.
+    // "Do nothing to keep it" would be false for them, so they get no notice.
+    if (willRenew === false) {
+      await Notifications.cancelScheduledNotificationAsync(TRIAL_NOTICE_ID).catch(() => {});
+      return;
+    }
     // Needs at least 3 days left so "in two days" lands on a future morning.
     // RevenueCat's own day-7 charge handles the final boundary.
     if (!trialDaysLeft || trialDaysLeft < 3) return;
@@ -318,6 +327,30 @@ export async function scheduleTrialEndingNotice(trialDaysLeft) {
       },
       trigger: { type: 'date', date: t },
     });
+  } catch {}
+}
+
+// ─── THE TRIAL WEEK ─────────────────────────────────────────────────────────
+// Three notices on days two to four of a trial, each naming one thing to do
+// (lib/trialWeek.js holds the plan and the reasons). Re-planned on every app
+// open, which is what keeps a notice from firing on a day the person has
+// already come back. Pass null when there is no trial to clear them.
+export async function scheduleTrialWeek(trial) {
+  try {
+    await Promise.all(TRIAL_WEEK_IDS.map(id => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
+    if (!trial || !trial.expirationDate) return;
+    let letters = null;
+    try {
+      const f = await getFoundationsState();
+      letters = { daysSinceStart: f.daysSinceStart, read: f.read, list: FOUNDATIONS_LETTERS.map(l => ({ num: l.num, title: l.title })) };
+    } catch {}
+    for (const n of trialWeekPlan({ ...trial, letters })) {
+      await Notifications.scheduleNotificationAsync({
+        identifier: n.id,
+        content: { title: n.title, body: n.body, sound: false },
+        trigger: { type: 'date', date: n.date },
+      });
+    }
   } catch {}
 }
 
