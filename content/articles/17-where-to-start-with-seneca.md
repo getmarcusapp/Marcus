@@ -4,7 +4,7 @@ title: Where to Start With Seneca
 description: There are 124 letters plus the essays, and reading them in order is a mistake. Which to read first, which edition to buy, and how to handle the fact that he did not live what he wrote.
 pillar: practice
 published: 2026-08-02
-modified: 2026-08-02
+modified: 2026-12-08
 about: [{"name": "Letters from a Stoic", "description": "The Epistulae Morales ad Lucilium: 124 surviving letters written by Seneca to his friend Lucilius, and the most companionable prose in Stoicism."}]
 mentions: [{"name": "Seneca", "sameAs": "https://en.wikipedia.org/wiki/Seneca_the_Younger"}, {"name": "Nero", "sameAs": "https://en.wikipedia.org/wiki/Nero"}]
 ---
@@ -40,7 +40,7 @@ That is a good first month. After it, read straight through from wherever you li
 
 **The complete letters** are available in the Chicago translation by Margaret Graver and A.A. Long if you get far enough to want all 124. Most people do not need this and some end up glad they bought it.
 
-Avoid the free public-domain Seneca for the same reason as the free *Meditations*: it is Victorian and the distance you feel will be the translator's. See [which translation of Meditations to read](/best-translation-of-meditations) for the fuller version of that argument.
+The free public-domain Seneca is Richard Mott Gummere's Loeb translation from 1917 to 1925. It is complete and accurate, and a little stiff. We compare all of these, and say what each selection leaves out, in [which translation of Seneca's letters to read](/best-translation-of-seneca-letters).
 
 ## The Seneca problem
 

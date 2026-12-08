@@ -192,6 +192,11 @@ const BY_SLUG = {
   // Feeling without being ruled by it: the Magdalen at her candle.
   'stoicism-is-not-suppressing-emotions': 'penitent-magdalen',
   'best-translation-of-meditations': 'last-words-marcus',
+  // The other great letter-writer of Nero's Rome, at his desk with the page.
+  'best-translation-of-seneca-letters': 'saint-paul-writing',
+  // The frontispiece of a 1697 English Epictetus: he has been translated for
+  // a long time, which is the subject.
+  'best-translation-of-epictetus': 'epictetus-house',
   // The painting Ridley Scott showed the studio when pitching Gladiator.
   'did-marcus-aurelius-say-echoes-in-eternity': 'pollice-verso',
   'best-stoic-apps': 'marcus-app',

@@ -133,6 +133,8 @@ const PILLARS = [
       { href: '/how-to-read-meditations', title: 'How to actually read the Meditations', blurb: 'It is a notebook, not a book. Skip Book One first time, and read the repetition as the point.', published: true },
       { href: '/where-to-start-with-seneca', title: 'Where to start with Seneca', blurb: '124 letters and reading them in order is a mistake. Which eight to read first, and how to handle the fact he did not live what he wrote.', published: true },
       { href: '/best-translation-of-meditations', title: 'Which translation of Meditations should you read?', blurb: 'Hays, Hard, Hammond and Waterfield compared, and why the free edition sounds like the King James Bible.', published: true },
+      { href: '/best-translation-of-seneca-letters', title: "Which translation of Seneca's letters should you read?", blurb: 'Most editions are selections. Campbell, Graver and Long, Fantham and the free Gummere compared, with what each leaves out.', published: true },
+      { href: '/best-translation-of-epictetus', title: 'Which translation of Epictetus should you read?', blurb: 'Hard, Waterfield, Dobbin and the free versions compared, with the opening of the Enchiridion in three translations.', published: true },
       { href: '/epictetus-discourses-enchiridion-or-art-of-living', title: 'Epictetus: Discourses, Enchiridion, or The Art of Living?', blurb: 'Three different kinds of book under one name, and one of them is not a translation. Which to read, and which never to quote.', published: true },
     ],
   },

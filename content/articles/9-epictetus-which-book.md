@@ -4,7 +4,7 @@ title: "Epictetus: Discourses vs Enchiridion vs The Art of Living"
 description: The three books sold under Epictetus's name are not the same kind of book, and one is not a translation. Which to read first, and which never to quote.
 pillar: practice
 published: 2026-08-02
-modified: 2026-09-17
+modified: 2026-12-08
 about: [{"name": "Enchiridion", "description": "The Handbook of Epictetus: a short condensation of his teaching assembled by his student Arrian, around fifty brief chapters.", "sameAs": "https://en.wikipedia.org/wiki/Enchiridion_of_Epictetus"}, {"name": "Discourses", "description": "Arrian's record of Epictetus teaching in his school at Nicopolis. Four of the original eight books survive."}]
 mentions: [{"name": "Epictetus", "sameAs": "https://en.wikipedia.org/wiki/Epictetus"}, {"name": "Arrian", "sameAs": "https://en.wikipedia.org/wiki/Arrian"}, {"name": "Sharon Lebell", "sameAs": "https://en.wikipedia.org/wiki/Epictetus"}]
 ---
@@ -23,7 +23,7 @@ Everything we have comes through Arrian, a student who took down what was said i
 
 ## Which to read first
 
-**Start with the *Enchiridion*.** It is short, it is the concentrate, and if it does not grip you the *Discourses* will not either. Get it in Robin Hard's Oxford World's Classics volume, which contains both the *Discourses* and the *Enchiridion* in one book with good notes. That is the edition we recommend in our [Library](/library).
+**Start with the *Enchiridion*.** It is short, it is the concentrate, and if it does not grip you the *Discourses* will not either. Get it in Robin Hard's Oxford World's Classics volume, which contains both the *Discourses* and the *Enchiridion* in one book with good notes. That is the edition we recommend in our [Library](/library), and we compare it with the others in [which translation of Epictetus to read](/best-translation-of-epictetus).
 
 **Then read the *Discourses* properly.** Most people never do, and it is where Epictetus is actually alive. The handbook gives you the doctrine; the discourses give you the man delivering it, which turns out to matter.
 

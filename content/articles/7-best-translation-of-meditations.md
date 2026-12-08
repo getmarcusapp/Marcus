@@ -139,4 +139,6 @@ It is also why an unsourced Marcus quote is hard to verify: you cannot search fo
 
 The usual next step is Epictetus, whose *Enchiridion* is short and whose *Discourses* are better. Then Seneca's letters, which are the most companionable prose in Stoicism.
 
+We compare the editions in the same way for [Seneca's letters](/best-translation-of-seneca-letters) and for [Epictetus](/best-translation-of-epictetus).
+
 All three, in the editions worth owning, are on our [Library](/library) page, and the people behind them are on [The Stoics](/stoics). If you want the practice rather than more reading, start with [how to keep a Stoic journal](/how-to-keep-a-stoic-journal).
