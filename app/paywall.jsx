@@ -14,9 +14,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { track } from '../lib/analytics';
 import { notificationsGranted, requestNotificationPermissions } from '../notifications';
 import { dayOneRecap } from '../lib/dayTwo';
+import { hadIntro } from '../lib/introState';
 
 
 // The first line of the after-free-day hero: what they did with the day.
+// The line under the headline follows the plan that is selected. It used to
+// name the yearly price whichever plan was chosen.
+function priceLine(plan, { annualPrice, monthlyPrice, lifetimePrice }) {
+  if (plan === 'lifetime') return lifetimePrice ? `${lifetimePrice} once. No subscription.` : 'One payment. No subscription.';
+  const price = plan === 'monthly' ? monthlyPrice : annualPrice;
+  const per = plan === 'monthly' ? 'month' : 'year';
+  return price ? `7 days free, then ${price}/${per}.` : 'Your first 7 days are free.';
+}
+
 function dayOneLine(recap) {
   if (recap?.sealed) return 'You kept a full day of practice.';
   if (recap?.journals) return `You wrote ${recap.journals === 1 ? 'your first entry' : recap.journals + ' entries'} on your free day.`;
@@ -68,8 +78,16 @@ export default function PaywallScreen() {
   const afterFreeDay = params?.from === 'day-one' || params?.from === 'day-two';
   const [recap, setRecap] = useState(null);
   useEffect(() => { if (afterFreeDay) dayOneRecap().then(setRecap); }, [afterFreeDay]);
+  // THE INTRODUCTION AND THE TRIAL ARE TWO DIFFERENT THINGS, and someone who
+  // has just had four free days (or is leaving them early, from='intro') can
+  // fairly wonder whether the free part is over. It is not: the 7-day trial
+  // starts now. For them the headline says so before anything else.
+  const skippingIntro = params?.from === 'intro';
+  const [introBehind, setIntroBehind] = useState(false);
+  useEffect(() => { if (afterFreeDay) hadIntro().then(setIntroBehind); }, [afterFreeDay]);
+  const introContext = skippingIntro || (afterFreeDay && introBehind);
   // `from` doubles as the route to return to, except for these markers.
-  const returnRoute = params?.from && !['onboarding', 'day-one', 'day-two'].includes(params.from) ? params.from : '/';
+  const returnRoute = params?.from && !['onboarding', 'day-one', 'day-two', 'intro'].includes(params.from) ? params.from : '/';
 
   function openSubscriptionSettings() {
     // iOS deep link to the user's App Store subscriptions page — the
@@ -225,11 +243,23 @@ export default function PaywallScreen() {
             style={s.skull}
             resizeMode="contain"
           />
-          <Text style={s.eyebrow}>{afterFreeDay ? (params.from === 'day-one' ? 'Day one, sealed' : 'Day two') : 'Marcus Premium'}</Text>
-          <Text style={s.title}>{afterFreeDay ? 'Keep the\npractice going' : 'Become someone\nyou respect'}</Text>
+          <Text style={s.eyebrow}>
+            {skippingIntro ? 'The full practice'
+              : introContext ? 'Introduction complete'
+              : afterFreeDay ? (params.from === 'day-one' ? 'Day one, sealed' : 'Day two')
+              : 'Marcus Premium'}
+          </Text>
+          <Text style={s.title}>
+            {introContext && selectedPackage !== 'lifetime' ? 'Your next 7 days\nare free'
+              : afterFreeDay ? 'Keep the\npractice going'
+              : 'Become someone\nyou respect'}
+          </Text>
           <Text style={s.sub}>
-            {afterFreeDay ? dayOneLine(recap) : 'A complete daily Stoic practice.'}{'\n'}
-            {annualPrice ? `7 days free, then ${annualPrice}/year.` : 'Your first 7 days are free.'}
+            {skippingIntro ? 'Everything opens today, and the trial starts now.'
+              : introContext ? 'The introduction was the warm-up. The trial starts now.'
+              : afterFreeDay ? dayOneLine(recap)
+              : 'A complete daily Stoic practice.'}{'\n'}
+            {priceLine(selectedPackage, { annualPrice, monthlyPrice, lifetimePrice })}
           </Text>
           {trialDaysLeft !== null && (
             <View style={s.trialStatusPill}>

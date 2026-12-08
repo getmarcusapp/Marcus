@@ -726,7 +726,7 @@ export default function PracticeScreen() {
         playerInset={playerInset}
         remindersOn={remindersOn}
         onRemind={askForTomorrow}
-        onSkip={() => { track('intro_skip_tapped', { day: introDay }); router.push('/paywall?from=/&fromLabel=Practice'); }}
+        onSkip={() => { track('intro_skip_tapped', { day: introDay }); router.push('/paywall?from=intro'); }}
         onOpen={part => {
           haptics.tap();
           if (part === 'compass') router.push('/compass?from=/&fromLabel=Practice');

@@ -2649,6 +2649,12 @@ function introduction() {
   if (!/if \(status\.isActive\) await endIntro\(\)/.test(ent)) fail.push('lib/useEntitlement.js: subscribing does not end the introduction, so the letters would wait forever');
   if (!/state\.held\s*\?\s*'These begin with the full practice/.test(code('app/foundations-list.jsx'))) fail.push('app/foundations-list.jsx: during the introduction the letters page still says one unlocks each day of the first week');
   if (/in your first week/.test(read('public/dispatches.json'))) fail.push('public/dispatches.json: the welcome notice promises letters in the first week, which is not true during the introduction');
+  // The paywall, reached out of or after the introduction, says first that
+  // the 7 free days are still to come; and its price line follows the plan chosen.
+  const pw = code('app/paywall.jsx');
+  if (!/introContext && selectedPackage !== 'lifetime' \? 'Your next 7 days\\nare free'/.test(pw) || !/skippingIntro = params\?\.from === 'intro'/.test(pw)) fail.push('app/paywall.jsx: someone leaving or finishing the introduction is not told up front that the 7-day trial is still theirs');
+  if (!/router\.push\('\/paywall\?from=intro'\)/.test(home)) fail.push('app/index.jsx: the introduction\'s way out does not tell the paywall where the person came from');
+  if (!/priceLine\(selectedPackage,/.test(pw) || /\{annualPrice \? `7 days free, then \$\{annualPrice\}\/year\.`/.test(pw)) fail.push('app/paywall.jsx: the line under the headline names the yearly price whichever plan is selected');
   const lay = code('app/_layout.jsx');
   if (!/name="emotions"[\s\S]{0,80}href: introDay != null \? null/.test(lay) || !/name="meditate"[\s\S]{0,140}openOn\(introDay\)\.includes\('meditation'\)/.test(lay)) fail.push('app/_layout.jsx: tabs that are not open yet are showing during the introduction');
   return fail;
