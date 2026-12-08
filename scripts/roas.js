@@ -20,7 +20,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { api: adsApi } = require('./appleads');
+const { campaignReport, keywordReport } = require('./appleads');
 
 const ROOT = path.join(__dirname, '..');
 for (const line of fs.readFileSync(path.join(ROOT, '.env.local'), 'utf8').split('\n')) {
@@ -77,20 +77,15 @@ async function customerDetail(c) {
 
 const day = d => d.toISOString().slice(0, 10);
 async function adSpend() {
-  const body = {
-    startTime: SINCE, endTime: day(new Date()), timeZone: 'ORTZ', returnRowTotals: true,
-    selector: { orderBy: [{ field: 'localSpend', sortOrder: 'DESCENDING' }], pagination: { offset: 0, limit: 1000 } },
-  };
-  const camps = (await adsApi('POST', '/reports/campaigns', body)).data.reportingDataResponse.row;
+  const end = day(new Date());
+  const amount = t => +(t.localSpend || {}).amount || 0;
   const out = { campaigns: {}, keywords: {} };
-  for (const r of camps) {
-    const name = r.metadata.campaignName;
-    out.campaigns[name] = { spend: +(r.total.localSpend || {}).amount || 0, installs: r.total.totalInstalls || 0 };
+  for (const r of await campaignReport(SINCE, end)) {
+    const name = r.metadata.name;
+    out.campaigns[name] = { spend: amount(r.totalMetrics), installs: r.totalMetrics.totalInstalls || 0 };
     try {
-      const k = await adsApi('POST', `/reports/campaigns/${r.metadata.campaignId}/keywords`, body);
-      for (const kr of k.data.reportingDataResponse.row || []) {
-        const key = name + ' | ' + kr.metadata.keyword;
-        out.keywords[key] = { spend: +(kr.total.localSpend || {}).amount || 0, installs: kr.total.totalInstalls || 0 };
+      for (const kr of await keywordReport(r.metadata.id, SINCE, end)) {
+        out.keywords[name + ' | ' + kr.metadata.text] = { spend: amount(kr.totalMetrics), installs: kr.totalMetrics.totalInstalls || 0 };
       }
     } catch { /* campaigns without keywords (Product Pages) */ }
   }
