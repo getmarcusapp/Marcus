@@ -9,6 +9,8 @@ import { hasOnboarded, getHasSeenCompassIntro, setHasSeenCompassIntro } from '..
 import { initializePurchases } from '../store/purchases';
 import { scheduleReengagementNotifications, scheduleAllNotifications } from '../notifications';
 import * as health from '../lib/health';
+import { useIntroDay } from '../lib/introState';
+import { openOn } from '../lib/intro';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MiniMeditationPlayer } from '../components/MiniMeditationPlayer';
 import { FullMeditationPlayer } from '../components/FullMeditationPlayer';
@@ -153,6 +155,9 @@ function OnboardingGate() {
 }
 
 export default function Layout() {
+  // During the introduction (lib/intro.js) the tab bar shows only what is
+  // open: Emotions waits for the full practice, Meditate for day four.
+  const introDay = useIntroDay();
   const { isLocked, lockEnabled } = useAppLock();
   // Animated launch splash sits over the app until it dissolves away.
   const [splashDone, setSplashDone] = useState(false);
@@ -213,9 +218,15 @@ export default function Layout() {
     // must not grant lifetime access. useEntitlement also ignores these
     // flags outside dev/beta; this cleanup is belt-and-braces.
     if (__DEV__ || process.env.EXPO_PUBLIC_IS_BETA === 'true') {
-      AsyncStorage.setItem('has_premium', 'true');
+      // Unless a tester has asked to be a new user (Developer > Reset
+      // onboarding, or an Introduction day): then the override stays off
+      // across launches, or the introduction could never be walked from the
+      // first screen in a beta build.
+      AsyncStorage.getItem('dev_new_user')
+        .then(v => AsyncStorage.setItem('has_premium', v === '1' ? 'false' : 'true'))
+        .catch(() => {});
     } else {
-      AsyncStorage.multiRemove(['has_premium', 'dev_trial_days_left', 'dev_member_as']).catch(() => {});
+      AsyncStorage.multiRemove(['has_premium', 'dev_trial_days_left', 'dev_member_as', 'dev_new_user']).catch(() => {});
     }
 
     // AppState listener handles two things: re-schedule notifications on
@@ -288,6 +299,7 @@ export default function Layout() {
         <Tabs.Screen
           name="emotions"
           options={{
+            href: introDay != null ? null : undefined,
             tabBarIcon: () => <ManagedTabIcon iconName="heart-outline" tabKey="emotions" />,
             tabBarLabel: () => <ManagedTabLabel label="Emotions" tabKey="emotions" />,
           }}
@@ -300,6 +312,7 @@ export default function Layout() {
         <Tabs.Screen
           name="meditate"
           options={{
+            href: introDay != null && !openOn(introDay).includes('meditation') ? null : undefined,
             tabBarIcon: () => <ManagedTabIcon iconName="eye-outline" tabKey="meditate" />,
             tabBarLabel: () => <ManagedTabLabel label="Meditate" tabKey="meditate" />,
           }}

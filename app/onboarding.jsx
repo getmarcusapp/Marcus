@@ -10,46 +10,17 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Video, ResizeMode } from 'expo-av';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors, radius, spacing, font } from '../constants/theme';
 import { saveCompass, setHasOnboarded, setHasSeenCompassIntro } from '../store/db';
 import { DEFAULT_COMPASS } from '../constants/compassFields';
-import { GoldPrimary, GoldSecondary } from '../components/GoldButton';
-import { requestNotificationPermissions, scheduleAllNotifications } from '../notifications';
-import { startFreeDay } from '../lib/useEntitlement';
-import { MEDITATIONS, MEDITATIONS_LIST, playPreview, stopPreview, useMeditationPlayer } from '../lib/meditationPlayer';
+import { GoldPrimary } from '../components/GoldButton';
+import { startIntro } from '../lib/introState';
 
-// Onboarding previews five, one from each group; the rest wait in the Meditate tab.
-const ONBOARDING_MEDS = ['premeditatio', 'present-moment', 'before-you-react', 'memento-mori', 'before-sleep'].map(id => MEDITATIONS[id]);
 import { pickAndImportBackup } from '../lib/backup';
 import { track } from '../lib/analytics';
 
-const DEFAULT_NOTIF_SETTINGS = {
-  // Compass orients the day, so it fires before the Morning Journal acts
-  // on that orientation.
-  compassEnabled: true,
-  compassHour: 7,
-  compassMinute: 0,
-  morningEnabled: true,
-  morningHour: 7,
-  morningMinute: 30,
-  middayEnabled: false,
-  middayHour: 12,
-  middayMinute: 0,
-  eveningEnabled: true,
-  eveningHour: 20,
-  eveningMinute: 0,
-  reviewEnabled: true,
-  reviewHour: 9,
-  reviewMinute: 0,
-  reviewDay: 0,
-};
 
 
-// Roman numerals used as left-side row markers in PracticePreview and
-// MeditationsStep. They convey order/sequence rather than completion,
-// avoiding the empty-circle "checkbox" misread.
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -57,7 +28,7 @@ export default function OnboardingScreen() {
   const [step, setStep] = useState(0);
 
   // Onboarding ends by persisting the default compass + has_onboarded, then
-  // starting the free day (no paywall; see handleFinish). The Compass walkthrough has moved to the live
+  // starting the introduction (no paywall; see handleFinish). The Compass walkthrough has moved to the live
   // /compass screen — users see it the first time they open Compass, gated
   // by has_seen_compass_intro. Keeps onboarding shorter and lets the
   // walkthrough land in context.
@@ -74,22 +45,20 @@ export default function OnboardingScreen() {
     await setHasSeenCompassIntro(false);
     await setHasOnboarded();
     track('onboarding_completed');
-    // THE FIRST SESSION ASKS FOR NOTHING. Until 1.5.4 onboarding ended on the
-    // paywall. Every trial started there was cancelled unpaid (0 of 7 by
-    // November 2026); the trials that paid were started a day or two later,
-    // by people who had come back. So the free day now simply begins, and the
-    // offer is made after it (lib/dayTwo.js). Anyone who wants to subscribe
-    // today still can, from the banner on Practice.
-    if (await startFreeDay()) track('free_day_started', { from: 'onboarding' });
-    router.replace('/ready');
+    // THE FIRST SESSION ASKS FOR ALMOST NOTHING. Until 1.5.4 onboarding ended
+    // on the paywall, and every trial started there was cancelled unpaid.
+    // From 1.5.4 it began a free day of the whole practice, which was a lot
+    // to meet at once: three in four never came back. Now it begins the
+    // introduction (lib/intro.js): today is one passage and one question, and
+    // a part opens each day after. The offer comes when the full practice
+    // has been met. Anyone who wants everything today can say so on Practice.
+    if (await startIntro()) track('intro_started');
+    router.replace('/');
   }
 
   const steps = [
     <WelcomeStep onNext={() => setStep(1)} />,
-    <PhilosophyStep onNext={() => setStep(2)} />,
-    <PracticePreviewStep onNext={() => setStep(3)} />,
-    <MeditationsStep onNext={() => setStep(4)} />,
-    <RemindersStep onNext={handleFinish} />,
+    <BeginStep onNext={handleFinish} />,
   ];
 
   return (
@@ -249,7 +218,12 @@ function WelcomeStep({ onNext }) {
   );
 }
 
-function PhilosophyStep({ onNext }) {
+// The second and last screen. It used to be four: seven features described,
+// the shape of a day, the meditation library, a reminder schedule. All of it
+// true and none of it needed before the first minute of practice. Now it says
+// the one thing a new person needs: what happens today, and that the rest
+// arrives a part at a time (lib/intro.js).
+function BeginStep({ onNext }) {
   return (
     <SafeAreaView style={s.safe}>
       <ScrollView
@@ -265,387 +239,27 @@ function PhilosophyStep({ onNext }) {
             style={StyleSheet.absoluteFillObject}
           />
           <View style={s.stepHeroText}>
-            <Text style={s.stepEyebrow}>What is Marcus?</Text>
-            <Text style={s.stepTitle}>A daily Stoic{'\n'}practice</Text>
+            <Text style={s.stepEyebrow}>How this begins</Text>
+            <Text style={s.stepTitle}>One part{'\n'}at a time</Text>
           </View>
         </View>
 
         <View style={s.stepBody}>
           <Text style={s.philosophyText}>
-            Marcus is a daily system rooted in Stoic philosophy: one of history's most practical frameworks for living well. Not theory. Not productivity hacks. A system for becoming someone you respect.
+            Marcus is a daily Stoic practice: a few minutes each day to read, reflect and examine how you lived.
           </Text>
-
-          <Text style={s.practiceHeading}>Your daily practice</Text>
-
-          {[
-            { title: 'Stoic Compass', desc: 'Your personal North Star: why you practice, what you want to overcome, who you aspire to be.' },
-            { title: 'Daily Reading', desc: 'A real Stoic quote chosen for you each day, drawn from the canon and grounded in your Compass.' },
-            { title: 'Guided Meditations', desc: 'Fifteen Stoic meditations, eight to ten minutes each, with real pauses. Voiced, in their own tab.' },
-            { title: 'Morning Journal', desc: 'Reflect on what is in your control, foresee what may come, and prepare for what the day requires.' },
-            { title: 'Evening Journal', desc: 'Examine how you acted, confess where you fell short, and release what you carry.' },
-            { title: 'Emotion logger', desc: 'When strong emotions arise, log the trigger, examine your thinking, and choose your response.' },
-            { title: 'Weekly review', desc: 'Once a week, examine your patterns, assess your Virtues, and set your intention forward.' },
-          ].map((item, idx) => (
-            <View key={idx} style={s.practiceItem}>
-              <View style={s.practiceItemDot} />
-              <View style={s.practiceItemContent}>
-                <Text style={s.practiceItemTitle}>{item.title}</Text>
-                <Text style={s.practiceItemDesc}>{item.desc}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
-      </ScrollView>
-      <View style={s.footer}>
-        <GoldPrimary style={s.primaryBtn} onPress={onNext}>
-          <Text style={[s.primaryBtnText, s.primaryBtnFilledText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Continue</Text>
-          <Ionicons name="arrow-forward" size={18} color="#1a1a1a" style={{ marginTop: 2 }} />
-        </GoldPrimary>
-      </View>
-    </SafeAreaView>
-  );
-}
-
-
-function PracticePreviewStep({ onNext }) {
-  const items = [
-    { title: 'Stoic Compass', sub: 'Your North Star · read daily' },
-    { title: 'Daily Reading', sub: 'Chosen for you, each day' },
-    { title: 'Morning Journal', sub: 'Reflect and intend' },
-    { title: 'Evening Journal', sub: 'Examine and release' },
-  ];
-
-  const extras = [
-    { title: 'Guided meditations', sub: 'Voiced, contextual, optional' },
-    { title: 'Weekly Review', sub: 'Seal the week' },
-    { title: 'Emotion log', sub: 'Reframe in the moment' },
-    { title: 'Optional FaceID lock', sub: 'Your practice stays private' },
-  ];
-
-  return (
-    <SafeAreaView style={s.safe}>
-      <ScrollView style={s.scroll} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 140 }}>
-        <View style={s.stepHero}>
-          <Image source={require('../assets/heroes/journal-morning.jpg')} style={s.stepHeroImg} resizeMode="cover" />
-          <LinearGradient
-            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0.75)', 'rgba(0,0,0,0.95)']}
-            locations={[0, 0.4, 0.75, 1]}
-            style={StyleSheet.absoluteFillObject}
-          />
-          <View style={s.stepHeroText}>
-            <Text style={s.stepEyebrow}>Your daily practice</Text>
-            <Text style={s.stepTitle}>The shape{'\n'}of your day</Text>
-          </View>
-        </View>
-
-        <View style={s.previewBody}>
-          <View style={s.previewCard}>
-            {items.map((item, idx) => (
-              <View key={idx} style={[s.previewRow, idx < items.length - 1 && s.previewRowBorder]}>
-                <Text style={s.previewNum}>{ROMAN[idx]}</Text>
-                <View style={s.previewContent}>
-                  <Text style={s.previewItemTitle}>{item.title}</Text>
-                  <Text style={s.previewItemSub}>{item.sub}</Text>
-                </View>
-                {item.tag && (
-                  <View style={[s.previewTag, s.previewTagNext]}>
-                    <Text style={[s.previewTagText, s.previewTagTextNext]}>{item.tag}</Text>
-                  </View>
-                )}
-              </View>
-            ))}
-          </View>
-
-          <View style={s.previewNote}>
-            <Text style={s.previewNoteText}>
-              Complete all four and the day is sealed. Your streak grows. The practice compounds.
-            </Text>
-          </View>
-
-          <Text style={s.extrasHeading}>Also in your kit</Text>
-          <View style={s.previewCard}>
-            {extras.map((item, idx) => (
-              <View key={idx} style={[s.previewRow, idx < extras.length - 1 && s.previewRowBorder]}>
-                <Text style={s.previewNum}>{ROMAN[idx]}</Text>
-                <View style={s.previewContent}>
-                  <Text style={s.previewItemTitle}>{item.title}</Text>
-                  <Text style={s.previewItemSub}>{item.sub}</Text>
-                </View>
-              </View>
-            ))}
-          </View>
-        </View>
-      </ScrollView>
-
-      <View style={s.footer}>
-        <GoldPrimary style={s.primaryBtn} onPress={onNext}>
-          <Text style={[s.primaryBtnText, s.primaryBtnFilledText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Continue</Text>
-          <Ionicons name="arrow-forward" size={18} color="#1a1a1a" style={{ marginTop: 2 }} />
-        </GoldPrimary>
-      </View>
-    </SafeAreaView>
-  );
-}
-
-function MeditationsStep({ onNext }) {
-  const { previewMedId, isLoading } = useMeditationPlayer();
-
-  // Always stop any preview when leaving this step (user advances, hits
-  // back, or aborts onboarding) so audio doesn't bleed into the next screen.
-  useEffect(() => {
-    return () => { stopPreview().catch(() => {}); };
-  }, []);
-
-  function handleAdvance() {
-    stopPreview().catch(() => {});
-    onNext();
-  }
-
-  return (
-    <SafeAreaView style={s.safe}>
-      <ScrollView style={s.scroll} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 140 }}>
-        <View style={s.medOnbHero}>
-          <Image
-            source={require('../assets/meditations/img/view-from-above.jpg')}
-            style={s.medOnbHeroImg}
-            resizeMode="cover"
-          />
-          <LinearGradient
-            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0.75)', 'rgba(0,0,0,0.95)']}
-            locations={[0, 0.4, 0.75, 1]}
-            style={StyleSheet.absoluteFillObject}
-          />
-          <View style={s.medOnbHeroText}>
-            <Text style={s.previewEyebrow}>{MEDITATIONS_LIST.length === 15 ? 'Fifteen' : MEDITATIONS_LIST.length} guided meditations</Text>
-            <Text style={s.previewTitle}>{`Ancient attention\ntraining`}</Text>
-          </View>
-        </View>
-
-        <View style={s.previewBody}>
-          <View>
-            {ONBOARDING_MEDS.map((m, idx) => {
-              const previewing = previewMedId === m.id;
-              const loading = previewing && isLoading;
-              return (
-                <TouchableOpacity
-                  key={m.id}
-                  activeOpacity={0.7}
-                  onPress={() => previewing ? stopPreview() : playPreview(m)}
-                  style={[s.medOnbCard, idx < ONBOARDING_MEDS.length - 1 && s.medOnbCardBorder]}
-                >
-                  <View style={s.medOnbLeft}>
-                    <View style={s.medOnbThumb}>
-                      <Image source={m.image} style={s.medOnbThumbImg} resizeMode="cover" />
-                      <View style={s.medOnbThumbOverlay}>
-                        <Ionicons
-                          name={previewing ? 'stop-circle' : 'play-circle'}
-                          size={30}
-                          color={previewing ? colors.accent : '#fff'}
-                        />
-                      </View>
-                    </View>
-                    <View style={s.medOnbText}>
-                      <Text style={[s.medOnbTitle, previewing && { color: colors.accent }]}>{m.title}</Text>
-                      <Text style={s.medOnbMeta}>
-                        {loading ? 'Loading…' : previewing ? 'Listening · 12-second excerpt' : m.subtitle}
-                      </Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-            <Text style={s.medOnbMore}>{`And ${MEDITATIONS_LIST.length - ONBOARDING_MEDS.length} more in the Meditate tab, from Amor Fati to The River of Time.`}</Text>
-          </View>
-        </View>
-      </ScrollView>
-
-      <View style={s.footer}>
-        <GoldPrimary style={s.primaryBtn} onPress={handleAdvance}>
-          <Text style={[s.primaryBtnText, s.primaryBtnFilledText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Continue</Text>
-          <Ionicons name="arrow-forward" size={18} color="#1a1a1a" style={{ marginTop: 2 }} />
-        </GoldPrimary>
-      </View>
-    </SafeAreaView>
-  );
-}
-
-function formatReminderTime(hour, minute, weekday) {
-  const h = hour % 12 || 12;
-  const m = minute.toString().padStart(2, '0');
-  const ampm = hour < 12 ? 'AM' : 'PM';
-  const dayPrefix = weekday !== undefined ? `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][weekday]} ` : '';
-  return `${dayPrefix}${h}:${m} ${ampm}`;
-}
-
-function ReminderTimeAdjuster({ hour, minute, onHourChange, onMinuteChange }) {
-  return (
-    <View style={s.reminderAdjuster}>
-      <View style={s.reminderAdjusterCol}>
-        <TouchableOpacity style={s.reminderAdjusterBtn} onPress={() => onHourChange((hour + 1) % 24)}>
-          <Text style={s.reminderAdjusterArrow}>▲</Text>
-        </TouchableOpacity>
-        <Text style={s.reminderAdjusterVal}>{(hour % 12 || 12).toString().padStart(2, '0')}</Text>
-        <TouchableOpacity style={s.reminderAdjusterBtn} onPress={() => onHourChange((hour + 23) % 24)}>
-          <Text style={s.reminderAdjusterArrow}>▼</Text>
-        </TouchableOpacity>
-      </View>
-      <Text style={s.reminderAdjusterColon}>:</Text>
-      <View style={s.reminderAdjusterCol}>
-        <TouchableOpacity style={s.reminderAdjusterBtn} onPress={() => onMinuteChange((minute + 5) % 60)}>
-          <Text style={s.reminderAdjusterArrow}>▲</Text>
-        </TouchableOpacity>
-        <Text style={s.reminderAdjusterVal}>{minute.toString().padStart(2, '0')}</Text>
-        <TouchableOpacity style={s.reminderAdjusterBtn} onPress={() => onMinuteChange((minute + 55) % 60)}>
-          <Text style={s.reminderAdjusterArrow}>▼</Text>
-        </TouchableOpacity>
-      </View>
-      <Text style={s.reminderAdjusterAmpm}>{hour < 12 ? 'AM' : 'PM'}</Text>
-    </View>
-  );
-}
-
-// Rows without an `enabledKey` are always on — this step is "set your times",
-// not "pick your reminders". Mid-day Pause is the one opt-in: it carries an
-// enabledKey so it renders a switch and starts OFF, keeping the out-of-the-box
-// cadence at three daily reminders while still being discoverable during setup
-// rather than buried in Settings.
-const REMINDER_ROWS = [
-  { name: 'Stoic Compass', hourKey: 'compassHour', minuteKey: 'compassMinute' },
-  { name: 'Morning Journal', hourKey: 'morningHour', minuteKey: 'morningMinute' },
-  { name: 'Mid-day Pause', hourKey: 'middayHour', minuteKey: 'middayMinute', enabledKey: 'middayEnabled' },
-  { name: 'Evening Journal', hourKey: 'eveningHour', minuteKey: 'eveningMinute' },
-  { name: 'Weekly Review', hourKey: 'reviewHour', minuteKey: 'reviewMinute', weekdayKey: 'reviewDay' },
-];
-
-function RemindersStep({ onNext }) {
-  const [settings, setSettings] = useState(DEFAULT_NOTIF_SETTINGS);
-  const [editingRow, setEditingRow] = useState(null);
-
-  function update(key, value) {
-    setSettings(prev => ({ ...prev, [key]: value }));
-  }
-
-  async function handleEnable() {
-    // Persist the chosen times regardless of the permission outcome — a
-    // denial used to silently discard any times the user had just edited.
-    // Scheduling is a no-op without permission; if they later enable
-    // notifications in iOS Settings, the saved times take effect on the
-    // next foreground re-sync.
-    await AsyncStorage.setItem('notification_settings', JSON.stringify(settings));
-    const granted = await requestNotificationPermissions();
-    track('notifications_permission', { granted });
-    if (granted) {
-      await scheduleAllNotifications();
-    } else {
-      Alert.alert(
-        'Reminders saved',
-        'Notifications are off for Marcus in iOS Settings. Your reminder times are saved and will work once you enable them: Settings → Notifications → Marcus.',
-      );
-    }
-    onNext();
-  }
-
-  return (
-    <SafeAreaView style={s.safe}>
-      <ScrollView
-        style={s.scroll}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 180 }}
-      >
-        <View style={s.stepHero}>
-          <Image source={require('../assets/meditations/img/evening-examination.jpg')} style={s.stepHeroImg} resizeMode="cover" />
-          <LinearGradient
-            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0.75)', 'rgba(0,0,0,0.95)']}
-            locations={[0, 0.4, 0.75, 1]}
-            style={StyleSheet.absoluteFillObject}
-          />
-          <View style={s.stepHeroText}>
-            <Text style={s.stepEyebrow}>Stay anchored</Text>
-            <Text style={s.stepTitle}>A few gentle{'\n'}reminders</Text>
-          </View>
-        </View>
-
-        <View style={s.stepBody}>
           <Text style={s.philosophyText}>
-            Marcus uses notifications to anchor your practice across the day. Just enough to keep the rhythm, never enough to feel like a leash.
+            Today asks for two minutes. Read one passage from the Stoics, then answer one question.
           </Text>
-
-          <Text style={s.practiceHeading}>Out of the box</Text>
-          <View style={s.reminderList}>
-            {REMINDER_ROWS.map((r, i, arr) => {
-              const hour = settings[r.hourKey];
-              const minute = settings[r.minuteKey];
-              const weekday = r.weekdayKey !== undefined ? settings[r.weekdayKey] : undefined;
-              const isEditing = editingRow === r.name;
-              // Opt-in rows (Mid-day Pause) carry an enabledKey: they show a
-              // switch, and their time + Edit only appear once switched on.
-              const isOptional = r.enabledKey !== undefined;
-              const isOn = isOptional ? !!settings[r.enabledKey] : true;
-              return (
-                <View key={r.name} style={[s.reminderRow, i < arr.length - 1 && s.reminderRowBorder]}>
-                  <View style={s.reminderRowTop}>
-                    <Text style={[s.reminderTime, !isOn && s.reminderTimeOff]}>
-                      {isOn ? formatReminderTime(hour, minute, weekday) : 'Off'}
-                    </Text>
-                    <Text style={s.reminderName}>{r.name}</Text>
-                    {isOn && (
-                      <GoldSecondary
-                        onPress={() => setEditingRow(isEditing ? null : r.name)}
-                        style={s.compassPreviewEdit}
-                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                        contentStyle={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
-                        borderWidth={0.5}
-                        flatStroke
-                      >
-                        <Ionicons
-                          name={isEditing ? 'checkmark-outline' : 'create-outline'}
-                          size={12}
-                          color={colors.accent}
-                        />
-                        <Text style={s.compassPreviewEditText}>{isEditing ? 'Done' : 'Edit'}</Text>
-                      </GoldSecondary>
-                    )}
-                    {isOptional && (
-                      <Switch
-                        value={isOn}
-                        onValueChange={v => {
-                          update(r.enabledKey, v);
-                          if (!v && isEditing) setEditingRow(null);
-                        }}
-                        trackColor={{ false: colors.border, true: colors.accent }}
-                        thumbColor={colors.textPrimary}
-                        style={s.reminderSwitch}
-                      />
-                    )}
-                  </View>
-                  {isOn && isEditing && (
-                    <ReminderTimeAdjuster
-                      hour={hour}
-                      minute={minute}
-                      onHourChange={v => update(r.hourKey, v)}
-                      onMinuteChange={v => update(r.minuteKey, v)}
-                    />
-                  )}
-                  {isOptional && isOn && (
-                    <Text style={s.reminderRowNote}>Prosoche, a Stoic checkpoint for your attention.</Text>
-                  )}
-                </View>
-              );
-            })}
-          </View>
-
-          <Text style={s.reminderNote}>
-            Adjust or turn off any of these anytime in Settings.
+          <Text style={s.philosophyText}>
+            Each day you come back, one more part of the practice opens. There is nothing to set up and nothing to decide yet.
           </Text>
         </View>
       </ScrollView>
-
-      <View style={[s.footer, s.footerRow]}>
-        <GoldSecondary style={[s.primaryBtn, s.primaryBtnHalf]} onPress={onNext}>
-          <Text style={s.primaryBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Maybe later</Text>
-        </GoldSecondary>
-        <GoldPrimary style={[s.primaryBtn, s.primaryBtnHalf]} onPress={handleEnable}>
-          <Text style={[s.primaryBtnText, s.primaryBtnFilledText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Set reminders</Text>
+      <View style={s.footer}>
+        <GoldPrimary style={s.primaryBtn} onPress={onNext}>
+          <Text style={[s.primaryBtnText, s.primaryBtnFilledText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Begin day one</Text>
+          <Ionicons name="arrow-forward" size={18} color="#1a1a1a" style={{ marginTop: 2 }} />
         </GoldPrimary>
       </View>
     </SafeAreaView>

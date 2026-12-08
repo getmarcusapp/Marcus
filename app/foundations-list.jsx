@@ -60,7 +60,9 @@ export default function FoundationsListScreen() {
             <Text style={s.eyebrow}>The Foundations</Text>
             <Text style={s.title}>Seven letters{'\n'}on the practice</Text>
             <Text style={s.sub}>
-              One unlocked each day of your first week. Each takes two minutes. Each gives you one tool.
+              {state.held
+                ? 'These begin with the full practice, when your introduction ends: one each day for a week. Each takes two minutes. Each gives you one tool.'
+                : 'One unlocked each day of your first week. Each takes two minutes. Each gives you one tool.'}
             </Text>
           </View>
         </View>

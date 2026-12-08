@@ -7,6 +7,7 @@ import { useRouter, useFocusEffect, Redirect } from 'expo-router';
 import { devSetFreeDay } from '../lib/dayTwo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEV_MEMBER_KEY } from '../lib/useEntitlement';
+import { devSetIntroDay } from '../lib/introState';
 import { colors, radius, spacing, font } from '../constants/theme';
 import { cancelAllNotifications } from '../notifications';
 import { clearTodayPractice, sealTodayPractice, seedWeekOfPracticeData, seedYearOfPracticeData, lapseStreak } from '../store/db';
@@ -48,6 +49,19 @@ function DeveloperSettingsInner() {
     AsyncStorage.getItem(DEV_MEMBER_KEY).then(setMemberSim);
   }, []));
 
+  // Put this device on a day of the new-user introduction (lib/intro.js).
+  // Like the free-day tools, it turns the Premium flag off for this session.
+  async function runIntroDay(n) {
+    await AsyncStorage.multiRemove([DEV_MEMBER_KEY, 'dev_trial_days_left']);
+    await devSetIntroDay(n);
+    // Keep the walk across relaunches; clearing it hands the app back.
+    if (n === null) await AsyncStorage.removeItem('dev_new_user'); else await AsyncStorage.setItem('dev_new_user', '1');
+    setMemberSim(null); setTrialSim(null);
+    if (n === null) { setPremiumFlag(false); Alert.alert('', 'Introduction cleared. Full access returns the next time the app starts.'); return; }
+    setPremiumFlag(false);
+    router.replace('/');
+  }
+
   // Act as a paying subscriber or a lifetime member (lib/useEntitlement.js).
   // These are the states that can give a guest pass. Clears the trial
   // simulation, which would otherwise be a second answer to the same question.
@@ -86,6 +100,8 @@ function DeveloperSettingsInner() {
   async function togglePremiumFlag() {
     const next = !premiumFlag;
     await AsyncStorage.setItem('has_premium', next ? 'true' : 'false');
+    // Turning full access back on ends any new-user walk.
+    if (next) await AsyncStorage.removeItem('dev_new_user');
     setPremiumFlag(next);
     Alert.alert(
       '',
@@ -103,8 +119,13 @@ function DeveloperSettingsInner() {
   }
 
   async function handleResetOnboarding() {
-    await AsyncStorage.removeItem('has_onboarded');
-    Alert.alert('', 'Onboarding reset. Close and reopen the app to see it.');
+    // Also the introduction and the free day, which onboarding starts once and never again.
+    await AsyncStorage.multiRemove(['has_onboarded', 'intro', 'free_day', 'day_two_paywall_shown', DEV_MEMBER_KEY, 'dev_trial_days_left']);
+    // Stay a new user across the relaunch: without this the beta override
+    // turns full access back on at launch and the introduction never shows.
+    await AsyncStorage.multiSet([['dev_new_user', '1'], ['has_premium', 'false']]);
+    setPremiumFlag(false); setMemberSim(null); setTrialSim(null);
+    Alert.alert('', 'Onboarding reset. Close and reopen the app to walk it as a new user. Full access stays off until you turn the Premium flag back on here.');
   }
 
   function handleWipeAllData() {
@@ -318,6 +339,22 @@ function DeveloperSettingsInner() {
           </TouchableOpacity>
           <TouchableOpacity style={s.resetBtn} onPress={() => setTrialSimDays(null)} activeOpacity={0.8}>
             <Text style={s.resetBtnText}>Clear trial simulation</Text>
+          </TouchableOpacity>
+
+          <Text style={s.secLabel}>Introduction</Text>
+          <Text style={[s.helperText, { marginTop: 0, marginBottom: 12 }]}>
+            Walk the new-user introduction: one part of the practice opens each day for four days, then the full practice begins as the free day. Each button turns the Premium flag off for this session and opens Practice. To see onboarding itself, use Reset onboarding below.
+          </Text>
+          {[1, 2, 3, 4].map(n => (
+            <TouchableOpacity key={n} style={s.resetBtn} onPress={() => runIntroDay(n)} activeOpacity={0.8}>
+              <Text style={s.resetBtnText}>Introduction · day {n}</Text>
+            </TouchableOpacity>
+          ))}
+          <TouchableOpacity style={s.resetBtn} onPress={() => runIntroDay(5)} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Introduction · the morning after (full practice, free)</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.resetBtn} onPress={() => runIntroDay(null)} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Clear introduction</Text>
           </TouchableOpacity>
 
           <Text style={s.secLabel}>Member simulation</Text>

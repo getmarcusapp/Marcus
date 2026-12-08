@@ -2561,6 +2561,99 @@ function quoteStudy() {
   return fail;
 }
 
+// The introduction: a new user meets one part of the practice per day they
+// show up (lib/intro.js). What can go wrong: a day that asks for more than it
+// says, a "tomorrow" that is not what opens tomorrow, a reminder for a part
+// that is still closed, a calendar that punishes a missed day, an existing
+// user dragged into it, or the old wall of onboarding growing back.
+function introduction() {
+  const fail = [];
+  const src = read('lib/intro.js');
+  if (/^\s*import /m.test(src)) fail.push('lib/intro.js: must stay pure (no imports) so this check can run it');
+  const I = evalExports('lib/intro.js', ['INTRO_DAYS', 'INTRO_PLAN', 'introDayFor', 'introFinishesOn', 'withDay', 'openOn', 'rowsOn', 'journalIsShort', 'introDayDone', 'doneCopy', 'introReminders', 'remindersForDay', 'planFor']);
+  if (I.INTRO_PLAN.length !== I.INTRO_DAYS || I.INTRO_PLAN.some((d, i) => d.day !== i + 1)) fail.push('lib/intro.js: the plan must have one entry per day, in order');
+  // Day one is small, and stays small.
+  if (I.rowsOn(1).join() !== 'reading,morning') fail.push(`lib/intro.js: day one opens [${I.rowsOn(1)}]; it must be the reading and one question, nothing more`);
+  if (!I.introDayDone(1, { reading: true, morning: true })) fail.push('lib/intro.js: day one is not done after the reading and the one question');
+  for (let d = 1; d < I.INTRO_DAYS; d++) if (!I.journalIsShort(d)) fail.push(`lib/intro.js: the journal is the full five prompts on day ${d}`);
+  // A part, once open, stays open, and each day opens something.
+  for (let d = 2; d <= I.INTRO_DAYS; d++) {
+    const before = I.openOn(d - 1), now = I.openOn(d);
+    if (before.some(p => !now.includes(p))) fail.push(`lib/intro.js: something open on day ${d - 1} is closed on day ${d}`);
+    if (now.length <= before.length) fail.push(`lib/intro.js: day ${d} opens nothing new`);
+  }
+  // "Opens tomorrow" is true: it names what the next day's title is about.
+  const NAMES = { evening: /evening/i, compass: /compass/i, meditation: /meditation/i, fullJournal: /full journal/i };
+  for (let d = 1; d < I.INTRO_DAYS; d++) {
+    for (const part of I.planFor(d + 1).opens) {
+      if (!NAMES[part] || !NAMES[part].test(I.planFor(d).tomorrow)) fail.push(`lib/intro.js: day ${d} says tomorrow opens "${I.planFor(d).tomorrow}", but day ${d + 1} opens ${part}`);
+    }
+  }
+  if (!/full practice/i.test(I.planFor(I.INTRO_DAYS).tomorrow)) fail.push('lib/intro.js: the last day must say the full practice opens tomorrow');
+  // Days are days shown up, never calendar days; and it ends once.
+  let st = { days: [], ended: false };
+  const days = ['Mon', 'Tue', 'Sat', 'Sun'];           // a gap in the middle costs nothing
+  days.forEach((t, i) => {
+    if (I.introDayFor(st, t) !== i + 1) fail.push(`lib/intro.js: the ${i + 1}th day shown up is not day ${i + 1}`);
+    st = I.withDay(st, t);
+    if (I.introDayFor(st, t) !== i + 1 || I.withDay(st, t).days.length !== st.days.length) fail.push('lib/intro.js: opening the app twice in a day moves the introduction on');
+  });
+  if (I.introDayFor(st, 'Next') !== null || !I.introFinishesOn(st, 'Next') || I.introFinishesOn(st, 'Sun')) fail.push('lib/intro.js: the introduction does not end on the first open after its last day');
+  if (I.introDayFor(null, 'Mon') !== null || I.introDayFor({ days: ['Mon'], ended: true }, 'Mon') !== null || I.introFinishesOn(null, 'Mon')) fail.push('lib/intro.js: someone with no introduction (every existing user) is put into one');
+  // Copy: no selling, no em dashes, and the done card names tomorrow.
+  const copy = [];
+  for (const d of I.INTRO_PLAN) copy.push(d.title, d.sub, d.tomorrow, I.doneCopy(d.day).title, I.doneCopy(d.day).body);
+  for (const t of copy) {
+    if (/—/.test(t)) fail.push(`lib/intro.js: "${t}" has an em dash`);
+    if (/[$£€]|\btrial\b|subscri|upgrade|unlock|premium/i.test(t)) fail.push(`lib/intro.js: "${t}" sells. The introduction introduces`);
+  }
+  for (let d = 1; d < I.INTRO_DAYS; d++) if (!I.doneCopy(d).body.toLowerCase().includes(I.planFor(d).tomorrow.toLowerCase().split(',')[0].replace(/^(your|the|guided) /, ''))) fail.push(`lib/intro.js: day ${d}'s done card does not name what opens tomorrow`);
+  // Reminders only for parts that are open.
+  for (let d = 1; d <= I.INTRO_DAYS; d++) {
+    const r = I.introReminders(d), open = I.openOn(d);
+    if (r.compassEnabled !== open.includes('compass') || r.eveningEnabled !== open.includes('evening') || r.reviewEnabled || !r.morningEnabled) fail.push(`lib/intro.js: day ${d}'s reminders do not match what is open`);
+  }
+  const full = I.introReminders(I.INTRO_DAYS + 1);
+  if (!full.compassEnabled || !full.eveningEnabled || !full.reviewEnabled) fail.push('lib/intro.js: the full practice does not turn its reminders on');
+  const D = { morningEnabled: true, eveningEnabled: false, compassEnabled: false, reviewEnabled: false, morningHour: 7 };
+  const s1 = I.remindersForDay(1, null, D);
+  if (!s1 || s1.eveningEnabled || s1.introDay !== 1) fail.push('lib/intro.js: day one\'s reminder settings are wrong');
+  const s2 = I.remindersForDay(2, { ...s1, morningEnabled: false, morningHour: 6 }, D);
+  if (!s2 || !s2.eveningEnabled || s2.morningEnabled !== false || s2.morningHour !== 6) fail.push('lib/intro.js: a new day overrode a reminder choice the person made in Settings');
+  if (I.remindersForDay(2, s2, D) !== null) fail.push('lib/intro.js: reminders are rewritten on every open, not once a day');
+
+  // Wiring.
+  const code = f => read(f).replace(/\/\/.*$/gm, '');
+  const ob = code('app/onboarding.jsx');
+  const steps = (ob.split('const steps = [')[1] || '').split('];')[0];
+  if ((steps.match(/Step /g) || []).length !== 2) fail.push('app/onboarding.jsx: onboarding is no longer two screens. Everything else is introduced a day at a time');
+  const begin = (ob.split('function BeginStep')[1] || '').split('\nconst s = ')[0];
+  const words = (begin.match(/<Text[^>]*>([\s\S]*?)<\/Text>/g) || []).join(' ').replace(/<[^>]+>|\{[^}]*\}/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (words > 90) fail.push(`app/onboarding.jsx: the second onboarding screen has grown to ${words} words; it was cut down because nobody needs the tour before the first minute`);
+  const ent = code('lib/useEntitlement.js');
+  if (!/status\.isActive \? null : await advanceIntro\(\)/.test(ent)) fail.push('lib/useEntitlement.js: the introduction is advanced for someone with a plan, or not at all');
+  if (!/if \(intro\?\.finished\) await startFreeDay\(\)/.test(ent)) fail.push('lib/useEntitlement.js: the full practice does not begin (as the free day) when the introduction ends');
+  const home = code('app/index.jsx');
+  if (!/if \(introDay != null\) \{\s*return \(\s*<IntroPractice/.test(home)) fail.push('app/index.jsx: Practice does not show the introduction view on an introduction day');
+  if (!/track\('intro_day', \{ day: introDay \}\)/.test(home) || /track\('intro_[a-z_]+', \{(?! day: introDay \})/.test(home)) fail.push('app/index.jsx: the introduction events carry more than the day number');
+  const view = code('components/IntroPractice.jsx');
+  if (!/Opens tomorrow/.test(view) || !/onSkip/.test(view) || !/Start the full practice/.test(view)) fail.push('components/IntroPractice.jsx: the view must name what opens tomorrow and offer the way out');
+  if (/paywall|trial|[$£€]\s?\d/i.test(view.replace(/Start the full practice/g, ''))) fail.push('components/IntroPractice.jsx: the introduction view sells');
+  const j = code('app/journal.jsx');
+  if (!/introShort = introDay != null && journalIsShort\(introDay\)/.test(j) || !/setShortForm\(introShort\)/.test(j)) fail.push('app/journal.jsx: the journal is not the one-question form during the introduction');
+  if (!/if \(introDay == null\) maybeAskHealthPermission\(\)/.test(j)) fail.push('app/journal.jsx: the Health prompt interrupts the introduction');
+  // The Foundations letters wait: no letter, and so no Dispatch nudge, until
+  // the introduction is over, including for someone who subscribes out of it.
+  const fo = code('lib/foundations.js');
+  if (!/if \(!start && \(await introRunning\(\)\)\) \{\s*return \{[^}]*unlockedCount: 0/.test(fo)) fail.push('lib/foundations.js: the Foundations letters start during the introduction, a letter a day on top of the part a day');
+  if (!/if \(status\.isActive\) await endIntro\(\)/.test(ent)) fail.push('lib/useEntitlement.js: subscribing does not end the introduction, so the letters would wait forever');
+  if (!/state\.held\s*\?\s*'These begin with the full practice/.test(code('app/foundations-list.jsx'))) fail.push('app/foundations-list.jsx: during the introduction the letters page still says one unlocks each day of the first week');
+  if (/in your first week/.test(read('public/dispatches.json'))) fail.push('public/dispatches.json: the welcome notice promises letters in the first week, which is not true during the introduction');
+  const lay = code('app/_layout.jsx');
+  if (!/name="emotions"[\s\S]{0,80}href: introDay != null \? null/.test(lay) || !/name="meditate"[\s\S]{0,140}openOn\(introDay\)\.includes\('meditation'\)/.test(lay)) fail.push('app/_layout.jsx: tabs that are not open yet are showing during the introduction');
+  return fail;
+}
+
 // The guest pass: a member gives a friend a free month (lib/guestPass.js). It
 // is an Apple offer code behind one link, so what can go wrong is all in the
 // words and the gate: a friend surprised by a charge, a price that is wrong in
@@ -2614,7 +2707,7 @@ function guestPass() {
   const ent = read('lib/useEntitlement.js');
   const devBlock = (ent.split('if (DEV_OVERRIDES_ENABLED) {')[1] || '').split('const status = await getSubscriptionStatus()')[0];
   if (!/getItem\(DEV_MEMBER_KEY\)/.test(devBlock) || ent.split('getItem(DEV_MEMBER_KEY)').length !== 2) fail.push('lib/useEntitlement.js: the member simulation is read outside the dev/beta block, so a stored flag could grant membership in production');
-  if (!/multiRemove\(\[[^\]]*'dev_member_as'/.test(read('app/_layout.jsx')) || !/DEV_MEMBER_KEY = 'dev_member_as'/.test(ent)) fail.push('app/_layout.jsx: a production launch does not clear the member simulation flag');
+  if (!/multiRemove\(\[[^\]]*'dev_member_as', 'dev_new_user'\]/.test(read('app/_layout.jsx')) || !/DEV_MEMBER_KEY = 'dev_member_as'/.test(ent)) fail.push('app/_layout.jsx: a production launch does not clear the member simulation flag');
   // The page behind the link.
   const g = require(path.join(ROOT, 'scripts', 'build-guest.js'));
   const pagePath = path.join(ROOT, 'public', 'guest.html');
@@ -2698,8 +2791,10 @@ function firstSession() {
   const ob = code('app/onboarding.jsx');
   const finish = (ob.split('async function handleFinish')[1] || '').split('\n  const steps')[0];
   if (/paywall/.test(finish)) fail.push('app/onboarding.jsx: onboarding ends on the paywall again. The first session asks for nothing');
-  if (!/startFreeDay\(\)/.test(finish)) fail.push('app/onboarding.jsx: onboarding no longer starts the free day, so a new user would land on locked fields');
-  if (!/router\.replace\('\/ready'\)/.test(finish)) fail.push('app/onboarding.jsx: onboarding no longer ends on /ready');
+  // Since the introduction (lib/intro.js) onboarding starts that, not the free
+  // day: the free day begins when the introduction ends (the introduction arm).
+  if (!/startIntro\(\)/.test(finish)) fail.push('app/onboarding.jsx: onboarding no longer starts the introduction, so a new user would land on locked fields');
+  if (!/router\.replace\('\/'\)/.test(finish)) fail.push('app/onboarding.jsx: onboarding no longer ends on Practice');
 
   const home = code('app/index.jsx');
   const card = (home.split('sealedFreeCard]}')[1] || '').split('</TouchableOpacity>')[0];
@@ -2832,7 +2927,8 @@ function carryForward() {
   if (!/const canSave = answeredCount > 0/.test(screen) || !/answeredCount = Object\.keys\(written\)/.test(screen)) fail.push('app/journal.jsx: an entry with nothing written can be completed');
   if (!/useState\(false\);\s*\n[\s\S]{0,200}const \[last, setLast\]/.test(screen) || !/const \[shortForm, setShortForm\] = useState\(false\)/.test(screen)) fail.push('app/journal.jsx: the short form must start off; it is chosen, never the default');
   const begin = (screen.match(/onPress=\{\(\) => \{ haptics\.tap\(\); setShortForm\((\w+)\); setOpenPrompt\(0\); \}\}\s*>\s*<Text style=\{\[s\.editBtnText/) || [])[1];
-  if (begin !== 'false') fail.push('app/journal.jsx: the main Begin button no longer opens the full journal');
+  // `introShort` is false for everyone outside the new-user introduction (the introduction arm holds its definition).
+  if (begin !== 'false' && begin !== 'introShort') fail.push('app/journal.jsx: the main Begin button no longer opens the full journal');
   const offer = (screen.split('{offer && (')[1] || '').split('{starters.length')[0];
   const strip = read('components/EarlierAnswers.jsx').replace(/\/\/.*$/gm, '');
   if (!/options=\{options\}/.test(offer) || !/\[prompt\.answerKey\]: chosen\.text/.test(offer) || !/const options = last\[prompt\.answerKey\]/.test(screen) || !/const earlier = options\[at\]/.test(screen)) fail.push('app/journal.jsx: "Still true today" no longer fills the field with the person\'s own earlier answer');
@@ -3079,6 +3175,7 @@ const CHECKS = [
   ['a trial\'s week of notices is quiet, true, and sells nothing', trialWeek],
   ['article links to Bookshop are marked, real, and disclosed', articleAffiliateLinks],
   ['the guest pass is honest about what follows, and only members give it', guestPass],
+  ['a new user meets the practice a part at a time', introduction],
 ];
 
 let total = 0;

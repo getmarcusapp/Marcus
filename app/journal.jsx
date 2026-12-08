@@ -29,6 +29,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMindfulSession } from '../lib/useMindfulSession';
 import { useKeyboardVisible } from '../lib/useKeyboardVisible';
 import { useEntitlement } from '../lib/useEntitlement';
+import { journalIsShort } from '../lib/intro';
 
 async function maybeAskHealthPermission() {
   const asked = await AsyncStorage.getItem('health_permission_asked');
@@ -78,7 +79,10 @@ export default function JournalScreen() {
   const isMorning = sessionType !== 'evening';
   const commitMindfulSession = useMindfulSession();
   const keyboardUp = useKeyboardVisible();
-  const { hasAccess } = useEntitlement();
+  const { hasAccess, introDay } = useEntitlement();
+  // In the introduction (lib/intro.js) the journal is the one-question form
+  // until the full journal opens on day four.
+  const introShort = introDay != null && journalIsShort(introDay);
   function requireAccess(action) {
     if (hasAccess) { action(); return; }
     if (hasAccess === null) return; // entitlement still loading — swallow the tap rather than misroute a subscriber
@@ -289,7 +293,8 @@ export default function JournalScreen() {
       haptics.success();
       commitMindfulSession();
       cancelJournalNotification(isMorning ? 'morning' : 'evening');
-      maybeAskHealthPermission();
+      // Not during the introduction: one ask at a time, and day one's is the reminder.
+      if (introDay == null) maybeAskHealthPermission();
       await incrementStreak();
       setAlreadySaved(true);
       setAnswers(written);
@@ -376,7 +381,7 @@ export default function JournalScreen() {
 
 
               <View style={s.body}>
-                {(() => {
+                {!introShort && (() => {
                   const journalMed = MEDITATIONS[isMorning ? 'premeditatio' : 'evening-examination'];
                   const isCurrent = journalMedPlayer.currentMedId === journalMed.id;
                   const jIsPlaying = isCurrent && journalMedPlayer.isPlaying;
@@ -436,7 +441,7 @@ export default function JournalScreen() {
 
                 <GoldPrimary
                   style={[s.editBtn, s.saveBtn]}
-                  onPress={() => { haptics.tap(); setShortForm(false); setOpenPrompt(0); }}
+                  onPress={() => { haptics.tap(); setShortForm(introShort); setOpenPrompt(0); }}
                 >
                   <Text style={[s.editBtnText, s.editBtnSaveText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
                     {alreadySaved
@@ -445,9 +450,9 @@ export default function JournalScreen() {
                   </Text>
                 </GoldPrimary>
                 <Text style={[s.saveBtnSub, shortPrompts.length > 0 && !alreadySaved && { marginBottom: 18 }]}>
-                  {allPrompts.length} steps · about 5 minutes
+                  {introShort ? 'One question · about a minute' : `${allPrompts.length} steps · about 5 minutes`}
                 </Text>
-                {shortPrompts.length > 0 && !alreadySaved && (
+                {shortPrompts.length > 0 && !alreadySaved && !introShort && (
                   <TouchableOpacity
                     style={s.shortLink}
                     onPress={() => { haptics.tap(); setShortForm(true); setOpenPrompt(0); }}
@@ -622,7 +627,7 @@ export default function JournalScreen() {
                   )}
                 </View>
               )}
-              {inShortForm && !keyboardUp && (
+              {inShortForm && !keyboardUp && !introShort && (
                 <TouchableOpacity
                   style={s.goOn}
                   onPress={() => {

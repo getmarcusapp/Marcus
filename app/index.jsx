@@ -44,6 +44,8 @@ import { useEntitlement } from '../lib/useEntitlement';
 import { GUEST_PASS, canShareGuestPass } from '../lib/guestPass';
 import { GuestPassCard } from '../components/GuestPassCard';
 import { GoldPrimary } from '../components/GoldButton';
+import { IntroPractice } from '../components/IntroPractice';
+import { hadIntro } from '../lib/introState';
 import { shareGuestPass } from '../lib/shareGuestPass';
 import { useSavedLines, resurfacedLine } from '../lib/saved';
 import { SaveHeart } from '../components/SaveHeart';
@@ -139,7 +141,7 @@ export default function PracticeScreen() {
   const medProgress = medDuration > 0 ? medPosition / medDuration : 0;
   const medHasLoaded = medDuration > 0;
 
-  const { hasAccess, trialDaysLeft, isFreeDay, isLifetime, subscriptionPeriod } = useEntitlement();
+  const { hasAccess, trialDaysLeft, isFreeDay, isLifetime, subscriptionPeriod, introDay } = useEntitlement();
   const canShare = canShareGuestPass({ hasAccess, isFreeDay, isLifetime, subscriptionPeriod });
   // The first open after the free day: present the paywall once, at the
   // moment the practice has been felt (lib/dayTwo.js).
@@ -150,13 +152,18 @@ export default function PracticeScreen() {
   // On the free day, whether tomorrow's reminder can reach this person. If
   // not, the sealed card offers it: that reminder is the way back.
   const [remindersOn, setRemindersOn] = useState(null);
+  // Someone on their free day after the introduction is not on "day one".
+  const [cameFromIntro, setCameFromIntro] = useState(false);
+  useEffect(() => { if (isFreeDay) hadIntro().then(setCameFromIntro); }, [isFreeDay]);
   useEffect(() => {
-    if (isFreeDay) notificationsGranted().then(setRemindersOn);
-  }, [isFreeDay]);
+    if (isFreeDay || introDay != null) notificationsGranted().then(setRemindersOn);
+  }, [isFreeDay, introDay]);
+  // Counted once a day: how far into the introduction people get. A number, 1 to 4.
+  useEffect(() => { if (introDay != null) track('intro_day', { day: introDay }); }, [introDay]);
   async function askForTomorrow() {
     haptics.tap();
     const granted = await requestNotificationPermissions();
-    track('notifications_permission', { granted, from: 'day-one' });
+    track('notifications_permission', { granted, from: introDay != null ? 'intro' : 'day-one' });
     if (granted) { await scheduleAllNotifications(); setRemindersOn(true); }
     // Refused earlier, so iOS will not ask twice: Settings is the only way.
     else Linking.openSettings().catch(() => {});
@@ -706,6 +713,31 @@ export default function PracticeScreen() {
             </Animated.View>
   );
 
+  // THE INTRODUCTION (lib/intro.js). A new user sees only the parts that are
+  // open today, and none of what follows below.
+  if (introDay != null) {
+    return (
+      <IntroPractice
+        day={introDay}
+        done={{ compass: compassDone, reading: readingDone, morning: morningDone, evening: eveningDone }}
+        dateStr={dateStr}
+        heroWord={streak.current > 0 ? `Day ${streak.current}` : 'Begin'}
+        medTitle={todayMed?.title}
+        playerInset={playerInset}
+        remindersOn={remindersOn}
+        onRemind={askForTomorrow}
+        onSkip={() => { track('intro_skip_tapped', { day: introDay }); router.push('/paywall?from=/&fromLabel=Practice'); }}
+        onOpen={part => {
+          haptics.tap();
+          if (part === 'compass') router.push('/compass?from=/&fromLabel=Practice');
+          else if (part === 'reading') router.push('/read?from=/&fromLabel=Practice');
+          else if (part === 'meditation') playMed(todayMed);
+          else router.push({ pathname: '/journal', params: { type: part } });
+        }}
+      />
+    );
+  }
+
   if (allDone) {
     return (
       <View style={s.root}>
@@ -793,7 +825,7 @@ export default function PracticeScreen() {
                 disabled={remindersOn !== false}
                 activeOpacity={0.8}
               >
-                <Text style={s.sealedRestTitle}>Day one, sealed</Text>
+                <Text style={s.sealedRestTitle}>{cameFromIntro ? 'The full practice, sealed' : 'Day one, sealed'}</Text>
                 <Text style={s.sealedRestSub}>That was the whole practice, kept for a day. Tomorrow brings a new reading and a new question.</Text>
                 {remindersOn === false && <Text style={s.sealedFreeCta}>Remind me tomorrow morning →</Text>}
                 {remindersOn === true && <Text style={s.sealedFreeNote}>Your morning reminder is set.</Text>}
