@@ -17,6 +17,7 @@ import { useMiniPlayerInset } from '../components/MiniMeditationPlayer';
 import { track } from '../lib/analytics';
 import { useEntitlement } from '../lib/useEntitlement';
 import { getUnreadCount, subscribeDispatches, refreshDispatches } from '../lib/dispatches';
+import { GUEST_PASS, canShareGuestPass } from '../lib/guestPass';
 import { getPracticeTimeMs, seedPracticeTimeIfNeeded } from '../lib/practiceTime';
 
 // Total time invested, minutes rolling up to hours as it grows.
@@ -73,7 +74,8 @@ export default function MoreScreen() {
   const [practiceMs, setPracticeMs] = useState(0);
   const playerInset = useMiniPlayerInset();
   const scrollRef = useRef(null);
-  const { hasAccess, trialDaysLeft, isFreeDay, isLifetime } = useEntitlement();
+  const { hasAccess, trialDaysLeft, isFreeDay, isLifetime, subscriptionPeriod } = useEntitlement();
+  const canShare = canShareGuestPass({ hasAccess, isFreeDay, isLifetime, subscriptionPeriod });
 
   // Subscription row copy varies by state so the user always knows where
   // they stand. Hidden while entitlement is still loading.
@@ -181,6 +183,22 @@ export default function MoreScreen() {
                 </View>
                 <Ionicons name="diamond-outline" size={20} color={colors.accent} style={{ marginLeft: 12 }} />
               </TouchableOpacity>
+              {/* Members only (lib/guestPass.js): the guest pass, a free month
+                  to give away. Sits with the subscription because it is a
+                  thing membership comes with. */}
+              {canShare && (
+                <TouchableOpacity
+                  style={[s.row, s.rowBorderTop]}
+                  onPress={() => router.push('/guest-pass?from=/more&fromLabel=More')}
+                  activeOpacity={0.7}
+                >
+                  <View style={s.rowContent}>
+                    <Text style={s.rowLabel}>{GUEST_PASS.rowLabel}</Text>
+                    <Text style={s.rowSub}>{GUEST_PASS.rowSub}</Text>
+                  </View>
+                  <Ionicons name="gift-outline" size={20} color={colors.accent} style={{ marginLeft: 12 }} />
+                </TouchableOpacity>
+              )}
             </View>
           </View>
         )}
@@ -307,6 +325,7 @@ const s = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', padding: 18, gap: 14 },
   rowBorder: { borderBottomWidth: 0.5, borderBottomColor: colors.border },
+  rowBorderTop: { borderTopWidth: 0.5, borderTopColor: colors.border },
   iconWrap: {
     width: 36, height: 36, borderRadius: radius.sm,
     backgroundColor: colors.bgElevated, alignItems: 'center', justifyContent: 'center',

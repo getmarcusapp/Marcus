@@ -41,6 +41,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as haptics from '../lib/haptics';
 import { track } from '../lib/analytics';
 import { useEntitlement } from '../lib/useEntitlement';
+import { GUEST_PASS, canShareGuestPass } from '../lib/guestPass';
+import { GuestPassCard } from '../components/GuestPassCard';
 import { useSavedLines, resurfacedLine } from '../lib/saved';
 import { SaveHeart } from '../components/SaveHeart';
 import { useQuoteShare } from '../lib/useQuoteShare';
@@ -135,7 +137,8 @@ export default function PracticeScreen() {
   const medProgress = medDuration > 0 ? medPosition / medDuration : 0;
   const medHasLoaded = medDuration > 0;
 
-  const { hasAccess, trialDaysLeft, isFreeDay } = useEntitlement();
+  const { hasAccess, trialDaysLeft, isFreeDay, isLifetime, subscriptionPeriod } = useEntitlement();
+  const canShare = canShareGuestPass({ hasAccess, isFreeDay, isLifetime, subscriptionPeriod });
   // The first open after the free day: present the paywall once, at the
   // moment the practice has been felt (lib/dayTwo.js).
   useEffect(() => {
@@ -787,6 +790,27 @@ export default function PracticeScreen() {
             {meditationBlock}
           </Animated.View>
 
+          {/* The guest pass, for members, and only here: at the foot of a
+              sealed day, when the practice is done and there is room for it.
+              It never sits on the working view above. */}
+          {canShare && (
+            <Animated.View style={[s.guestPass, sealedAnimStyle(4)]}>
+              <Text style={s.guestPassTitle}>{GUEST_PASS.heading}</Text>
+              <Text style={s.guestPassSub}>{GUEST_PASS.sub}</Text>
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={() => router.push('/guest-pass?from=/&fromLabel=Practice')}
+                accessibilityRole="button"
+                accessibilityLabel={GUEST_PASS.button}
+              >
+                <GuestPassCard />
+                <View style={s.guestPassBtn}>
+                  <Text style={s.guestPassBtnText}>{GUEST_PASS.button}</Text>
+                </View>
+              </TouchableOpacity>
+            </Animated.View>
+          )}
+
         </ScrollView>
         </SafeAreaView>
       </View>
@@ -1053,6 +1077,11 @@ const s = StyleSheet.create({
   // Matches the welcome card exactly (title 17 / sub 14) so the two cards read
   // as one consistent component.
   // Sized to match the Stoic Compass routine tile (title 15 / sub 12) per V.
+  guestPass: { marginHorizontal: spacing.md, marginTop: 36, marginBottom: 8 },
+  guestPassTitle: { fontSize: 22, fontFamily: font.display, color: colors.textPrimary, textAlign: 'center', marginBottom: 8 },
+  guestPassSub: { fontSize: 14, lineHeight: 21, color: colors.textSecondary, fontFamily: font.body, textAlign: 'center', marginBottom: 18 },
+  guestPassBtn: { marginTop: 14, minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accentDim, alignItems: 'center', justifyContent: 'center' },
+  guestPassBtnText: { fontSize: 15, fontFamily: font.bodySemiBold, color: colors.accent, letterSpacing: 0.3 },
   sealedRestTitle: { fontSize: 15, color: colors.textPrimary, fontFamily: font.bodyMedium, marginBottom: 6 },
   sealedRestSub: { fontSize: 12, color: colors.textSecondary, fontFamily: font.body, lineHeight: 18 },
 

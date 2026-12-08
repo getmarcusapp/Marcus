@@ -136,6 +136,7 @@ const STATIC = [
   { slug: 'about', title: 'Who writes this, and how the sources are checked', eyebrow: 'About' },
   { slug: 'learn', title: 'Stoicism, as it was actually practiced', eyebrow: 'Learn' },
   { slug: 'stoics', title: 'The Stoics', eyebrow: 'Twelve figures' },
+  { slug: 'guest', title: 'A guest pass: one month of Marcus, free', eyebrow: 'From a member' },
   { slug: 'library', title: 'The Stoic Library', eyebrow: 'The books behind the practice' },
   { slug: 'misattributed-stoic-quotes', title: 'The Stoic quotes that are not Stoic', eyebrow: 'Attribution' },
   { slug: 'meditations', title: 'Daily Meditations', eyebrow: 'One reflection each morning' },

@@ -2561,6 +2561,60 @@ function quoteStudy() {
   return fail;
 }
 
+// The guest pass: a member gives a friend a free month (lib/guestPass.js). It
+// is an Apple offer code behind one link, so what can go wrong is all in the
+// words and the gate: a friend surprised by a charge, a price that is wrong in
+// their country, a pass offered by someone who has not paid themselves, a link
+// to a page that does not exist, or an event that says who shared with whom.
+function guestPass() {
+  const fail = [];
+  const src = read('lib/guestPass.js');
+  if (/^\s*import /m.test(src)) fail.push('lib/guestPass.js: must stay pure (no imports) so this check can run it');
+  const { GUEST_PASS_URL, GUEST_PASS, guestPassMessage, canShareGuestPass } =
+    evalExports('lib/guestPass.js', ['GUEST_PASS_URL', 'GUEST_PASS', 'guestPassMessage', 'canShareGuestPass']);
+  if (GUEST_PASS_URL !== 'https://getmarcus.app/guest') fail.push('lib/guestPass.js: the pass link is not getmarcus.app/guest');
+  if (!guestPassMessage().includes(GUEST_PASS_URL)) fail.push('lib/guestPass.js: the share message does not carry the link');
+  const copy = [...Object.values(GUEST_PASS), guestPassMessage()];
+  for (const c of copy) {
+    if (/[$£€]|\d+\.\d\d|\bper (year|month)\b/i.test(c)) fail.push(`lib/guestPass.js: "${c}" names a price. It differs by country; Apple shows the right one`);
+    if (/—/.test(c)) fail.push(`lib/guestPass.js: "${c}" has an em dash`);
+    if (/30[- ]day/i.test(c)) fail.push(`lib/guestPass.js: "${c}" says 30 days; the offer is one calendar month`);
+  }
+  if (!/unless they cancel/i.test(GUEST_PASS.terms) || !/yearly plan/i.test(GUEST_PASS.terms)) fail.push('lib/guestPass.js: the terms must say a paid yearly plan follows unless the guest cancels');
+  if (!/not subscribed .*before/i.test(GUEST_PASS.terms)) fail.push('lib/guestPass.js: the terms must say the pass is for new subscribers');
+  const can = o => canShareGuestPass({ hasAccess: true, isFreeDay: false, isLifetime: false, subscriptionPeriod: 'NORMAL', ...o });
+  if (!can({}) || !can({ isLifetime: true, subscriptionPeriod: null })) fail.push('lib/guestPass.js: a paying subscriber or lifetime member cannot share a pass');
+  if (can({ subscriptionPeriod: 'TRIAL' }) || can({ isFreeDay: true }) || can({ hasAccess: false }) || can({ subscriptionPeriod: null }) || can({ hasAccess: null })) {
+    fail.push('lib/guestPass.js: someone without a paid plan of their own (trial, free day, no access, beta override) is offered a pass to give');
+  }
+  const screen = read('app/guest-pass.jsx').replace(/\/\/.*$/gm, '');
+  for (const m of screen.matchAll(/track\(([^)]*)\)/g)) {
+    if (!/^'guest_pass_(viewed|shared)'$/.test(m[1].trim())) fail.push(`app/guest-pass.jsx: track(${m[1]}) sends more than a count`);
+  }
+  if (!/canShareGuestPass\(/.test(screen) || !/canShare \? \(/.test(screen) || !/GUEST_PASS\.notYet/.test(screen)) fail.push('app/guest-pass.jsx: the share button is not gated, so anyone who reaches the screen (from a Dispatch) can give a pass');
+  if (!/Share\.sharedAction/.test(screen)) fail.push('app/guest-pass.jsx: a dismissed share sheet would be counted as a share');
+  if (!/name="guest-pass"/.test(read('app/_layout.jsx'))) fail.push('app/_layout.jsx: the guest-pass screen is not registered, so it would appear as a tab');
+  for (const f of ['app/more.jsx', 'app/index.jsx']) {
+    const s = read(f);
+    if (!/canShareGuestPass\(/.test(s) || !/\{canShare && \(/.test(s)) fail.push(`${f}: the guest pass is not gated by canShareGuestPass`);
+  }
+  // The page behind the link.
+  const g = require(path.join(ROOT, 'scripts', 'build-guest.js'));
+  const pagePath = path.join(ROOT, 'public', 'guest.html');
+  if (!fs.existsSync(pagePath)) return fail.concat('public/guest.html is missing; run node scripts/build-guest.js');
+  const page = fs.readFileSync(pagePath, 'utf8');
+  if (!/^[A-Z0-9]{4,}$/.test(g.GUEST_CODE)) fail.push('scripts/build-guest.js: the guest code is not a plain offer code');
+  const want = `https://apps.apple.com/redeem?ctx=offercodes&id=${g.APP_ID}&code=${g.GUEST_CODE}`;
+  if (g.APP_ID !== '6789749038' || !page.includes('href="' + want + '"')) fail.push('public/guest.html: the redeem button does not open Apple\'s offer-code sheet for this app and code');
+  if (!page.includes(g.TERMS)) fail.push('public/guest.html: the terms on the page are not the ones in build-guest.js; rebuild it');
+  if (!/unless you cancel/.test(g.TERMS) || !/yearly plan/.test(g.TERMS) || !/not subscribed to Marcus before/.test(g.TERMS)) fail.push('scripts/build-guest.js: the terms must say a yearly plan follows unless cancelled, and that the pass is for new subscribers');
+  if (/[$£€]\s?\d/.test(page.replace(/<script[\s\S]*?<\/script>/g, ''))) fail.push('public/guest.html: names a price; Apple shows the right one per country');
+  if (!/<meta name="robots" content="noindex/.test(page)) fail.push('public/guest.html: must be noindex, it is a door for people handed a link');
+  if (read('public/sitemap.xml').includes('/guest<')) fail.push('public/sitemap.xml lists /guest, which is noindex');
+  if (!fs.existsSync(path.join(ROOT, 'public', 'og', 'guest.png'))) fail.push('public/og/guest.png is missing; run node scripts/build-og.js');
+  return fail;
+}
+
 // The cancel question is asked of people on their way out, so the ways it can
 // go wrong are all unkind: asking someone whose card failed why they left,
 // asking a subscriber, asking twice, turning the screen into a plea to stay,
@@ -2895,6 +2949,14 @@ function trialWeek() {
   const day3 = plan(new Date(2026, 11, 3, 7, 0));
   if (d(day3) !== 'trial-day-4@12/4 9h') fail.push(`lib/trialWeek.js: opening the app on day three should leave only later days, never today's or a past one; got [${d(day3)}]`);
   if (plan(start, { willRenew: false }).length) fail.push('lib/trialWeek.js: someone who turned renewal off is still being sent trial notices');
+  // A guest pass is a month. The week's notices must not fire on it, at its
+  // start or in its last week (where counting back from the end would say "day two").
+  const monthEnd = new Date(start.getTime() + 31 * 864e5).toISOString();
+  const month = now => trialWeekPlan({ expirationDate: monthEnd, startDate: start.toISOString(), willRenew: true, now, letters: null });
+  if (month(start).length || month(new Date(start.getTime() + 25 * 864e5)).length) fail.push('lib/trialWeek.js: a month-long free period (the guest pass) is being sent the trial week\'s notices');
+  if (trialWeekPlan({ expirationDate: monthEnd, willRenew: true, now: start, letters: null }).length) fail.push('lib/trialWeek.js: a free period with more than a week left is being sent the trial week\'s notices');
+  if (plan(start, { startDate: start.toISOString() }).length !== 3) fail.push('lib/trialWeek.js: a real week-long trial lost its notices once a start date was passed');
+  if (!/startDate: status\.startDate/.test(read('lib/useEntitlement.js')) || !/startDate: entitlement\?\.latestPurchaseDate/.test(read('store/purchases.js'))) fail.push('the trial week is not told when the free period began, so it cannot tell a week from a guest pass month');
   if (plan(new Date(2026, 11, 9)).length || trialWeekPlan({ expirationDate: null }).length || trialWeekPlan({ expirationDate: 'nonsense' }).length) fail.push('lib/trialWeek.js: notices are planned with no trial, a bad date, or after the trial ended');
   for (const n of [...day1, ...plan(start, { letters: null })]) {
     if (/\$|price|subscri|renew|charge|stay|offer|discount|don.t (lose|miss)|last chance/i.test(n.title + ' ' + n.body)) fail.push(`lib/trialWeek.js: "${n.title}: ${n.body}" sells or pleads. These notices point at the practice and nothing else`);
@@ -2909,7 +2971,7 @@ function trialWeek() {
   const ending = (notif.split('export async function scheduleTrialEndingNotice')[1] || '').split('\nexport ')[0];
   if (!/if \(willRenew === false\)[\s\S]{0,160}cancelScheduledNotificationAsync\(TRIAL_NOTICE_ID\)/.test(ending)) fail.push('notifications.js: the trial-ending notice still goes to people who already cancelled, telling them to do nothing to keep it');
   const ent = read('lib/useEntitlement.js').replace(/\/\/.*$/gm, '');
-  if (!/scheduleTrialEndingNotice\(days, status\.willRenew\)/.test(ent) || !/scheduleTrialWeek\(\{ expirationDate: status\.expirationDate, willRenew: status\.willRenew \}\)/.test(ent) || !/scheduleTrialWeek\(null\)/.test(ent)) fail.push('lib/useEntitlement.js: the trial week is not planned during a trial and cleared outside one');
+  if (!/scheduleTrialEndingNotice\(days, status\.willRenew\)/.test(ent) || !/scheduleTrialWeek\(\{ expirationDate: status\.expirationDate, startDate: status\.startDate, willRenew: status\.willRenew \}\)/.test(ent) || !/scheduleTrialWeek\(null\)/.test(ent)) fail.push('lib/useEntitlement.js: the trial week is not planned during a trial and cleared outside one');
   const pay = read('app/paywall.jsx').replace(/\/\/.*$/gm, '');
   if (!/: canRemind\s*\? 'No charge until day 7\. We will remind you two days before\. Cancel anytime\.'/.test(pay)) fail.push('app/paywall.jsx: the reminder is promised without checking that notifications are allowed (or is no longer promised at all)');
   if (!/setCanRemind\(!!ok\)/.test(pay) || !/notificationsGranted\(\)\.then\(setCanRemind\)/.test(pay)) fail.push('app/paywall.jsx: canRemind no longer reflects whether iOS will deliver the notice');
@@ -2999,6 +3061,7 @@ const CHECKS = [
   ['plain renderings stay tied to a checked passage and are ours alone', plainRenderings],
   ['a trial\'s week of notices is quiet, true, and sells nothing', trialWeek],
   ['article links to Bookshop are marked, real, and disclosed', articleAffiliateLinks],
+  ['the guest pass is honest about what follows, and only members give it', guestPass],
 ];
 
 let total = 0;

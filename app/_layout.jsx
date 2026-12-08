@@ -325,6 +325,7 @@ export default function Layout() {
         <Tabs.Screen name="onboarding" options={{ href: null }} />
         <Tabs.Screen name="howto" options={{ href: null }} />
         <Tabs.Screen name="dispatches" options={{ href: null }} />
+        <Tabs.Screen name="guest-pass" options={{ href: null }} />
         <Tabs.Screen name="foundations" options={{ href: null }} />
         <Tabs.Screen name="foundations-list" options={{ href: null }} />
         <Tabs.Screen name="prosoche" options={{ href: null }} />

@@ -31,6 +31,18 @@
         "label": "Show me how",
         "route": "/howto?section=widgets"
       }
+    },
+    {
+      "id": "guest-pass-2026-12",
+      "date": "2026-12-08",
+      "type": "notice",
+      "minVersion": "1.7.0",
+      "title": "A month of Marcus, to give away",
+      "body": "Members can now give a guest pass: one free month of the full practice, for anyone you think would use it.\n\nYou share a link. Your guest redeems it in the App Store and starts that day. After the month, the yearly plan begins unless they cancel first, and Apple shows them the price before they confirm.\n\nYou will find it under More, and at the foot of a sealed day.",
+      "cta": {
+        "label": "See the pass",
+        "route": "/guest-pass"
+      }
     }
   ]
 }

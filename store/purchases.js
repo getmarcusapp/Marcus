@@ -53,6 +53,8 @@ export async function getSubscriptionStatus() {
     return {
       isActive,
       expirationDate: entitlement?.expirationDate || null,
+      // When this period began. Tells a week's trial from a guest pass's month.
+      startDate: entitlement?.latestPurchaseDate || null,
       productIdentifier: entitlement?.productIdentifier || null,
       willRenew: entitlement?.willRenew || false,
       // RevenueCat periodType: 'TRIAL' | 'INTRO' | 'NORMAL'. We surface
