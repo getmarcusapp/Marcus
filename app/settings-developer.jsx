@@ -6,6 +6,7 @@ import {
 import { useRouter, useFocusEffect, Redirect } from 'expo-router';
 import { devSetFreeDay } from '../lib/dayTwo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DEV_MEMBER_KEY } from '../lib/useEntitlement';
 import { colors, radius, spacing, font } from '../constants/theme';
 import { cancelAllNotifications } from '../notifications';
 import { clearTodayPractice, sealTodayPractice, seedWeekOfPracticeData, seedYearOfPracticeData, lapseStreak } from '../store/db';
@@ -38,12 +39,31 @@ function DeveloperSettingsInner() {
   const scrollRef = useRef(null);
   const [premiumFlag, setPremiumFlag] = useState(null);
   const [trialSim, setTrialSim] = useState(null);
+  const [memberSim, setMemberSim] = useState(null);
 
   useFocusEffect(useCallback(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
     AsyncStorage.getItem('has_premium').then(v => setPremiumFlag(v === 'true'));
     AsyncStorage.getItem('dev_trial_days_left').then(v => setTrialSim(v === null ? null : parseInt(v, 10)));
+    AsyncStorage.getItem(DEV_MEMBER_KEY).then(setMemberSim);
   }, []));
+
+  // Act as a paying subscriber or a lifetime member (lib/useEntitlement.js).
+  // These are the states that can give a guest pass. Clears the trial
+  // simulation, which would otherwise be a second answer to the same question.
+  async function setMemberSimAs(kind) {
+    if (kind === null) {
+      await AsyncStorage.removeItem(DEV_MEMBER_KEY);
+      setMemberSim(null);
+      Alert.alert('', 'Member simulation cleared. Re-open Practice or More to see the change.');
+      return;
+    }
+    await AsyncStorage.removeItem('dev_trial_days_left');
+    await AsyncStorage.setItem(DEV_MEMBER_KEY, kind);
+    setTrialSim(null);
+    setMemberSim(kind);
+    Alert.alert('', `Now acting as a ${kind === 'lifetime' ? 'lifetime member' : 'paying subscriber'}. Share Marcus appears under More, and at the foot of Practice, under the meditations.`);
+  }
 
   async function setTrialSimDays(days) {
     if (days === null) {
@@ -52,6 +72,9 @@ function DeveloperSettingsInner() {
       Alert.alert('', 'Trial simulation cleared. Re-open Practice to see the change.');
     } else {
       await AsyncStorage.setItem('dev_trial_days_left', String(days));
+      // One simulation at a time: a member is not on a trial.
+      await AsyncStorage.removeItem(DEV_MEMBER_KEY);
+      setMemberSim(null);
       setTrialSim(days);
       Alert.alert(
         '',
@@ -295,6 +318,23 @@ function DeveloperSettingsInner() {
           </TouchableOpacity>
           <TouchableOpacity style={s.resetBtn} onPress={() => setTrialSimDays(null)} activeOpacity={0.8}>
             <Text style={s.resetBtnText}>Clear trial simulation</Text>
+          </TouchableOpacity>
+
+          <Text style={s.secLabel}>Member simulation</Text>
+          <Text style={[s.helperText, { marginTop: 0, marginBottom: 12 }]}>
+            Act as someone with a paid plan, to review what only members see: the guest pass under More and at the foot of Practice. Overrides the Premium flag and clears the trial simulation. Nothing is purchased. Currently: {memberSim === 'lifetime' ? 'lifetime member' : memberSim === 'subscriber' ? 'paying subscriber' : 'off'}.
+          </Text>
+          <TouchableOpacity style={s.resetBtn} onPress={() => setMemberSimAs('subscriber')} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Act as a paying subscriber</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.resetBtn} onPress={() => setMemberSimAs('lifetime')} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Act as a lifetime member</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.resetBtn} onPress={() => router.push('/guest-pass?from=/settings-developer&fromLabel=Developer')} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Open the guest pass screen</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.resetBtn} onPress={() => setMemberSimAs(null)} activeOpacity={0.8}>
+            <Text style={s.resetBtnText}>Clear member simulation</Text>
           </TouchableOpacity>
 
           <Text style={s.secLabel}>Notifications</Text>

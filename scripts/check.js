@@ -2596,8 +2596,15 @@ function guestPass() {
   if (!/name="guest-pass"/.test(read('app/_layout.jsx'))) fail.push('app/_layout.jsx: the guest-pass screen is not registered, so it would appear as a tab');
   for (const f of ['app/more.jsx', 'app/index.jsx']) {
     const s = read(f);
-    if (!/canShareGuestPass\(/.test(s) || !/\{canShare && \(/.test(s)) fail.push(`${f}: the guest pass is not gated by canShareGuestPass`);
+    if (!/canShareGuestPass\(/.test(s) || !/canShare && \(/.test(s) || /canShare = true/.test(s)) fail.push(`${f}: the guest pass is not gated by canShareGuestPass`);
   }
+  // The member simulation (settings-developer) is how the pass is reviewed
+  // without a purchase. It must never count in a shipped build: read only
+  // inside the dev/beta block, and removed at launch in production.
+  const ent = read('lib/useEntitlement.js');
+  const devBlock = (ent.split('if (DEV_OVERRIDES_ENABLED) {')[1] || '').split('const status = await getSubscriptionStatus()')[0];
+  if (!/getItem\(DEV_MEMBER_KEY\)/.test(devBlock) || ent.split('getItem(DEV_MEMBER_KEY)').length !== 2) fail.push('lib/useEntitlement.js: the member simulation is read outside the dev/beta block, so a stored flag could grant membership in production');
+  if (!/multiRemove\(\[[^\]]*'dev_member_as'/.test(read('app/_layout.jsx')) || !/DEV_MEMBER_KEY = 'dev_member_as'/.test(ent)) fail.push('app/_layout.jsx: a production launch does not clear the member simulation flag');
   // The page behind the link.
   const g = require(path.join(ROOT, 'scripts', 'build-guest.js'));
   const pagePath = path.join(ROOT, 'public', 'guest.html');

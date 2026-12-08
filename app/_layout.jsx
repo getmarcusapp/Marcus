@@ -215,7 +215,7 @@ export default function Layout() {
     if (__DEV__ || process.env.EXPO_PUBLIC_IS_BETA === 'true') {
       AsyncStorage.setItem('has_premium', 'true');
     } else {
-      AsyncStorage.multiRemove(['has_premium', 'dev_trial_days_left']).catch(() => {});
+      AsyncStorage.multiRemove(['has_premium', 'dev_trial_days_left', 'dev_member_as']).catch(() => {});
     }
 
     // AppState listener handles two things: re-schedule notifications on
