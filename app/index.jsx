@@ -43,6 +43,8 @@ import { track } from '../lib/analytics';
 import { useEntitlement } from '../lib/useEntitlement';
 import { GUEST_PASS, canShareGuestPass } from '../lib/guestPass';
 import { GuestPassCard } from '../components/GuestPassCard';
+import { GoldPrimary } from '../components/GoldButton';
+import { shareGuestPass } from '../lib/shareGuestPass';
 import { useSavedLines, resurfacedLine } from '../lib/saved';
 import { SaveHeart } from '../components/SaveHeart';
 import { useQuoteShare } from '../lib/useQuoteShare';
@@ -677,6 +679,8 @@ export default function PracticeScreen() {
     </>
   );
 
+  // One tap shares it: the button opens the share sheet directly, with no
+  // screen in between (the Share Marcus screen under More has the full terms).
   // The guest pass, for members (lib/guestPass.js). It sits under the
   // meditations, at the very foot of Practice, on a working day and a sealed
   // one alike: below everything the day asks for, so it never comes between a
@@ -687,15 +691,18 @@ export default function PracticeScreen() {
               <Text style={s.guestPassSub}>{GUEST_PASS.sub}</Text>
               <TouchableOpacity
                 activeOpacity={0.85}
-                onPress={() => router.push('/guest-pass?from=/&fromLabel=Practice')}
+                onPress={shareGuestPass}
                 accessibilityRole="button"
                 accessibilityLabel={GUEST_PASS.button}
               >
                 <GuestPassCard />
-                <View style={s.guestPassBtn}>
-                  <Text style={s.guestPassBtnText}>{GUEST_PASS.button}</Text>
-                </View>
               </TouchableOpacity>
+              {/* Solid gold, like the button on the Share Marcus screen: it is
+                  the one action in this block and the same action as there. */}
+              <GoldPrimary style={s.guestPassBtn} onPress={shareGuestPass}>
+                <Text style={s.guestPassBtnText}>{GUEST_PASS.button}</Text>
+              </GoldPrimary>
+              <Text style={s.guestPassTerms}>{GUEST_PASS.termsShort}</Text>
             </Animated.View>
   );
 
@@ -1085,8 +1092,9 @@ const s = StyleSheet.create({
   guestPass: { marginHorizontal: spacing.md, marginTop: 36, marginBottom: 28 },
   guestPassTitle: { fontSize: 22, fontFamily: font.display, color: colors.textPrimary, textAlign: 'center', marginBottom: 8 },
   guestPassSub: { fontSize: 14, lineHeight: 21, color: colors.textSecondary, fontFamily: font.body, textAlign: 'center', marginBottom: 18 },
-  guestPassBtn: { marginTop: 14, minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accentDim, alignItems: 'center', justifyContent: 'center' },
-  guestPassBtnText: { fontSize: 15, fontFamily: font.bodySemiBold, color: colors.accent, letterSpacing: 0.3 },
+  guestPassBtn: { marginTop: 14, minHeight: 56 },
+  guestPassTerms: { fontSize: 12, lineHeight: 18, color: colors.textSecondary, fontFamily: font.body, textAlign: 'center', marginTop: 12 },
+  guestPassBtnText: { fontSize: 15, fontFamily: font.bodyBold, color: '#000', letterSpacing: 0.3 },
   sealedRestTitle: { fontSize: 15, color: colors.textPrimary, fontFamily: font.bodyMedium, marginBottom: 6 },
   sealedRestSub: { fontSize: 12, color: colors.textSecondary, fontFamily: font.body, lineHeight: 18 },
 

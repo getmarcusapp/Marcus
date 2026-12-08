@@ -1,15 +1,15 @@
 import React, { useCallback } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, Share } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { colors, spacing, font } from '../constants/theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GoldPrimary } from '../components/GoldButton';
 import { GuestPassCard } from '../components/GuestPassCard';
 import { useMiniPlayerInset } from '../components/MiniMeditationPlayer';
-import { GUEST_PASS, guestPassMessage, canShareGuestPass } from '../lib/guestPass';
+import { GUEST_PASS, canShareGuestPass } from '../lib/guestPass';
+import { shareGuestPass } from '../lib/shareGuestPass';
 import { useEntitlement } from '../lib/useEntitlement';
 import { track } from '../lib/analytics';
-import * as haptics from '../lib/haptics';
 
 // Share Marcus: the guest pass, and one button. See lib/guestPass.js for how
 // the pass works and what its copy has to say.
@@ -22,16 +22,6 @@ export default function GuestPassScreen() {
   const canShare = canShareGuestPass({ hasAccess, isFreeDay, isLifetime, subscriptionPeriod });
 
   useFocusEffect(useCallback(() => { track('guest_pass_viewed'); }, []));
-
-  async function share() {
-    haptics.tap();
-    try {
-      const res = await Share.share({ message: guestPassMessage() });
-      // Counted only when a share actually went somewhere. A count, nothing
-      // about where it went or to whom.
-      if (res?.action === Share.sharedAction) track('guest_pass_shared');
-    } catch {}
-  }
 
   return (
     <SafeAreaView style={s.safe}>
@@ -47,7 +37,7 @@ export default function GuestPassScreen() {
               the not-yet line flash before the button. */}
           {hasAccess === null ? null : canShare ? (
             <>
-              <GoldPrimary style={s.button} onPress={share}>
+              <GoldPrimary style={s.button} onPress={shareGuestPass}>
                 <Text style={s.buttonText}>{GUEST_PASS.button}</Text>
               </GoldPrimary>
               <Text style={s.terms}>{GUEST_PASS.terms}</Text>

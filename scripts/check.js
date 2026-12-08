@@ -2588,11 +2588,21 @@ function guestPass() {
     fail.push('lib/guestPass.js: someone without a paid plan of their own (trial, free day, no access, beta override) is offered a pass to give');
   }
   const screen = read('app/guest-pass.jsx').replace(/\/\/.*$/gm, '');
-  for (const m of screen.matchAll(/track\(([^)]*)\)/g)) {
-    if (!/^'guest_pass_(viewed|shared)'$/.test(m[1].trim())) fail.push(`app/guest-pass.jsx: track(${m[1]}) sends more than a count`);
+  const sharer = read('lib/shareGuestPass.js').replace(/\/\/.*$/gm, '');
+  for (const [f, src2] of [['app/guest-pass.jsx', screen], ['lib/shareGuestPass.js', sharer]]) {
+    for (const m of src2.matchAll(/track\(([^)]*)\)/g)) {
+      if (!/^'guest_pass_(viewed|shared)'$/.test(m[1].trim())) fail.push(`${f}: track(${m[1]}) sends more than a count`);
+    }
   }
+  // Shared from two places; both must go through the one function, so the
+  // words and the count cannot drift apart.
+  for (const f of ['app/guest-pass.jsx', 'app/index.jsx']) {
+    const s2 = read(f);
+    if (!/onPress=\{shareGuestPass\}/.test(s2) || /Share\.share\(\{ message: guestPassMessage/.test(s2)) fail.push(`${f}: the pass is not shared through lib/shareGuestPass.js`);
+  }
+  if (!/unless they cancel/i.test(GUEST_PASS.termsShort) || !/yearly plan/i.test(GUEST_PASS.termsShort) || !/GUEST_PASS\.termsShort/.test(read('app/index.jsx'))) fail.push('Practice shares the pass in one tap, so it must say there that a yearly plan follows unless the guest cancels');
   if (!/canShareGuestPass\(/.test(screen) || !/canShare \? \(/.test(screen) || !/GUEST_PASS\.notYet/.test(screen)) fail.push('app/guest-pass.jsx: the share button is not gated, so anyone who reaches the screen (from a Dispatch) can give a pass');
-  if (!/Share\.sharedAction/.test(screen)) fail.push('app/guest-pass.jsx: a dismissed share sheet would be counted as a share');
+  if (!/Share\.sharedAction/.test(sharer)) fail.push('app/guest-pass.jsx: a dismissed share sheet would be counted as a share');
   if (!/name="guest-pass"/.test(read('app/_layout.jsx'))) fail.push('app/_layout.jsx: the guest-pass screen is not registered, so it would appear as a tab');
   for (const f of ['app/more.jsx', 'app/index.jsx']) {
     const s = read(f);
