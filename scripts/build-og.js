@@ -118,9 +118,17 @@ function articles() {
   return fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort().map(f => {
     const src = fs.readFileSync(path.join(dir, f), 'utf8');
     const g = k => (src.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')) || [])[1];
-    return { slug: (g('slug') || '').trim(), title: (g('title') || '').trim(), eyebrow: 'The practice' };
-  }).filter(a => a.slug);
+    // A title containing a colon or quotation marks is wrapped in quotes in the
+    // frontmatter. Strip that one layer, as build-articles.js does, or the
+    // wrapping quotes are drawn onto the card.
+    const title = (g('title') || '').trim().replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1');
+    return { slug: (g('slug') || '').trim(), title, eyebrow: 'The practice' };
+  }).filter(a => a.slug && !OWN_CARD.includes(a.slug));
 }
+
+// Articles whose card is drawn elsewhere and must not be overwritten here.
+// The quote study's card carries its headline number (build-study-chart.js).
+const OWN_CARD = ['fake-stoic-quotes-study'];
 
 // Pages that are not markdown articles still need their own card.
 const STATIC = [
@@ -155,4 +163,5 @@ function build() {
   console.log('Built OG cards: ' + pages.length + ' → public/og/*.png');
 }
 
-build();
+module.exports = { articles, card, OWN_CARD };
+if (require.main === module) build();

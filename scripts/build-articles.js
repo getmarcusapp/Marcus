@@ -128,6 +128,17 @@ function renderMarkdown(md) {
 
     // A row of images: consecutive lines of ![caption](src). Used for book
     // covers, so a page about choosing an edition shows the editions.
+    // A chart: one image under /img/charts/, shown at full width and linked to
+    // the file so it can be opened and reused. Its size is read from the file.
+    const chart = line.match(/^!\[([^\]]*)\]\((\/img\/charts\/[^)]+)\)$/);
+    if (chart) {
+      const png = fs.readFileSync(path.join(ROOT, 'public', chart[2]));
+      const w = png.readUInt32BE(16), h = png.readUInt32BE(20);
+      out.push('<figure class="ar-chart"><a href="' + esc(chart[2]) + '"><img src="' + esc(chart[2]) + '" alt="' + esc(chart[1]) +
+        '" loading="lazy" decoding="async" width="' + w + '" height="' + h + '"></a></figure>');
+      i++; continue;
+    }
+
     if (/^!\[/.test(line)) {
       const figs = [];
       while (i < lines.length && /^!\[/.test(lines[i])) {
@@ -396,6 +407,7 @@ ${artCss('ar')}
 .ar-appcard .ar-nav-cta{display:inline-block}
 @media (max-width:560px){.ar-appcard{gap:16px;padding:18px}.ar-appcard img{width:88px}}
 .ar-quote span{display:block;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:20px;line-height:1.55;color:#e8e4dc}
+.ar-chart{margin:8px 0 32px}.ar-chart img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid rgba(201,169,97,.18)}
 .ar-figs{display:flex;gap:14px;margin:8px 0 32px;overflow-x:auto;padding-bottom:4px}
 .ar-figs figure{margin:0;flex:0 0 auto;width:108px}
 .ar-figs img{display:block;width:108px;height:162px;object-fit:cover;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.5)}

@@ -2523,6 +2523,36 @@ function quoteStudy() {
   const top = readRows.filter(r => +r[1] <= 10), topBad = top.filter(r => r[5]);
   const topLine = `Of the ${top.length} readable pages that ranked in the top ten for some search, ${topBad.length} carry a fake, which is ${Math.round(100 * topBad.length / top.length)} percent.`;
   if (!md.includes(topLine)) fail.push('quote study: the article does not say "' + topLine + '"');
+  // The chart and the share card are drawn from the same file (build-study-
+  // chart.js). Hold the picture to the article: same headline numbers, same
+  // counts per line, wording that appears in the article's own table, and a
+  // card that build-og.js will not draw over.
+  const sc = require(path.join(ROOT, 'scripts', 'build-study-chart.js'));
+  const n = sc.numbers();
+  if (n.bad !== bad.length || n.read !== readRows.length) fail.push('quote study: the chart counts ' + n.bad + ' of ' + n.read + ', the dataset gives ' + bad.length + ' of ' + readRows.length);
+  if (n.bars.map(b => b[1]).join() !== want.join()) fail.push('quote study: the chart bars are ' + n.bars.map(b => b[1]).join() + ', the dataset gives ' + want.join());
+  for (const html of [sc.chartHtml(n), sc.cardHtml(n)]) {
+    if (!html.includes(bad.length + ' of ' + readRows.length) || !html.includes(String(pct(bad.length)))) fail.push('quote study: the chart or card does not show ' + bad.length + ' of ' + readRows.length);
+  }
+  const plain = t => t.toLowerCase().replace(/[’]/g, "'").replace(/[“”…"]|\.\.\./g, '').replace(/\.$/, '').trim();
+  const table = plain((md.split('## The fakes we found')[1] || '').split('\n## ')[0]);
+  for (const [id] of n.bars) {
+    const [line, who] = sc.LINES[id];
+    const row = table.split('\n').find(l => l.includes(plain(line)));
+    if (!row) fail.push('quote study: the chart words "' + id + '" differently from the article\'s table');
+    else if (!row.includes('| ' + who.toLowerCase() + ' |')) fail.push('quote study: the chart credits "' + id + '" to ' + who + ', the table does not');
+  }
+  if (!md.includes('](/img/charts/' + sc.SLUG + '.png)')) fail.push('quote study: the article does not show its chart');
+  for (const f of ['public/img/charts/' + sc.SLUG + '.png', 'public/og/' + sc.SLUG + '.png']) {
+    if (!fs.existsSync(path.join(ROOT, f))) fail.push('quote study: ' + f + ' is missing; run node scripts/build-study-chart.js');
+  }
+  const card = fs.existsSync(path.join(ROOT, 'public/og/' + sc.SLUG + '.png')) && fs.readFileSync(path.join(ROOT, 'public/og/' + sc.SLUG + '.png'));
+  if (card && (card.readUInt32BE(16) !== 1200 || card.readUInt32BE(20) !== 630)) fail.push('quote study: the share card is not 1200x630');
+  if (!require(path.join(ROOT, 'scripts', 'build-og.js')).OWN_CARD.includes(sc.SLUG)) fail.push('quote study: build-og.js would draw over the study\'s own share card');
+  // No share card may show the quotation marks that wrap a title in frontmatter.
+  for (const a of require(path.join(ROOT, 'scripts', 'build-og.js')).articles()) {
+    if (/^["'].*["']$/.test(a.title)) fail.push('share card for ' + a.slug + ' would show the frontmatter quotes around its title');
+  }
   const NAMED = /(^|\.)(goodreads|azquotes|dailystoic)\.com$/;
   for (const r of bad) {
     const h = new URL(r[0]).hostname.replace(/^www\./, '');

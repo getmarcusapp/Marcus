@@ -4,7 +4,7 @@ title: "One in Four Top “Stoic Quotes” Pages Publishes a Fake"
 description: We checked the top search results for ten ordinary Stoic quote searches. Of 144 pages we could read, 38 present a documented misattribution as genuine. Method, numbers and full dataset.
 pillar: practice
 published: 2026-11-12
-modified: 2026-11-12
+modified: 2026-12-08
 about: [{"name": "Misattributed Stoic quotations", "description": "Quotations credited to Marcus Aurelius, Seneca or Epictetus that come from a later writer or have no ancient source."}]
 mentions: [{"name": "Marcus Aurelius", "sameAs": "https://en.wikipedia.org/wiki/Marcus_Aurelius"}, {"name": "Seneca", "sameAs": "https://en.wikipedia.org/wiki/Seneca_the_Younger"}, {"name": "Epictetus", "sameAs": "https://en.wikipedia.org/wiki/Epictetus"}, {"name": "Goodreads", "sameAs": "https://en.wikipedia.org/wiki/Goodreads"}]
 ---
@@ -12,6 +12,8 @@ mentions: [{"name": "Marcus Aurelius", "sameAs": "https://en.wikipedia.org/wiki/
 Search for Stoic quotes and about one page in four will hand you a line the Stoics never wrote, with a Stoic's name under it.
 
 We measured it. On November 12, 2026 we took the top 40 results for ten ordinary searches, read every page we could, and looked for the misattributions on [our documented list](/misattributed-stoic-quotes). Of 144 pages, 38 print at least one of them as a genuine quotation. That is 26 percent. On the first page of results, on Google as well, it is closer to one in six.
+
+![Chart of the seven misattributed lines found in the sample and how many pages carry each](/img/charts/fake-stoic-quotes-study.png)
 
 ## The numbers
 
@@ -68,6 +70,8 @@ The tracing is not ours alone. Gregory Sadler found the Hubbard, Tolstoy and Sai
 
 The Epictetus line is a different kind of error from the rest. The idea is his, and only the sentence is modern. Some readers will not count a paraphrase as a fake, so the table above gives the rate both ways. It barely moves.
 
+If you have a line you are unsure of, paste it into [our quote checker](/check-a-stoic-quote). It is free and gives the source when it knows it.
+
 ## Who publishes them
 
 Not only quote sites. The 38 pages include a university housing blog, a photographer's blog, business magazines, a book-summary site and the websites of two apps.
@@ -95,7 +99,7 @@ We name Goodreads and AZQuotes here because they are large platforms and the fin
 
 [Download the dataset (CSV)](/data/stoic-quote-study-2026-11.csv). It lists all 283 pages with the searches and ranks where each appeared, whether it could be read, and which lines were found. The [Google cross-check](/data/stoic-quote-study-2026-11-google.csv) is a separate file in the same format. The program that produced it is [in our public repository](https://github.com/getmarcusapp/Marcus/blob/main/scripts/quote-study.js), and the list of misattributions it tests, with the source for each, is [here](/misattributed-stoic-quotes).
 
-You may reuse the numbers and the data with a link to this page. If you find an error, including a page we counted wrongly, write to [hello@getmarcus.app](mailto:hello@getmarcus.app) and we will correct it and say so here.
+You may reuse the numbers, the data and the chart at the top of this page with a link to this page. To cite it: Marcus, “One in Four Top ‘Stoic Quotes’ Pages Publishes a Fake,” November 12, 2026, getmarcus.app/fake-stoic-quotes-study. If you find an error, including a page we counted wrongly, write to [hello@getmarcus.app](mailto:hello@getmarcus.app) and we will correct it and say so here.
 
 ## Why a wrong name matters
 
