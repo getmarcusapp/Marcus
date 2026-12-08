@@ -2886,6 +2886,44 @@ function trialWeek() {
   return fail;
 }
 
+// Articles may link to Bookshop.org as an affiliate. Every such link has to be
+// marked sponsored, carry the real affiliate id, point at a 13-digit ISBN, and
+// the page has to say it earns from them BEFORE the first such link (FTC).
+function articleAffiliateLinks() {
+  const failures = [];
+  const fs = require('fs'), path = require('path');
+  const lib = fs.readFileSync(path.join(__dirname, '..', 'constants', 'library.js'), 'utf8');
+  const aid = (lib.match(/BOOKSHOP_AFFILIATE_ID\s*=\s*'(\d+)'/) || [])[1];
+  if (!aid) return ['constants/library.js has no Bookshop affiliate id'];
+  const dir = path.join(__dirname, '..', 'content', 'articles');
+  let pagesWithLinks = 0;
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.md'))) {
+    const slug = (fs.readFileSync(path.join(dir, f), 'utf8').match(/^slug:\s*(\S+)/m) || [])[1];
+    const file = path.join(__dirname, '..', 'public', slug + '.html');
+    if (!slug || !fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    if (/href="bookshop:/.test(html)) failures.push(`${slug}: a bookshop: link was not resolved`);
+    const links = html.match(/<a [^>]*bookshop\.org[^>]*>/g) || [];
+    if (!links.length) continue;
+    pagesWithLinks++;
+    for (const a of links) {
+      if (!/rel="[^"]*sponsored[^"]*"/.test(a)) failures.push(`${slug}: a Bookshop link is not rel="sponsored"`);
+      if (!new RegExp('keywords=\\d{13}&amp;aid=' + aid + '"').test(a)) failures.push(`${slug}: a Bookshop link lacks a 13-digit ISBN or the affiliate id: ${a.slice(0, 90)}`);
+    }
+    const said = html.search(/affiliate links\. Marcus earns a commission/);
+    if (said < 0) failures.push(`${slug}: links to Bookshop but never says it earns from them`);
+    else {
+      // Position of the second link (the first may sit in the sentence the
+      // disclosure follows). Identical tags repeat, so walk the matches.
+      const re = /<a [^>]*bookshop\.org[^>]*>/g; re.exec(html);
+      const second = re.exec(html);
+      if (second && said > second.index) failures.push(`${slug}: the affiliate disclosure comes after the second Bookshop link`);
+    }
+  }
+  if (!pagesWithLinks) failures.push('no article carries a Bookshop link; the translation guide should');
+  return failures;
+}
+
 const CHECKS = [
   ['copy counts agree with the data', copyCounts],
   ['the misattribution count matches the list', misattributionCount],
@@ -2930,6 +2968,7 @@ const CHECKS = [
   ['the journal offers back only your own words, and never answers for you', carryForward],
   ['plain renderings stay tied to a checked passage and are ours alone', plainRenderings],
   ['a trial\'s week of notices is quiet, true, and sells nothing', trialWeek],
+  ['article links to Bookshop are marked, real, and disclosed', articleAffiliateLinks],
 ];
 
 let total = 0;

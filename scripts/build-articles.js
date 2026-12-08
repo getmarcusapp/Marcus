@@ -55,9 +55,23 @@ function parseFrontmatter(src) {
 }
 
 // Inline markup, applied after escaping so the escaping cannot be broken by it.
+// The Bookshop.org link builder lives with the reading list (constants/library.js).
+const bookshopUrl = (() => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'constants', 'library.js'), 'utf8');
+  const id = src.match(/BOOKSHOP_AFFILIATE_ID\s*=\s*'(\d+)'/)[1];
+  return isbn => 'https://bookshop.org/beta-search?keywords=' + isbn + '&aid=' + id;
+})();
+
 function inline(t) {
   return esc(t)
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, href) => '<a href="' + href + '">' + txt + '</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, href) => {
+      // [Buy it](bookshop:9780812968255) is an affiliate link: the same
+      // Bookshop.org URL the Library page builds, marked as sponsored. Any
+      // article that uses one must also carry the disclosure (check.js).
+      const m = href.match(/^bookshop:(\d{13})$/);
+      if (m) return '<a href="' + esc(bookshopUrl(m[1])) + '" rel="sponsored nofollow noopener" target="_blank">' + txt + '</a>';
+      return '<a href="' + href + '">' + txt + '</a>';
+    })
     // Bold first and non-greedy, because bold spans routinely contain nested
     // italic ("**Epictetus, *Enchiridion* 21**"). A [^*]+ body silently fails
     // on those and leaves the asterisks on the page. Italic then runs over the
@@ -163,12 +177,12 @@ function renderMarkdown(md) {
 // still here is engaged; the end-of-page card is seen by the few who finish.
 // Not on the app comparison page, where it would turn a comparison into a pitch.
 const APP_STORE = require('./site-nav').appStoreUrl('web-content');
-function withAppCard(html, slug) {
+function withAppCard(html, slug, copy) {
   if (slug === 'best-stoic-apps') return html;
   const card = '<aside class="ar-appcard">' +
     '<img src="/img/app-reading-phone.png" alt="The Marcus app showing a daily reading" width="180" height="367" loading="lazy" decoding="async">' +
     '<div><p class="ar-appcard-label">Marcus for iPhone</p>' +
-    '<p class="ar-appcard-copy">One real passage from the Stoics each morning, checked against its translation, then a morning intention and an evening review.</p>' +
+    '<p class="ar-appcard-copy">' + esc(copy || 'One real passage from the Stoics each morning, checked against its translation, then a morning intention and an evening review.') + '</p>' +
     '<a class="ar-nav-cta" href="' + APP_STORE + '">Download on the App Store</a></div></aside>';
   let n = 0;
   return html.replace(/<h2 /g, m => (++n === 3 ? card + m : m));
@@ -310,7 +324,7 @@ function page(meta, bodyHtml, prev, next) {
     // The description, written for search results, doubles as the answer for
     // a reader who only skims: it is the article in two sentences.
     '<aside class="ar-brief"><p class="ar-brief-label">In brief</p><p>' + esc(meta.description) + '</p></aside>' +
-    withAppCard(bodyHtml, meta.slug) +
+    withAppCard(bodyHtml, meta.slug, meta.appCard) +
     pager +
     '<section class="ar-app">' +
     '<img class="ar-app-skull" src="/skull-gold.png" alt="" width="64" height="64">' +

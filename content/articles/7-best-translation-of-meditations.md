@@ -4,7 +4,8 @@ title: "The Best Translation of Meditations: Hays, Hard, Hammond or Long?"
 description: The best version of Marcus Aurelius's Meditations to read, compared. Hays, Hard, Hammond, Staniforth, Waterfield, Hicks and the free Long, Casaubon and Haines, with the same passage in three translations side by side.
 pillar: practice
 published: 2026-08-02
-modified: 2026-11-05
+modified: 2026-12-07
+appCard: "Once you have the book: one passage from the Stoics each morning, in plain modern English and tied to its source, with a one-minute journal to act on it."
 about: [{"name": "Meditations", "description": "The private notebook of Marcus Aurelius, written in Greek on campaign and never intended for publication.", "sameAs": "https://en.wikipedia.org/wiki/Meditations"}]
 mentions: [{"name": "Marcus Aurelius", "sameAs": "https://en.wikipedia.org/wiki/Marcus_Aurelius"}, {"name": "Gregory Hays", "sameAs": "https://en.wikipedia.org/wiki/Meditations"}]
 ---
@@ -15,7 +16,9 @@ Which is why people who bought the wrong edition often conclude the *Meditations
 
 ## What is the best translation of Meditations?
 
-**Buy the Gregory Hays translation** (Modern Library, 2002) if you are reading it for practice rather than scholarship. It is the one we recommend in our [Library](/library), and for most readers it is not close.
+**Buy the Gregory Hays translation** (Modern Library, 2002) if you are reading it for practice rather than scholarship. It is the one we recommend in our [Library](/library), and for most readers it is not close. [Find the Hays translation at Bookshop.org](bookshop:9780812968255).
+
+*Links to Bookshop.org on this page are affiliate links. Marcus earns a commission if you buy through them, at no cost to you, and it does not change what we recommend.*
 
 Read on if you want to know what you are trading away, because Hays does trade something.
 
@@ -116,15 +119,15 @@ A deliberately free, conversational rendering, closer to paraphrase than the oth
 
 ## Which to actually buy
 
-**Reading it to practice, first time:** Hays. It is the only one that consistently makes people want to keep reading.
+**Reading it to practice, first time:** [Hays](bookshop:9780812968255). It is the only one that consistently makes people want to keep reading.
 
-**Reading it as a text you will return to for years:** Hard. Better notes, closer to the Greek, still alive on the page.
+**Reading it as a text you will return to for years:** [Hard](bookshop:9780199573202). Better notes, closer to the Greek, still alive on the page.
 
-**Reading it for study or comparison:** Hammond or Waterfield, and ideally alongside one of the others.
+**Reading it for study or comparison:** [Hammond](bookshop:9780140449334) or [Waterfield](bookshop:9781541673854), and ideally alongside one of the others.
 
-**Reading it for free:** Gerald Rendall's 1898 translation is the free one we would choose: it says "you" where Long says "thou", and it is what the Marcus app quotes. Long is legitimate and costs nothing too; know that the distance you feel there is Victorian English, not Marcus. If you read Greek, or want to check what Marcus actually wrote, Haines's Loeb edition is also free and prints the Greek opposite the English.
+**Reading it for free:** Gerald Rendall's 1898 translation is the free one we would choose: it says "you" where Long says "thou", and it is the published translation behind the Marcus passages in the Marcus app, which shows them in its own plain modern wording. Long is legitimate and costs nothing too; know that the distance you feel there is Victorian English, not Marcus. If you read Greek, or want to check what Marcus actually wrote, Haines's Loeb edition is also free and prints the Greek opposite the English.
 
-A reasonable approach many people land on: Hays to read, Hard to keep.
+A reasonable approach many people land on: Hays to read, Hard to keep. If the loosest version is what gets you through it, that is [*The Emperor's Handbook*](bookshop:9780743233835).
 
 ## One thing to watch when you quote it
 
