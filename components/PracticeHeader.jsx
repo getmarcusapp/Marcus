@@ -5,19 +5,31 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, font } from '../constants/theme';
+import { useIntroDay } from '../lib/introState';
+import { openOn } from '../lib/intro';
 
-// The daily practice is always 4 steps. Weekly Review is a separate flow
-// reached from the Practice screen tile and does not appear here.
+// The daily practice is 4 steps. Weekly Review is a separate flow reached
+// from the Practice screen tile and does not appear here.
+//
+// During the introduction (lib/intro.js) the day has only the parts that are
+// open, and this header says so: on day one it is "I · Daily Reading" of two,
+// and its arrows lead only to parts that are open. It used to show all four,
+// so a new person one tap into the reading could arrow straight into setting
+// up a Compass, the very load the introduction exists to hold back.
 const STEPS = [
-  { key: 'compass',  roman: 'I',   title: 'Stoic Compass',   route: '/compass' },
-  { key: 'reading',  roman: 'II',  title: 'Daily Reading',   route: '/read' },
-  { key: 'morning',  roman: 'III', title: 'Morning Journal', route: '/journal?type=morning' },
-  { key: 'evening',  roman: 'IV',  title: 'Evening Journal', route: '/journal?type=evening' },
+  { key: 'compass',  title: 'Stoic Compass',   route: '/compass' },
+  { key: 'reading',  title: 'Daily Reading',   route: '/read' },
+  { key: 'morning',  title: 'Morning Journal', route: '/journal?type=morning' },
+  { key: 'evening',  title: 'Evening Journal', route: '/journal?type=evening' },
 ];
+const ROMAN = ['I', 'II', 'III', 'IV'];
 
 export function PracticeHeader({ current }) {
   const router = useRouter();
-  const steps = STEPS;
+  const introDay = useIntroDay();
+  const open = introDay != null ? openOn(introDay) : null;
+  const steps = (open ? STEPS.filter(st => open.includes(st.key) || st.key === current) : STEPS)
+    .map((st, i) => ({ ...st, roman: ROMAN[i] }));
   const currentIdx = Math.max(0, steps.findIndex(s => s.key === current));
   const currentStep = steps[currentIdx] || steps[0];
   const prevStep = currentIdx > 0 ? steps[currentIdx - 1] : null;

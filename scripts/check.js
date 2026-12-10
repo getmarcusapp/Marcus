@@ -2645,7 +2645,7 @@ function introduction() {
   // The Foundations letters wait: no letter, and so no Dispatch nudge, until
   // the introduction is over, including for someone who subscribes out of it.
   const fo = code('lib/foundations.js');
-  if (!/if \(!start && \(await introRunning\(\)\)\) \{\s*return \{[^}]*unlockedCount: 0/.test(fo)) fail.push('lib/foundations.js: the Foundations letters start during the introduction, a letter a day on top of the part a day');
+  if (!/if \(!start && \(\(await introRunning\(\)\) \|\| \(await AsyncStorage\.getItem\('has_onboarded'\)\) !== 'true'\)\) \{\s*return \{[^}]*unlockedCount: 0/.test(fo)) fail.push('lib/foundations.js: the Foundations letters start during the introduction, a letter a day on top of the part a day');
   if (!/if \(status\.isActive\) await endIntro\(\)/.test(ent)) fail.push('lib/useEntitlement.js: subscribing does not end the introduction, so the letters would wait forever');
   if (!/state\.held\s*\?\s*'These begin with the full practice/.test(code('app/foundations-list.jsx'))) fail.push('app/foundations-list.jsx: during the introduction the letters page still says one unlocks each day of the first week');
   if (/in your first week/.test(read('public/dispatches.json'))) fail.push('public/dispatches.json: the welcome notice promises letters in the first week, which is not true during the introduction');
@@ -2655,6 +2655,14 @@ function introduction() {
   if (!/introContext && selectedPackage !== 'lifetime' \? 'Your next 7 days\\nare free'/.test(pw) || !/skippingIntro = params\?\.from === 'intro'/.test(pw)) fail.push('app/paywall.jsx: someone leaving or finishing the introduction is not told up front that the 7-day trial is still theirs');
   if (!/router\.push\('\/paywall\?from=intro'\)/.test(home)) fail.push('app/index.jsx: the introduction\'s way out does not tell the paywall where the person came from');
   if (!/priceLine\(selectedPackage,/.test(pw) || /\{annualPrice \? `7 days free, then \$\{annualPrice\}\/year\.`/.test(pw)) fail.push('app/paywall.jsx: the line under the headline names the yearly price whichever plan is selected');
+  // The free day is what the introduction ends in. Declining the paywall
+  // mid-introduction must not spend it, or say that it will.
+  if (!/const intro = await AsyncStorage\.getItem\('intro'\);\s*if \(intro && JSON\.parse\(intro\)\.ended !== true\) return false;/.test((ent.split('export async function startFreeDay')[1] || '').split('\n}')[0])) fail.push('lib/useEntitlement.js: the free day can be spent while the introduction is still running, so the full day promised at its end is already gone');
+  if (!/introDay != null \? 'Not yet\. Back to the introduction'\s*: freeDay === 'available'/.test(pw)) fail.push('app/paywall.jsx: during the introduction the decline button offers a free day that is not being given');
+  // The header on the reading, journal and Compass screens shows, and leads
+  // to, only the parts that are open that day.
+  const ph = code('components/PracticeHeader.jsx');
+  if (!/const open = introDay != null \? openOn\(introDay\) : null;/.test(ph) || !/open \? STEPS\.filter\(st => open\.includes\(st\.key\) \|\| st\.key === current\) : STEPS/.test(ph)) fail.push('components/PracticeHeader.jsx: during the introduction the step header shows all four steps and its arrows lead to parts that are not open yet');
   const lay = code('app/_layout.jsx');
   if (!/name="emotions"[\s\S]{0,80}href: introDay != null \? null/.test(lay) || !/name="meditate"[\s\S]{0,140}openOn\(introDay\)\.includes\('meditation'\)/.test(lay)) fail.push('app/_layout.jsx: tabs that are not open yet are showing during the introduction');
   return fail;

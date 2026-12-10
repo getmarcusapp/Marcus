@@ -59,7 +59,7 @@ export default function PaywallScreen() {
   // alreadySubscribed = real RevenueCat trial or paid. Excludes dev/beta
   // overrides so testers still see the purchase flow when they hit the
   // paywall during onboarding.
-  const { trialDaysLeft, subscriptionPeriod, isLifetime } = useEntitlement();
+  const { trialDaysLeft, subscriptionPeriod, isLifetime, introDay } = useEntitlement();
   // Whether the "your trial ends in two days" notice can actually reach this
   // person. The promise below is only made when it can be kept.
   const [canRemind, setCanRemind] = useState(false);
@@ -455,6 +455,7 @@ export default function PaywallScreen() {
         >
           <Text style={s.skipBtnText}>
             {alreadySubscribed ? 'Done'
+              : introDay != null ? 'Not yet. Back to the introduction'
               : freeDay === 'available' ? "Not yet. Try today's practice free"
               : freeDay === 'today' ? "Back to today's practice"
               : 'Continue without trial'}
