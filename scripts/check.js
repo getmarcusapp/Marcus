@@ -1838,6 +1838,28 @@ function siteFooter() {
     }
   }
 
+  // MARCUS is a registered mark, and the notice has to travel with it: a
+  // registrant who gives no notice cannot recover damages. Every page, and the
+  // app's own About section, says whose it is and where it is registered.
+  const { TRADEMARK_LINE } = require(path.join(ROOT, 'scripts', 'site-footer.js'));
+  const noticed = [];
+  const walkAll = d => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walkAll(p);
+      else if (e.name.endsWith('.html')) noticed.push(p);
+    }
+  };
+  walkAll(path.join(ROOT, 'public'));
+  for (const p of noticed) {
+    if (!fs.readFileSync(p, 'utf8').includes(TRADEMARK_LINE)) {
+      fail.push(`${path.relative(ROOT, p)}: does not carry the trademark notice`);
+    }
+  }
+  if (!read('app/settings.jsx').includes(TRADEMARK_LINE.replace('&reg;', '®'))) {
+    fail.push('app/settings.jsx: the About section does not carry the trademark notice');
+  }
+
   // And the two newest pages must be reachable from a serious share of the
   // site, not from one page. This is the number that was wrong.
   const pages = [];

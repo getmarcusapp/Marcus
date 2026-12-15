@@ -100,7 +100,7 @@ function navHtml(prefix, current) {
     .join('');
   const menuId = prefix + '-menu';
   return '<nav class="' + prefix + '-nav">' +
-    '<a class="' + prefix + '-brand" href="/"><img src="/skull-gold.png" alt="Marcus" width="27" height="36"><span>Marcus</span></a>' +
+    '<a class="' + prefix + '-brand" href="/"><img src="/skull-gold.png" alt="Marcus" width="27" height="36"><span>Marcus<sup style="font-family:Inter,Arial,sans-serif;font-size:.42em;letter-spacing:0;vertical-align:super;line-height:0;margin-left:1px">&reg;</sup></span></a>' +
     '<button class="' + prefix + '-nav-toggle" type="button" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Menu">' +
     '<span></span><span></span><span></span></button>' +
     '<div class="' + prefix + '-nav-right" id="' + menuId + '">' + links +

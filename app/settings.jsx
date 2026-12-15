@@ -347,6 +347,7 @@ export default function SettingsScreen() {
               last
             />
           </View>
+          <Text style={[s.rowSub, s.legal]}>Marcus® is a trademark of Harvana LLC, registered in the U.S.</Text>
 
           {devUnlocked && (
             <>
@@ -388,6 +389,7 @@ const s = StyleSheet.create({
   rowBorder: { borderBottomWidth: 0.5, borderBottomColor: colors.border },
   rowLabel: { fontSize: 16, fontFamily: font.bodyMedium, color: colors.textSecondary, marginBottom: 3 },
   rowSub: { fontSize: 13, color: colors.textSecondary, lineHeight: 18 },
+  legal: { marginTop: 14, textAlign: 'center', opacity: 0.7 },
   lockRow: { flexDirection: 'row', alignItems: 'center', padding: 18, gap: 14 },
   lockTextWrap: { flex: 1 },
   rowValue: { fontSize: 14, color: colors.textSecondary, marginLeft: 12 },
