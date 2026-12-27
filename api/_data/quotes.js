@@ -3844,8 +3844,8 @@ export const DATA = {
   {
    "quote": "No one can wear a mask for long.",
    "author": "Seneca",
-   "work": "Letters",
-   "section": "",
+   "work": "On Clemency",
+   "section": "I.1.6",
    "translator": "",
    "alts": []
   },
