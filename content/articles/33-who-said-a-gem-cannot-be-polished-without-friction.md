@@ -3,6 +3,7 @@ slug: who-said-a-gem-cannot-be-polished-without-friction
 title: “A Gem Cannot Be Polished Without Friction”: Not Seneca or Confucius
 entry: gem-friction
 description: Credited to both Seneca and Confucius, and found in neither. The earliest printing we could find is a chapter title in a Victorian novel for boys, set in China.
+guide: seneca
 pillar: practice
 published: 2026-10-29
 modified: 2026-10-29

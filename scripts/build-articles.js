@@ -82,6 +82,23 @@ function inline(t) {
     .replace(/'/g, '&rsquo;');
 }
 
+// A page that settles who did NOT say something should point at what the man
+// did write. The quote pages draw most of the site's search impressions and
+// sent the reading guides nothing, so `guide:` in an article's frontmatter adds
+// one line, just above its sources, to the guide for that author.
+const GUIDES = {
+  meditations: "**Reading Marcus Aurelius himself?** [The best translation of the *Meditations*](/best-translation-of-meditations) compares every major edition, with the same passage side by side.",
+  seneca: "**Reading Seneca himself?** [The best translation of Seneca's letters](/best-translation-of-seneca-letters) compares the editions worth buying and the free one.",
+  epictetus: "**Reading Epictetus himself?** [The best translation of Epictetus](/best-translation-of-epictetus) compares the editions worth buying and the free ones.",
+};
+function withGuideLink(body, guide, file) {
+  if (!guide) return body;
+  const line = GUIDES[guide];
+  if (!line) throw new Error(file + ': unknown guide "' + guide + '"');
+  const at = body.lastIndexOf('\n**Sources:**');
+  return at === -1 ? body.replace(/\s*$/, '\n\n' + line + '\n') : body.slice(0, at) + '\n' + line + '\n' + body.slice(at);
+}
+
 function renderMarkdown(md) {
   const out = [];
   const lines = md.split('\n');
@@ -359,7 +376,7 @@ function build() {
     for (const k of ['slug', 'title', 'description']) {
       if (!meta[k]) throw new Error(f + ': frontmatter missing ' + k);
     }
-    return { meta, body };
+    return { meta, body: withGuideLink(body, meta.guide, f) };
   });
 
   parsed.forEach((a, i) => {

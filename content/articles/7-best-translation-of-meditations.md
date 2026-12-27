@@ -1,10 +1,10 @@
 ---
 slug: best-translation-of-meditations
 title: "The Best Translation of Meditations: Hays, Hard, Hammond or Long?"
-description: The best version of Marcus Aurelius's Meditations to read, compared. Hays, Hard, Hammond, Staniforth, Waterfield, Hicks and the free Long, Casaubon and Haines, with the same passage in three translations side by side.
+description: For most readers the best translation of Marcus Aurelius's Meditations is Gregory Hays (2002). Robin Hard is the one to keep, Hammond or Waterfield for study, and Gerald Rendall is the best free version. All ten compared, with the same passage side by side.
 pillar: practice
 published: 2026-08-02
-modified: 2026-12-07
+modified: 2026-12-27
 appCard: "Once you have the book: one passage from the Stoics each morning, in plain modern English and tied to its source, with a one-minute journal to act on it."
 about: [{"name": "Meditations", "description": "The private notebook of Marcus Aurelius, written in Greek on campaign and never intended for publication.", "sameAs": "https://en.wikipedia.org/wiki/Meditations"}]
 mentions: [{"name": "Marcus Aurelius", "sameAs": "https://en.wikipedia.org/wiki/Marcus_Aurelius"}, {"name": "Gregory Hays", "sameAs": "https://en.wikipedia.org/wiki/Meditations"}]

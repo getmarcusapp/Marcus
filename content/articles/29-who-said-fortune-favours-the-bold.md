@@ -3,6 +3,7 @@ slug: who-said-fortune-favours-the-bold
 title: “Fortune Favours the Bold”: Virgil Wrote It, Seneca Quoted It
 entry: fortune-favours-the-bold
 description: The famous form is Virgil's, Aeneid X.284, and the idea was an old Roman proverb before him. Seneca quotes it once, as a familiar verse. His own view of fortune was much harder.
+guide: seneca
 pillar: practice
 published: 2026-10-28
 modified: 2026-11-01

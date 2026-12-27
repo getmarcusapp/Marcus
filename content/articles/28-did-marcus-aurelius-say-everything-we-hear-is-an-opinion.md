@@ -3,6 +3,7 @@ slug: did-marcus-aurelius-say-everything-we-hear-is-an-opinion
 title: “Everything We Hear Is an Opinion, Not a Fact”: Not Marcus Aurelius
 entry: everything-we-hear-is-an-opinion
 description: No translation of the Meditations contains it. It looks like a modern rewrite of two short lines that say something quite different, and the rewrite gets Stoicism backwards.
+guide: meditations
 pillar: practice
 published: 2026-10-28
 modified: 2026-10-28
