@@ -26,6 +26,7 @@ const { artHtml, artCss } = require('./site-artwork');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://getmarcus.app';
+const { ORG, ORG_ID } = require('./site-org');
 const SRC_DIR = path.join(ROOT, 'content', 'articles');
 const OUT_DIR = path.join(ROOT, 'public');
 const GA = '<script src="/analytics.js"></script>';
@@ -253,7 +254,7 @@ function page(meta, bodyHtml, prev, next) {
         wordCount,
         articleSection: 'Stoic practice',
         author: { '@id': SITE + '#author' },
-        publisher: { '@id': SITE + '#org' },
+        publisher: { '@id': ORG_ID },
         isPartOf: { '@id': SITE + '#website' },
         about: (meta.about || []).map(t => ({ '@type': 'DefinedTerm', name: t.name, description: t.description, ...(t.sameAs ? { sameAs: t.sameAs } : {}) })),
         mentions: (meta.mentions || []).map(p => ({ '@type': 'Person', name: p.name, sameAs: p.sameAs })),
@@ -284,23 +285,16 @@ function page(meta, bodyHtml, prev, next) {
         name: 'Gio White',
         url: SITE + '/about',
         sameAs: ['https://www.linkedin.com/in/giovanniwhite/'],
-        worksFor: { '@id': SITE + '#org' },
+        worksFor: { '@id': ORG_ID },
         image: SITE + '/img/author.jpg',
       },
-      {
-        '@type': 'Organization',
-        '@id': SITE + '#org',
-        name: 'Marcus',
-        url: SITE,
-        logo: SITE + '/skull-gold.png',
-        description: 'A Stoic practice app for iOS.',
-      },
+      ORG,
       {
         '@type': 'WebSite',
         '@id': SITE + '#website',
         url: SITE,
         name: 'Marcus',
-        publisher: { '@id': SITE + '#org' },
+        publisher: { '@id': ORG_ID },
         inLanguage: 'en-US',
       },
     ],

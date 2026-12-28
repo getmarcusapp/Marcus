@@ -1884,6 +1884,29 @@ function siteFooter() {
     }
   }
 
+  // Who publishes the site: one description, in scripts/site-org.js. The
+  // homepage repeats it by hand, so it is compared here field for field, and
+  // no page may describe the organization under a second id.
+  const { ORG, ORG_ID } = require(path.join(ROOT, 'scripts', 'site-org.js'));
+  let homeOrg = null;
+  for (const m of home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try { data = JSON.parse(m[1]); } catch (e) { fail.push('public/index.html: structured data does not parse: ' + e.message); continue; }
+    homeOrg = homeOrg || (data['@graph'] || [data]).find(n => n['@type'] === 'Organization');
+    if (/&amp;/.test(m[1])) fail.push('public/index.html: structured data holds an HTML-escaped "&amp;" in a link, which breaks the link');
+  }
+  if (!homeOrg) fail.push('public/index.html: no Organization in the structured data');
+  else if (JSON.stringify(homeOrg) !== JSON.stringify(ORG)) {
+    fail.push('public/index.html: the Organization differs from scripts/site-org.js');
+  }
+  for (const f of ['public/about.html', 'public/best-stoic-apps.html']) {
+    if (fs.existsSync(path.join(ROOT, f)) && !read(f).includes('"legalName":"' + ORG.legalName + '"')) {
+      fail.push(`${f}: the Organization does not name ${ORG.legalName}`);
+    }
+  }
+  const stray = pages.filter(h => /getmarcus\.app\/?#org"/.test(h)).length;
+  if (stray) fail.push(`${stray} page(s) still describe the organization under the old "#org" id, not ${ORG_ID}`);
+
   return fail;
 }
 

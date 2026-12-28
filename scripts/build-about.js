@@ -34,6 +34,7 @@ const { navHtml, navCss, fontLinks, skipLink } = require('./site-nav');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://getmarcus.app';
+const { ORG, ORG_ID } = require('./site-org');
 const OUT = path.join(ROOT, 'public', 'about.html');
 const HEADSHOT = path.join(ROOT, 'public', 'img', 'author.jpg');
 const GA = '<script src="/analytics.js"></script>';
@@ -70,11 +71,11 @@ function build() {
         jobTitle: AUTHOR.role,
         url: canonical,
         email: 'mailto:' + AUTHOR.email,
-        worksFor: { '@id': SITE + '#org' },
+        worksFor: { '@id': ORG_ID },
         ...(hasHeadshot ? { image: SITE + '/img/author.jpg' } : {}),
         ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}),
       },
-      { '@type': 'Organization', '@id': SITE + '#org', name: 'Marcus', url: SITE, logo: SITE + '/skull-gold.png' },
+      ORG,
       {
         '@type': 'AboutPage',
         '@id': canonical + '#webpage',
