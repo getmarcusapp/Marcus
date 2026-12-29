@@ -1904,6 +1904,19 @@ function siteFooter() {
       fail.push(`${f}: the Organization does not name ${ORG.legalName}`);
     }
   }
+  // An article shows its date, and shows the one its structured data states.
+  for (const e of fs.readdirSync(path.join(ROOT, 'public'))) {
+    if (!e.endsWith('.html')) continue;
+    const h = read('public/' + e);
+    if (!/<article class="ar-main"/.test(h)) continue;
+    const want = (h.match(/"dateModified":"([^"]+)"/) || [])[1];
+    const shown = (h.match(/<time datetime="([^"]+)">/) || [])[1];
+    const tag = (h.match(/article:modified_time" content="([^"]+)"/) || [])[1];
+    if (!want || shown !== want || tag !== want) {
+      fail.push(`public/${e}: the date on the page (${shown}) or in its meta tag (${tag}) is not the one its structured data states (${want})`);
+    }
+  }
+
   const stray = pages.filter(h => /getmarcus\.app\/?#org"/.test(h)).length;
   if (stray) fail.push(`${stray} page(s) still describe the organization under the old "#org" id, not ${ORG_ID}`);
 

@@ -92,6 +92,16 @@ const GUIDES = {
   seneca: "**Reading Seneca himself?** [The best translation of Seneca's letters](/best-translation-of-seneca-letters) compares the editions worth buying and the free one.",
   epictetus: "**Reading Epictetus himself?** [The best translation of Epictetus](/best-translation-of-epictetus) compares the editions worth buying and the free ones.",
 };
+// The date a reader and a crawler both see. JSON-LD already carries it; this is
+// the same date on the page itself, in a <time> element.
+function dateHtml(meta) {
+  const iso = String(meta.modified || meta.published);
+  const [y, m, d] = iso.split('-').map(Number);
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const label = meta.modified && meta.modified !== meta.published ? 'Updated' : 'Published';
+  return '<time datetime="' + iso + '">' + label + ' ' + MONTHS[m - 1] + ' ' + d + ', ' + y + '</time>';
+}
+
 function withGuideLink(body, guide, file) {
   if (!guide) return body;
   const line = GUIDES[guide];
@@ -317,6 +327,8 @@ function page(meta, bodyHtml, prev, next) {
     '<meta name="robots" content="index, follow, max-image-preview:large">' +
     '<link rel="canonical" href="' + canonical + '">' +
     '<meta property="og:type" content="article">' +
+    '<meta property="article:published_time" content="' + esc(meta.published) + '">' +
+    '<meta property="article:modified_time" content="' + esc(meta.modified || meta.published) + '">' +
     '<meta property="og:site_name" content="Marcus">' +
     '<meta property="og:title" content="' + esc(meta.title) + '">' +
     '<meta property="og:description" content="' + esc(meta.description) + '">' +
@@ -340,7 +352,8 @@ function page(meta, bodyHtml, prev, next) {
     '<h1 class="ar-title">' + esc(meta.title) + '</h1>' +
     '<p class="ar-byline"><img src="/img/author.jpg" alt="" width="30" height="30">' +
     'By <a href="/about">Gio White</a><span>&middot;</span>' +
-    '<a href="/about">How sources are checked</a></p>' +
+    '<a href="/about">How sources are checked</a><span>&middot;</span>' +
+    dateHtml(meta) + '</p>' +
     '</header>' +
     artHtml(meta.slug, 'ar') +
     // The description, written for search results, doubles as the answer for
