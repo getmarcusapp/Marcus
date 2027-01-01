@@ -159,7 +159,7 @@ export default function PracticeScreen() {
     if (isFreeDay || introDay != null) notificationsGranted().then(setRemindersOn);
   }, [isFreeDay, introDay]);
   // Counted once a day: how far into the introduction people get. A number, 1 to 4.
-  useEffect(() => { if (introDay != null) track('intro_day', { day: introDay }); }, [introDay]);
+  useEffect(() => { if (introDay != null) track('intro_day', { day: introDay, which: 'day-' + introDay }); }, [introDay]);
   async function askForTomorrow() {
     haptics.tap();
     const granted = await requestNotificationPermissions();

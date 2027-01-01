@@ -2693,7 +2693,9 @@ function introduction() {
   if (!/if \(intro\?\.finished\) await startFreeDay\(\)/.test(ent)) fail.push('lib/useEntitlement.js: the full practice does not begin (as the free day) when the introduction ends');
   const home = code('app/index.jsx');
   if (!/if \(introDay != null\) \{\s*return \(\s*<IntroPractice/.test(home)) fail.push('app/index.jsx: Practice does not show the introduction view on an introduction day');
-  if (!/track\('intro_day', \{ day: introDay \}\)/.test(home) || /track\('intro_[a-z_]+', \{(?! day: introDay \})/.test(home)) fail.push('app/index.jsx: the introduction events carry more than the day number');
+  // `which` repeats the day as text: the analytics tool only averages a number,
+  // so the day each person stopped on was unreadable from `day` alone.
+  if (!/track\('intro_day', \{ day: introDay, which: 'day-' \+ introDay \}\)/.test(home) || /track\('intro_[a-z_]+', \{(?! day: introDay(?:, which: 'day-' \+ introDay)? \})/.test(home)) fail.push('app/index.jsx: the introduction events must carry the day number, as a number and as text, and nothing else');
   const view = code('components/IntroPractice.jsx');
   if (!/Opens tomorrow/.test(view) || !/onSkip/.test(view) || !/Start the full practice/.test(view)) fail.push('components/IntroPractice.jsx: the view must name what opens tomorrow and offer the way out');
   if (/paywall|trial|[$£€]\s?\d/i.test(view.replace(/Start the full practice/g, ''))) fail.push('components/IntroPractice.jsx: the introduction view sells');

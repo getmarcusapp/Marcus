@@ -77,6 +77,7 @@ async function dailyReport(name) {
   const reports = await asc(`/v1/analyticsReportRequests/${req.id}/reports?filter[name]=${encodeURIComponent(name)}`);
   if (!reports.data.length) return { missing: 'Apple has not produced this report yet' };
   const rows = [];
+  const seenRows = new Set();
   let next = `/v1/analyticsReports/${reports.data[0].id}/instances?filter[granularity]=DAILY&limit=200`;
   while (next) {
     const inst = await asc(next);
@@ -86,7 +87,16 @@ async function dailyReport(name) {
       for (const s of segs.data) {
         const gz = Buffer.from(await (await fetch(s.attributes.url)).arrayBuffer());
         const [head, ...lines] = zlib.gunzipSync(gz).toString('utf8').trim().split('\n').map(l => l.split('\t'));
-        for (const l of lines) rows.push(Object.fromEntries(head.map((h, k) => [h, l[k]])));
+        // Apple serves the same day's rows in more than one instance. Counted
+        // as they came, December 2026 read 41 first-time downloads where 19
+        // people had opened the app: every day's figure was doubled. A report
+        // is already aggregated, so two identical rows are one row twice.
+        for (const l of lines) {
+          const sig = l.join('\t');
+          if (seenRows.has(sig)) continue;
+          seenRows.add(sig);
+          rows.push(Object.fromEntries(head.map((h, k) => [h, l[k]])));
+        }
       }
     }
     next = inst.links && inst.links.next;
