@@ -1,4 +1,5 @@
 import Purchases, { LOG_LEVEL } from 'react-native-purchases';
+import { startMeta } from '../lib/meta';
 
 const RC_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_KEY || 'test_FUdbIroRCeAeiuNnHmHtQZOTSQH';
 const ENTITLEMENT_ID = 'Marcus Premium';
@@ -13,6 +14,8 @@ export async function initializePurchases() {
     // produced the install. Without it, ad spend can only be judged on
     // installs, which is not what it is buying. No-op off iOS 14.3+.
     Purchases.enableAdServicesAttributionTokenCollection().catch(() => {});
+    // Meta ad measurement, linked to this RevenueCat customer. See lib/meta.js.
+    startMeta();
   } catch (e) {
     console.log('RevenueCat init error:', e);
   }

@@ -2619,6 +2619,53 @@ function quoteStudy() {
   return fail;
 }
 
+// Ad measurement (Meta), added January 2027 when Gio chose to be able to
+// attribute ad spend. What must stay true: nothing a person wrote can reach
+// Meta, the app never asks to track across apps, the client token stays out of
+// this public repository, and the site says what the app does. The last arm
+// exists because Meta's SDK throws at start-up when the native project has the
+// SDK but no client token, which would be a crash on launch for every user.
+function adMeasurement() {
+  const fail = [];
+  const pkg = JSON.parse(read('package.json'));
+  if (!pkg.dependencies['react-native-fbsdk-next']) return fail;
+  const meta = read('lib/meta.js');
+  const metaCode = meta.replace(/\/\/.*$/gm, '');
+  if (/logEvent|logPurchase|logPushNotificationOpen|setUserData|setUserID|AppLink|LoginManager|AccessToken/.test(metaCode)) fail.push('lib/meta.js: sends a custom event or user data to Meta; it may only start the SDK and hand RevenueCat the anonymous id');
+  if (!/setAdvertiserTrackingEnabled\(false\)/.test(metaCode) || !/setAdvertiserIDCollectionEnabled\(false\)/.test(metaCode)) fail.push('lib/meta.js: advertiser tracking and advertising-id collection must both be switched off before the SDK starts');
+  if (/setAdvertiserTrackingEnabled\(true\)|setAdvertiserIDCollectionEnabled\(true\)|requestTrackingPermission/.test(metaCode)) fail.push('lib/meta.js: turns tracking on or asks for the tracking permission');
+  if (!/IS_TEST_BUILD\) return/.test(metaCode)) fail.push('lib/meta.js: development and beta builds must not report installs to Meta');
+  const sourceFiles = ['app', 'components', 'lib', 'store', 'constants'].flatMap(d =>
+    fs.existsSync(path.join(ROOT, d))
+      ? fs.readdirSync(path.join(ROOT, d), { recursive: true }).filter(f => /\.(js|jsx)$/.test(String(f))).map(f => d + '/' + f)
+      : []);
+  for (const f of sourceFiles) {
+    if (f === 'lib/meta.js') continue;
+    if (/react-native-fbsdk-next/.test(read(f))) fail.push(f + ': imports the Meta SDK; only lib/meta.js may');
+  }
+  const cfg = read('app.config.js');
+  if (!/iosUserTrackingPermission: false/.test(cfg) || !/advertiserIDCollectionEnabled: false/.test(cfg) || !/isAutoInitEnabled: false/.test(cfg)) fail.push('app.config.js: the Meta plugin must keep the tracking prompt off, the advertising id uncollected, and auto-start off');
+  for (const f of ['app.config.js', 'app.json', 'lib/meta.js']) {
+    if (/clientToken['"]?\s*:\s*['"][0-9a-f]{20,}['"]/i.test(read(f)) || /META_CLIENT_TOKEN\s*=\s*['"]?[0-9a-f]{20,}/i.test(read(f))) fail.push(f + ': contains the Meta client token; it belongs in .env.local only');
+  }
+  if (/NSUserTrackingUsageDescription/.test(read('app.json'))) fail.push('app.json: declares the tracking permission; Marcus does not ask for it');
+  const policy = read('public/privacy.html');
+  if (!/Meta/.test(policy) || !/does not ask for permission to track you/.test(policy) || !/never sends anything you have written/.test(policy)) fail.push('public/privacy.html: must name Meta, say nothing written is sent, and say the app does not ask to track');
+  const home = read('public/index.html');
+  if ((home.match(/the app tells Meta that it was installed/g) || []).length !== 2) fail.push('public/index.html: the privacy answer (visible and in the schema) must mention the Meta measurement');
+  const plist = path.join(ROOT, 'ios', 'Marcus', 'Info.plist');
+  if (fs.existsSync(plist)) {
+    const x = fs.readFileSync(plist, 'utf8');
+    const val = k => (x.match(new RegExp('<key>' + k + '</key>\\s*<string>([^<]*)</string>')) || [])[1];
+    const appId = (cfg.match(/META_APP_ID = '(\d+)'/) || [])[1];
+    if (val('FacebookAppID') !== appId) fail.push('ios/Marcus/Info.plist: FacebookAppID is missing or wrong; add META_CLIENT_TOKEN to .env.local and re-run expo prebuild');
+    if (!val('FacebookClientToken')) fail.push('ios/Marcus/Info.plist: no FacebookClientToken; the SDK would crash the app at launch. Add META_CLIENT_TOKEN to .env.local and re-run expo prebuild');
+    if (/NSUserTrackingUsageDescription/.test(x)) fail.push('ios/Marcus/Info.plist: declares the tracking permission');
+  }
+  return fail;
+}
+
+
 // The introduction: a new user meets one part of the practice per day they
 // show up (lib/intro.js). What can go wrong: a day that asks for more than it
 // says, a "tomorrow" that is not what opens tomorrow, a reminder for a part
@@ -3250,6 +3297,7 @@ const CHECKS = [
   ['article links to Bookshop are marked, real, and disclosed', articleAffiliateLinks],
   ['the guest pass is honest about what follows, and only members give it', guestPass],
   ['a new user meets the practice a part at a time', introduction],
+  ['ad measurement sends nothing written, never asks to track, and is disclosed', adMeasurement],
 ];
 
 let total = 0;
